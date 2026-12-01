@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+title: "Weyl Transfer Laws over Finite Fields: AB - BA = I Counts and Involution-Twisted Reductions"
+abstract: "Lean 4.35 + Mathlib formalization proving 18 compared theorems on finite-field identity-commutator transfer laws across ordinary, transpose (all characteristics including p = 2), and Hermitian matrix families, including an unconditional self-contained proof of the odd orthogonal group order and closed odd-p transpose polynomial, the all-characteristic Hermitian-normal to skew-Hermitian bijection, and exact x = u^p biconditional reductions to the cited Feit-Fine and Fulman-Guralnick generating-series products, with zero sorry in the proof library and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.2.0"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/weyl-transfer-finite-fields"
+url: "https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "theorem proving"
+  - "finite fields"
+  - "matrix commutators"
+  - "Weyl algebra"
+  - "normal matrices"

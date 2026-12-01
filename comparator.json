@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+    "WeylTransferFiniteFields.weylCount_transfer",
+    "WeylTransferFiniteFields.weylCount_char",
+    "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+    "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+    "WeylTransferFiniteFields.transposeWeylCount_transfer",
+    "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+    "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+    "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+    "WeylTransferFiniteFields.hermWeylCount_transfer",
+    "WeylTransferFiniteFields.hermWeylCount_char",
+    "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+    "WeylTransferFiniteFields.orthogonalCount_odd",
+    "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+    "WeylTransferFiniteFields.transposeWeylCount_three",
+    "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+    "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
+    "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

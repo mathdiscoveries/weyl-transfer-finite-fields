@@ -1,0 +1,248 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weyl Transfer Laws over Finite Fields: AB - BA = I Counts and Involution-Twisted Reductions"
+  description: "Let q be a power of a prime p. The ordinary and transpose identity-commutator counts over F_q, and the Hermitian count over F_{q^2}, vanish unless p divides the dimension. In dimension n=pm, restriction to a canonical eigenspace preserves automorphism groups, identifying the group-normalized counts with those of commuting pairs, transpose-normal matrices, and Hermitian-normal matrices in dimension m (for the bilinear dot product in every characteristic). At n=p the counts are q^2|GL_p(q)|/(q-1), q|O_p(q)|/2 (odd p), and q^2|U_p(q)|/(q+1); in characteristic two the plane counts are q^3(q^2-1), q^2, and q^3(q^2-1). A self-contained proof of |O_{2l+1}(q)| yields the closed polynomial for T_p(q) and T_3(q). Substituting x=u^p reduces the ordinary and Hermitian generating series equivalently to the cited Feit-Fine and Fulman-Guralnick products, with unitary-normal matrices bijected to commuting skew-Hermitian pairs. All 18 compared theorems are proved in pure-kernel Lean 4 with standard axioms only. https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.RA", "math.CO"]
+  msc2020: ["15B33", "15A24", "16S32", "05A15"]
+
+sources:
+  - title: "Weyl Transfer Laws over Finite Fields: AB - BA = I Counts and Involution-Twisted Reductions"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+    type: paper
+    location: "https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research preprint. All 18 compared theorems of WeylTransferFiniteFields (Theorems 1-6, Corollaries 7-12, the odd orthogonal group order |O_{2l+1}(q)| and Corollary 15 closed polynomials for T_p(q) and T_3(q), the all-characteristic Hermitian decomposition count Proposition 26, and the exact x = u^p biconditional generating-series reductions of Corollaries 13-14) are proved in pure-kernel Lean 4 (19 library modules plus verification and sanity modules; zero sorry in the proof library, zero native_decide, standard axioms only). Only the two cited external Euler products (Feit-Fine 1960 and Fulman-Guralnick 2018 Theorem 3.7, not in Mathlib) remain outside Lean (documented in WeylTransferFiniteFields/BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Matrices satisfying AB - BA = I"
+    authors:
+      - "Henry Heatherly"
+    id: "doi:10.1080/00029890.1987.12000748"
+    type: paper
+    location: "https://doi.org/10.1080/00029890.1987.12000748"
+    relationship: independently-proves
+    note: "Theorems 5 and 6 (weylCount_eq_zero_of_not_dvd; weylCount_transfer, whose right-hand side |GL_{pm}(q)| * C_m(q) is positive since (0, 0) commutes) together prove the finite-field case of Heatherly's existence criterion: AB - BA = I_n has a solution over a commutative ring R if and only if char(R) | n. Statement confirmed from the zbMATH 0638.15007 review; original full text not directly accessed, so no internal locator is claimed."
+  - title: "Trace obstruction and Azumaya/Jordan-block folklore for AB - BA = I over finite fields"
+    authors:
+      - "Folklore"
+    type: folklore
+    relationship: independently-proves
+    note: "Theorems 1, 3, and 5 (transposeWeylCount_eq_zero_of_not_dvd, hermWeylCount_eq_zero_of_not_dvd, weylCount_eq_zero_of_not_dvd) independently prove the elementary linear-algebra trace obstruction (tr(PQ - QP) = 0 != n when char(F) does not divide n). As noted in Section 6 (and Figure 1 for Theorems 5-6) of the companion paper, Theorem 6 (weylCount_transfer) and Corollaries 7-8 (weylCount_char, weylCount_two_of_ringChar_eq_two) are folklore-level via the Azumaya property of the first Weyl algebra or the Jordan-block criterion for [A, B] = I. Heatherly (1987), the published source of the existence criterion, is credited separately as independently-proves (zbMATH review consulted; original full text not directly accessed). Feinberg (1979, original full text not directly accessed) is background: the Jordan-block necessity is used only on the alternative route noted in Section 6 and is not the content of any compared theorem."
+  - title: "Symmetric and alternate matrices in an arbitrary field, I"
+    authors:
+      - "A. Adrian Albert"
+    id: "doi:10.1090/S0002-9947-1938-1501952-6"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9947-1938-1501952-6"
+    relationship: background
+    note: "Pages 386-396 read: Theorems 3-6 (characteristic-2 symmetric forms) and Theorems 9-10 (characteristic-2 Hermitian forms). Self-contained finite-field form classifications are proved as uncompared internal lemmas in WeylTransferFiniteFields/Forms.lean and WeylTransferFiniteFields/FormClasses.lean."
+  - title: "The Brauer group of a commutative ring"
+    authors:
+      - "Maurice Auslander"
+      - "Oscar Goldman"
+    id: "doi:10.1090/S0002-9947-1960-0121392-6"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9947-1960-0121392-6"
+    relationship: background
+    note: "Theorem 6.5 read in the original (Brauer group isomorphism Br(R) -> Br(R/m) for a complete local ring R), cited in Section 6."
+  - title: "Localization of modules for a semisimple Lie algebra in prime characteristic"
+    authors:
+      - "Roman Bezrukavnikov"
+      - "Ivan Mirković"
+      - "Dmitriy Rumynin"
+    id: "doi:10.4007/annals.2008.167.945"
+    type: paper
+    location: "https://doi.org/10.4007/annals.2008.167.945"
+    relationship: background
+    note: "Sections 0-2 read (arXiv:math/0205144v8): Theorem 2.2.3 (Azumaya structure of D_X over T*X^(1) over an algebraically closed field), cited in Section 6."
+  - title: "Counting representations of deformed preprojective algebras"
+    authors:
+      - "Hui Chen"
+    id: "https://hdl.handle.net/2097/35559"
+    type: other
+    location: "https://hdl.handle.net/2097/35559"
+    relationship: background
+    note: "Ph.D. dissertation, Kansas State University (relevant chapters read in full): Theorem 1.3.4 and Corollary 5.3.1 (Jordan-quiver equivalence over an algebraically closed field of characteristic p, direct precedent for the ordinary case of Proposition 21), Remark 5.3.2 (notes no finite-field count), Lemma 3.3.7 (Weyl algebra Azumaya of rank p^2 over its centre), and Lemma 5.2.1 (Jordan-block criterion for nilpotent Y)."
+  - title: "Enumeration of commuting pairs in Lie algebras over finite fields"
+    authors:
+      - "Jason Fulman"
+      - "Robert Guralnick"
+    id: "doi:10.1007/s00026-018-0390-4"
+    type: paper
+    location: "https://doi.org/10.1007/s00026-018-0390-4"
+    relationship: background
+    note: "Sections 1-3 read in arXiv:1611.05499v1: Theorem 1.1 (Feit-Fine restated), Theorem 3.7 (unitary Lie algebra commuting-pair generating series to which hermSeries_isProdExpansion_iff reduces Corollary 14 via x = u^p; the external product itself is not formalized), Lemma 3.1 (Hermitian form equivalence), and centralizer Lemmas 2.3, 2.4, 3.5, 3.6."
+  - title: "The commuting variety of pgl_n"
+    authors:
+      - "Vlad Roman"
+    id: "doi:10.1016/j.jalgebra.2024.10.034"
+    type: paper
+    location: "https://doi.org/10.1016/j.jalgebra.2024.10.034"
+    relationship: background
+    note: "Relevant sections read (arXiv:2402.11106): Theorem A (for p | n over an algebraically closed field of characteristic p, {[A, B] = I} is irreducible of dimension n^2 + n/p) and Lemma 2.3 (Jordan-block necessity)."
+  - title: "The variety of nilpotent pairs (A, B) with [A, B] = lambda I"
+    authors:
+      - "Vlad Roman"
+      - "Robert M. Guralnick"
+    id: "arXiv:2508.20199"
+    type: paper
+    location: "https://arxiv.org/abs/2508.20199"
+    relationship: background
+    note: "Relevant sections read: Theorem 1 (for p | n over an algebraically closed field of characteristic p, the nilpotent variety X with [A, B] = lambda I, lambda = 0 included, is irreducible of dimension n^2) and Proposition 4 (conjugacy equivalence on the open subvariety Y with lambda != 0)."
+  - title: "Pairs of commuting matrices over a finite field"
+    authors:
+      - "Walter Feit"
+      - "Nathan J. Fine"
+    id: "doi:10.1215/S0012-7094-60-02709-5"
+    type: paper
+    location: "https://doi.org/10.1215/S0012-7094-60-02709-5"
+    relationship: background
+    note: "Classical commuting-pair generating function over finite fields, to which weylSeries_isProdExpansion_iff reduces Corollary 13 via x = u^p (restated verbatim in Fulman-Guralnick Theorem 1.1; original 1960 full text not directly accessed; the external product itself is not formalized)."
+  - title: "On types and classes of commuting matrices over finite fields"
+    authors:
+      - "John R. Britnell"
+      - "Mark Wildon"
+    id: "doi:10.1112/jlms/jdq088"
+    type: paper
+    location: "https://doi.org/10.1112/jlms/jdq088"
+    relationship: background
+    note: "Sections 1-2 read (arXiv:1001.0811): Theorem 2.8 characterizes when similarity classes over F_q commute in terms of their types."
+  - title: "Enumerating orbits of finite classical groups on their Lie algebras"
+    authors:
+      - "Jason Fulman"
+      - "Robert M. Guralnick"
+      - "Richard Stong"
+    id: "arXiv:2611.22082"
+    type: paper
+    location: "https://arxiv.org/abs/2611.22082"
+    relationship: background
+    note: "Full text searched, not read cover to cover: adjoint orbit enumeration on finite classical Lie algebras; the search found no AB - BA = I."
+  - title: "Counting on the variety of modules over the quantum plane"
+    authors:
+      - "Yifeng Huang"
+    id: "arXiv:2110.15570"
+    type: paper
+    location: "https://arxiv.org/abs/2110.15570"
+    relationship: background
+    note: "Full text searched, not read cover to cover: finite-field counts for the multiplicative quantum-plane relation AB = zeta BA; the search found no additive Weyl relation."
+  - title: "Sharp exponential asymptotics for normal sign matrices"
+    authors:
+      - "Caden Young"
+    id: "arXiv:2607.15294"
+    type: paper
+    location: "https://arxiv.org/abs/2607.15294"
+    relationship: background
+    note: "Sections 1 and 5 read: Proposition 5.1 bounds commuting symmetric pairs over F_2 from above."
+  - title: "The identity as a matrix commutator"
+    authors:
+      - "Robert B. Feinberg"
+    id: "doi:10.1080/03081087908817267"
+    type: paper
+    location: "https://doi.org/10.1080/03081087908817267"
+    relationship: background
+    note: "Necessity of the Jordan-block condition for [A, B] = I as recorded in Roman Lemma 2.3 (used only on the alternative route noted in Section 6; original full text not directly accessed)."
+  - title: "Classical Groups and Geometric Algebra"
+    authors:
+      - "Larry C. Grove"
+    id: "doi:10.1090/gsm/039"
+    type: book
+    location: "https://doi.org/10.1090/gsm/039"
+    relationship: background
+    note: "Classical odd orthogonal group order |O_{2l+1}(q)| (book text not directly accessed; previously cited for Corollary 15 and now proved from scratch inside the Lean 4 kernel in WeylTransferFiniteFields/OddOrthogonal.lean as orthogonalCount_odd, yielding Corollary 15 unconditionally as transposeWeylCount_char_closed and transposeWeylCount_three)."
+  - title: "Algèbres de Weyl en caractéristique p"
+    authors:
+      - "Philippe Revoy"
+    id: "Zbl 0265.16007"
+    type: paper
+    location: "https://zbmath.org/0265.16007"
+    relationship: background
+    note: "Centre F[x^p, y^p] of the Weyl algebra in characteristic p as credited by Roman and Chen (original full text not directly accessed; Gallica blocked automated access)."
+  - title: "Number of normal matrices of order n over GF(2) (OEIS A308088)"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A308088"
+    type: other
+    location: "https://oeis.org/A308088"
+    relationship: background
+    note: "Read in full: lists nu_m(2) = 2, 8, 80, 1472, ... and records V. Jovovic's Oct 19, 2026 two-product formula (stated there without proof), agreeing across all 14 listed terms with exact computation in the companion paper's compute.py."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization proving all 18 compared theorems in comparator.json (23 declarations verified in WeylTransferFiniteFields/Verify.lean; 19 library modules plus verification and sanity modules; zero sorry in the proof library, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only). Proves unconditionally all six main theorems (Theorems 1-6), all six small-dimension specializations (Corollaries 7-12), the classical odd orthogonal group order |O_{2l+1}(q)| and closed odd-p transpose polynomials T_p(q) and T_3(q) (Corollary 15), the all-characteristic Hermitian-normal to skew-Hermitian bijection (Proposition 26), the three normalized series coefficient transfers (Proposition 23), and the exact x = u^p biconditional reductions of Corollaries 13 and 14 to the cited external Feit-Fine (1960) and Fulman-Guralnick (2018, Theorem 3.7) products (not in Mathlib; documented in WeylTransferFiniteFields/BARRIERS.md)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5", "GPT-6 (Codex)", "gpt-6.2-astra", "gemini-4-neon-xhigh"]
+      framework: "AI systems"
+      tool_setup: "AI systems (statement-first pure-kernel Lean 4 formalization with blind cross-family back-translation and statement-fidelity auditing)."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM and local workstation"
+      prompting_notes: "Statement-first pure-kernel Lean 4 formalization with statements fixed before proofs, blind cross-family back-translation, and blind statement-fidelity auditing."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "All 18 compared theorems are proved unconditionally in pure-kernel Lean 4 with zero sorry and standard axioms only. For Corollaries 13 and 14, weylSeries_isProdExpansion_iff and hermSeries_isProdExpansion_iff prove the exact x = u^p biconditional equivalence with the cited external Feit-Fine (1960) and Fulman-Guralnick (2018, Theorem 3.7) Euler products; those two external products are not in Mathlib and remain outside Lean (documented in WeylTransferFiniteFields/BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via WeylTransferFiniteFields/Verify.lean (23 declarations, zero sorry in the proof library, zero native_decide, standard axioms only), 18-theorem Comparator kernel-Expr check, and blind cross-family statement-fidelity auditing. Independent mechanical Lean checking and automated editorial review are recorded through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "WeylTransferFiniteFields"
+  theorems:
+    - name: "weylCount_eq_zero_of_not_dvd"
+      informal: "Theorem 5 (Ordinary vanishing): `W_n(q) = 0` when `p` does not divide `n`."
+    - name: "weylCount_transfer"
+      informal: "Theorem 6 (Ordinary Weyl transfer): for `m ≥ 1`, `W_{pm}(q) * |GL_m(q)| = |GL_{pm}(q)| * C_m(q)`."
+    - name: "weylCount_char"
+      informal: "Corollary 7 (Ordinary count at `n = p`): `W_p(q) * (q - 1) = q ^ 2 * |GL_p(q)|`."
+    - name: "weylCount_two_of_ringChar_eq_two"
+      informal: "Corollary 8 (Ordinary `2 × 2` count in characteristic `2`): for `p = 2`, `W_2(q) = q ^ 3 * (q ^ 2 - 1)`."
+    - name: "transposeWeylCount_eq_zero_of_not_dvd"
+      informal: "Theorem 1 (Transpose vanishing): `T_n(q) = 0` when `p` does not divide `n`."
+    - name: "transposeWeylCount_transfer"
+      informal: "Theorem 2 (Transpose Weyl transfer): for `m ≥ 1`, `T_{pm}(q) * |O_m(q)| = |O_{pm}(q)| * ν_m(q)`, with `O_r(q) = {g : g * gᵀ = 1}` in every characteristic including `p = 2`."
+    - name: "transposeWeylCount_char_of_ringChar_ne_two"
+      informal: "Corollary 9 (Transpose count at `n = p`, odd characteristic): for odd `p`, `2 * T_p(q) = q * |O_p(q)|`."
+    - name: "transposeWeylCount_two_of_ringChar_eq_two"
+      informal: "Corollary 10 (Transpose `2 × 2` count in characteristic `2`): for `p = 2`, `T_2(q) = q ^ 2`."
+    - name: "hermWeylCount_eq_zero_of_not_dvd"
+      informal: "Theorem 3 (Hermitian vanishing): `H_n(q) = 0` when `p` does not divide `n`."
+    - name: "hermWeylCount_transfer"
+      informal: "Theorem 4 (Hermitian Weyl transfer): for `m ≥ 1`, `H_{pm}(q) * |U_m(q)| = |U_{pm}(q)| * ν^U_m(q)` over `F_{q^2}`."
+    - name: "hermWeylCount_char"
+      informal: "Corollary 11 (Hermitian count at `n = p`): `(q + 1) * H_p(q) = q ^ 2 * |U_p(q)|`."
+    - name: "hermWeylCount_two_of_ringChar_eq_two"
+      informal: "Corollary 12 (Hermitian `2 × 2` count in characteristic `2`): for `p = 2`, `H_2(q) = q ^ 3 * (q ^ 2 - 1)`."
+    - name: "orthogonalCount_odd"
+      informal: "Classical odd orthogonal group order: for odd characteristic and `l ≥ 0`, `|O_{2l+1}(q)| = 2 * q ^ (l ^ 2) * ∏_{i=1}^l (q ^ (2i) - 1)`."
+    - name: "transposeWeylCount_char_closed"
+      informal: "Corollary 15 (Closed odd-`p` transpose polynomial): for odd `p = 2l + 1`, `|O_p(q)| = 2 * q ^ (l ^ 2) * ∏_{i=1}^l (q ^ (2i) - 1)` and `T_p(q) = q ^ (l ^ 2 + 1) * ∏_{i=1}^l (q ^ (2i) - 1)`."
+    - name: "transposeWeylCount_three"
+      informal: "Corollary 15 at `p = 3`: `T_3(q) = q ^ 2 * (q ^ 2 - 1)`."
+    - name: "hermNormalCount_eq_skewCommutingCount"
+      informal: "Proposition 26 (Hermitian decomposition count): over `F_{q^2}` in every characteristic, `ν^U_m(q)` equals the number `C^U_m(q)` of commuting pairs in the skew-Hermitian Lie algebra `u_m(q)`."
+    - name: "weylSeries_isProdExpansion_iff"
+      informal: "Corollary 13 (Ordinary generating-series reduction): the normalized Weyl series `∑ W_n(q) u^n / |GL_n(q)|` admits the substituted Feit-Fine product expansion at `x = u^p` if and only if `∑ C_m(q) x^m / |GL_m(q)|` admits the Feit-Fine product expansion."
+    - name: "hermSeries_isProdExpansion_iff"
+      informal: "Corollary 14 (Hermitian generating-series reduction): over `F_{q^2}`, the normalized Hermitian Weyl series `∑ H_n(q) u^n / |U_n(q)|` admits the substituted Fulman-Guralnick product expansion at `x = u^p` if and only if `∑ C^U_m(q) x^m / |U_m(q)|` admits the Fulman-Guralnick product expansion."

@@ -1,0 +1,3328 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "WeylTransferFiniteFields/Verify.lean",
+  "declarations_verified": 23,
+  "axioms_stdout_sha256": "1ed45040b01ae607c0d7bc7953cec197ab092cbff11e0764a1bc3d1734a59da0",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 276,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.commutingSeries",
+      "snippet": "(commutingCount F m : ℝ) / (Fintype.card (GL (Fin m) F) : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.feitFineFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 287,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.feitFineFactor",
+      "snippet": "(1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 311,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "snippet": "(1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.hermFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 305,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermFactor",
+      "snippet": "(1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 293,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.hermSeries",
+      "snippet": "PowerSeries.mk fun n => (hermWeylCount K q n : ℝ) / (unitaryCount K q n : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 95,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermWeylCount",
+      "snippet": "{A : Matrix (Fin n) (Fin n) K // A * frobStar q A - frobStar q A * A = 1}",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 203,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "snippet": "(hermWeylCount K q 2 : ℤ) = (q : ℤ) ^ 3 * ((q : ℤ) ^ 2 - 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 214,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "snippet": "∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 299,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
+      "snippet": "(skewCommutingCount K q m : ℝ) / (unitaryCount K q m : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.transposeWeylCount",
+      "snippet": "Fintype.card {A : Matrix (Fin n) (Fin n) F // A * Aᵀ - Aᵀ * A = 1}",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "snippet": "∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 54,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylCount",
+      "snippet": "AB.1 * AB.2 - AB.2 * AB.1 = 1}",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 128,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylCount_char",
+      "snippet": "(weylCount F (ringChar F) : ℤ) * ((Fintype.card F : ℤ) - 1) =",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.weylFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 281,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylFactor",
+      "snippet": "(1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 270,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.weylSeries",
+      "snippet": "(weylCount F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 18,
+    "exact_lean_claims": 18,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 18,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "18 of 18 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "96339720d727e11190de6a1aacd89787d48c59a6723013638d496f2e9459253c",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Not (Nat.instDvd.dvd (ringChar F) n) → Eq (WeylTransferFiniteFields.weylCount F n) 0",
+      "WeylTransferFiniteFields.weylCount_transfer": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : Nat),   instLTNat.lt 0 m →     Eq       (instHMul.hMul (WeylTransferFiniteFields.weylCount F (instHMul.hMul (ringChar F) m))         (Fintype.card (Matrix.GeneralLinearGroup (Fin m) F)))       (instHMul.hMul (Fintype.card (Matrix.GeneralLinearGroup (Fin (instHMul.hMul (ringChar F) m)) F))         (WeylTransferFiniteFields.commutingCount F m))",
+      "WeylTransferFiniteFields.weylCount_char": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Eq (instHMul.hMul (WeylTransferFiniteFields.weylCount F (ringChar F)).cast (instHSub.hSub (Fintype.card F).cast 1))     (instHMul.hMul (instHPow.hPow (Fintype.card F).cast 2)       (Fintype.card (Matrix.GeneralLinearGroup (Fin (ringChar F)) F)).cast)",
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Eq (ringChar F) 2 →     Eq (WeylTransferFiniteFields.weylCount F 2).cast       (instHMul.hMul (instHPow.hPow (Fintype.card F).cast 3) (instHSub.hSub (instHPow.hPow (Fintype.card F).cast 2) 1))",
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Not (Nat.instDvd.dvd (ringChar F) n) → Eq (WeylTransferFiniteFields.transposeWeylCount F n) 0",
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : Nat),   instLTNat.lt 0 m →     Eq       (instHMul.hMul (WeylTransferFiniteFields.transposeWeylCount F (instHMul.hMul (ringChar F) m))         (WeylTransferFiniteFields.orthogonalCount F m))       (instHMul.hMul (WeylTransferFiniteFields.orthogonalCount F (instHMul.hMul (ringChar F) m))         (WeylTransferFiniteFields.transposeNormalCount F m))",
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Ne (ringChar F) 2 →     Eq (instHMul.hMul (WeylTransferFiniteFields.transposeWeylCount F (ringChar F)) 2)       (instHMul.hMul (Fintype.card F) (WeylTransferFiniteFields.orthogonalCount F (ringChar F)))",
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Eq (ringChar F) 2 → Eq (WeylTransferFiniteFields.transposeWeylCount F 2) (instHPow.hPow (Fintype.card F) 2)",
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (n : Nat), Not (Nat.instDvd.dvd (ringChar K) n) → Eq (WeylTransferFiniteFields.hermWeylCount K q n) 0",
+      "WeylTransferFiniteFields.hermWeylCount_transfer": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (m : Nat),       instLTNat.lt 0 m →         Eq           (instHMul.hMul (WeylTransferFiniteFields.hermWeylCount K q (instHMul.hMul (ringChar K) m))             (WeylTransferFiniteFields.unitaryCount K q m))           (instHMul.hMul (WeylTransferFiniteFields.unitaryCount K q (instHMul.hMul (ringChar K) m))             (WeylTransferFiniteFields.hermNormalCount K q m))",
+      "WeylTransferFiniteFields.hermWeylCount_char": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     Eq (instHMul.hMul (WeylTransferFiniteFields.hermWeylCount K q (ringChar K)) (instHAdd.hAdd q 1))       (instHMul.hMul (instHPow.hPow q 2) (WeylTransferFiniteFields.unitaryCount K q (ringChar K)))",
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     Eq (ringChar K) 2 →       Eq (WeylTransferFiniteFields.hermWeylCount K q 2).cast         (instHMul.hMul (instHPow.hPow q.cast 3) (instHSub.hSub (instHPow.hPow q.cast 2) 1))",
+      "WeylTransferFiniteFields.orthogonalCount_odd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Ne (ringChar F) 2 →     ∀ (l : Nat),       Eq (WeylTransferFiniteFields.orthogonalCount F (instHAdd.hAdd (instHMul.hMul 2 l) 1)).cast         (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (Fintype.card F).cast (instHPow.hPow l 2)))           ((Finset.Icc 1 l).prod fun i => instHSub.hSub (instHPow.hPow (Fintype.card F).cast (instHMul.hMul 2 i)) 1))",
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (l : Nat),   Eq (ringChar F) (instHAdd.hAdd (instHMul.hMul 2 l) 1) →     And       (Eq (WeylTransferFiniteFields.orthogonalCount F (ringChar F)).cast         (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (Fintype.card F).cast (instHPow.hPow l 2)))           ((Finset.Icc 1 l).prod fun i => instHSub.hSub (instHPow.hPow (Fintype.card F).cast (instHMul.hMul 2 i)) 1)))       (Eq (WeylTransferFiniteFields.transposeWeylCount F (ringChar F)).cast         (instHMul.hMul (instHPow.hPow (Fintype.card F).cast (instHAdd.hAdd (instHPow.hPow l 2) 1))           ((Finset.Icc 1 l).prod fun i => instHSub.hSub (instHPow.hPow (Fintype.card F).cast (instHMul.hMul 2 i)) 1)))",
+      "WeylTransferFiniteFields.transposeWeylCount_three": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Eq (ringChar F) 3 →     Eq (WeylTransferFiniteFields.transposeWeylCount F 3).cast       (instHMul.hMul (instHPow.hPow (Fintype.card F).cast 2) (instHSub.hSub (instHPow.hPow (Fintype.card F).cast 2) 1))",
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (m : Nat), Eq (WeylTransferFiniteFields.hermNormalCount K q m) (WeylTransferFiniteFields.skewCommutingCount K q m)",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Iff     (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F)       (WeylTransferFiniteFields.weylSeries F))     (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F)       (WeylTransferFiniteFields.commutingSeries F))",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     Iff       (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q)         (WeylTransferFiniteFields.hermSeries K q))       (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q)         (WeylTransferFiniteFields.skewCommutingSeries K q))",
+      "WeylTransferFiniteFields.weyl_series_coeff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Eq     (instHDiv.hDiv (WeylTransferFiniteFields.weylCount F n).cast       (Fintype.card (Matrix.GeneralLinearGroup (Fin n) F)).cast)     (ite (Nat.instDvd.dvd (ringChar F) n)       (instHDiv.hDiv (WeylTransferFiniteFields.commutingCount F (instHDiv.hDiv n (ringChar F))).cast         (Fintype.card (Matrix.GeneralLinearGroup (Fin (instHDiv.hDiv n (ringChar F))) F)).cast)       0)",
+      "WeylTransferFiniteFields.transpose_series_coeff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Eq     (instHDiv.hDiv (WeylTransferFiniteFields.transposeWeylCount F n).cast       (WeylTransferFiniteFields.orthogonalCount F n).cast)     (ite (Nat.instDvd.dvd (ringChar F) n)       (instHDiv.hDiv (WeylTransferFiniteFields.transposeNormalCount F (instHDiv.hDiv n (ringChar F))).cast         (WeylTransferFiniteFields.orthogonalCount F (instHDiv.hDiv n (ringChar F))).cast)       0)",
+      "WeylTransferFiniteFields.herm_series_coeff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (n : Nat),       Eq         (instHDiv.hDiv (WeylTransferFiniteFields.hermWeylCount K q n).cast           (WeylTransferFiniteFields.unitaryCount K q n).cast)         (ite (Nat.instDvd.dvd (ringChar K) n)           (instHDiv.hDiv (WeylTransferFiniteFields.hermNormalCount K q (instHDiv.hDiv n (ringChar K))).cast             (WeylTransferFiniteFields.unitaryCount K q (instHDiv.hDiv n (ringChar K))).cast)           0)",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   WeylTransferFiniteFields.FeitFineHyp F →     WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F)       (WeylTransferFiniteFields.weylSeries F)",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     WeylTransferFiniteFields.FulmanGuralnickHyp K q →       WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q)         (WeylTransferFiniteFields.hermSeries K q)"
+    },
+    "trusted_definition_surface": [
+      "WeylTransferFiniteFields.FeitFineHyp (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.FulmanGuralnickHyp (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.commutingCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.commutingSeries (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.feitFineFactor (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.frobStar (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.fulmanGuralnickFactor (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.hermFactor (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.hermNormalCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.hermSeries (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.hermWeylCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.orthogonalCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.skewCommutingCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.skewCommutingSeries (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.transposeNormalCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.transposeWeylCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.unitaryCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.weylCount (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.weylFactor (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.weylSeries (WeylTransferFiniteFields.Basic)"
+    ],
+    "custom_definition_count": 21,
+    "spec_comparator_checked": 37,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ¬ringChar F ∣ n → WeylTransferFiniteFields.weylCount F n = 0",
+      "WeylTransferFiniteFields.weylCount_transfer": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < m → WeylTransferFiniteFields.weylCount F (ringChar F * m) * Fintype.card (GL (Fin m) F) = Fintype.card (GL (Fin (ringChar F * m)) F) * WeylTransferFiniteFields.commutingCount F m",
+      "WeylTransferFiniteFields.weylCount_char": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ↑(WeylTransferFiniteFields.weylCount F (ringChar F)) * (↑(Fintype.card F) - 1) = ↑(Fintype.card F) ^ 2 * ↑(Fintype.card (GL (Fin (ringChar F)) F))",
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → ↑(WeylTransferFiniteFields.weylCount F 2) = ↑(Fintype.card F) ^ 3 * (↑(Fintype.card F) ^ 2 - 1)",
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ¬ringChar F ∣ n → WeylTransferFiniteFields.transposeWeylCount F n = 0",
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < m → WeylTransferFiniteFields.transposeWeylCount F (ringChar F * m) * WeylTransferFiniteFields.orthogonalCount F m = WeylTransferFiniteFields.orthogonalCount F (ringChar F * m) * WeylTransferFiniteFields.transposeNormalCount F m",
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → WeylTransferFiniteFields.transposeWeylCount F (ringChar F) * 2 = Fintype.card F * WeylTransferFiniteFields.orthogonalCount F (ringChar F)",
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → WeylTransferFiniteFields.transposeWeylCount F 2 = Fintype.card F ^ 2",
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (n : ℕ), ¬ringChar K ∣ n → WeylTransferFiniteFields.hermWeylCount K q n = 0",
+      "WeylTransferFiniteFields.hermWeylCount_transfer": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), 0 < m → WeylTransferFiniteFields.hermWeylCount K q (ringChar K * m) * WeylTransferFiniteFields.unitaryCount K q m = WeylTransferFiniteFields.unitaryCount K q (ringChar K * m) * WeylTransferFiniteFields.hermNormalCount K q m",
+      "WeylTransferFiniteFields.hermWeylCount_char": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → WeylTransferFiniteFields.hermWeylCount K q (ringChar K) * (q + 1) = q ^ 2 * WeylTransferFiniteFields.unitaryCount K q (ringChar K)",
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ringChar K = 2 → ↑(WeylTransferFiniteFields.hermWeylCount K q 2) = ↑q ^ 3 * (↑q ^ 2 - 1)",
+      "WeylTransferFiniteFields.orthogonalCount_odd": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → ∀ (l : ℕ), ↑(WeylTransferFiniteFields.orthogonalCount F (2 * l + 1)) = 2 * ↑(Fintype.card F) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1)",
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (l : ℕ), ringChar F = 2 * l + 1 → ↑(WeylTransferFiniteFields.orthogonalCount F (ringChar F)) = 2 * ↑(Fintype.card F) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1) ∧ ↑(WeylTransferFiniteFields.transposeWeylCount F (ringChar F)) = ↑(Fintype.card F) ^ (l ^ 2 + 1) * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1)",
+      "WeylTransferFiniteFields.transposeWeylCount_three": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 3 → ↑(WeylTransferFiniteFields.transposeWeylCount F 3) = ↑(Fintype.card F) ^ 2 * (↑(Fintype.card F) ^ 2 - 1)",
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q) (WeylTransferFiniteFields.hermSeries K q) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q) (WeylTransferFiniteFields.skewCommutingSeries K q))"
+    },
+    "statement_sha256": {
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "11b64235459b4788abd6a71034406a8bcb49831a61e2b827a16d7adabc366efd",
+      "WeylTransferFiniteFields.weylCount_transfer": "c89ac465b6ed7eb592ed2fa8fa936c48dda103f3d3bb93c44a25b3d7a8f5d83f",
+      "WeylTransferFiniteFields.weylCount_char": "102e168e468e26d02b8a8ab4e54e8b86edf767f21735b5851558e6c491eff7e5",
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": "4d336df5e7e923b6866a8a6f1483cea2048ec54096ca3eb45935af8bfa8059fa",
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": "3ce4ddd7ccad3c04503e69eb6d21adfa12a394022120e37e593489969e05b8c7",
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": "d4e1d58c5b382851917001b1a8e1fc63eaa46eaf4826f1bf070622e164f9f67b",
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": "2d7acb4325fe743e61b0773d51152e495525c2e50d4bb3f1b5393210934f658c",
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": "111f4c694d6fe0e27713ef0d02d64a1517ec676407503a5e8b9bac7564d90a98",
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": "c22f5d5c12fed57b65e00e23cdc35fcfa2c996f1d478f5ac51020ad37c8aeb06",
+      "WeylTransferFiniteFields.hermWeylCount_transfer": "18c79c2b85633f614c220c72297c7a71d5d6bddbeef464d00ab9bbf094d56db8",
+      "WeylTransferFiniteFields.hermWeylCount_char": "25d0b3335e1443f5200156209b3f2090ebdf68d961e5d351d796a701d61cebc8",
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": "aae68cec70cfb9e17627442dde7de1c8342157ff2a6d1e8d3152f20f898c51d7",
+      "WeylTransferFiniteFields.orthogonalCount_odd": "a3191f9ec5e955baa34923da64d7c12b73ac680d14dcdd1127085736395e0f22",
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": "2ff471545f79ab2bf17ceead18eeb5f521e75a88a8a883882b66fe69447bef28",
+      "WeylTransferFiniteFields.transposeWeylCount_three": "e5bfadcdb34d1b2b08e35fa725afc0956698752c05e91c1ee914132aa8d2b760",
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d"
+    },
+    "binders": {
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": 6,
+      "WeylTransferFiniteFields.weylCount_transfer": 6,
+      "WeylTransferFiniteFields.weylCount_char": 4,
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": 5,
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": 6,
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": 6,
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": 5,
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": 5,
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": 8,
+      "WeylTransferFiniteFields.hermWeylCount_transfer": 8,
+      "WeylTransferFiniteFields.hermWeylCount_char": 6,
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": 7,
+      "WeylTransferFiniteFields.orthogonalCount_odd": 6,
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": 6,
+      "WeylTransferFiniteFields.transposeWeylCount_three": 5,
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": 7,
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": 4,
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": 6
+    },
+    "nonvacuity": {
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True",
+      "WeylTransferFiniteFields.weylCount_transfer": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F) (m : ℕ) (_ : 0 < m), True",
+      "WeylTransferFiniteFields.weylCount_char": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F), True",
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F = 2), True",
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True",
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F) (m : ℕ) (_ : 0 < m), True",
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F ≠ 2), True",
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F = 2), True",
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": "∃ (K : Type) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (n : ℕ) (_ : ¬ringChar K ∣ n), True",
+      "WeylTransferFiniteFields.hermWeylCount_transfer": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (m : ℕ) (_ : 0 < m), True",
+      "WeylTransferFiniteFields.hermWeylCount_char": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True",
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": "∃ (K : Type) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (_ : ringChar K = 2), True",
+      "WeylTransferFiniteFields.orthogonalCount_odd": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F ≠ 2) (l : ℕ), True",
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (l : ℕ) (_ : ringChar F = 2 * l + 1), True",
+      "WeylTransferFiniteFields.transposeWeylCount_three": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F = 3), True",
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (m : ℕ), True",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F), True",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True"
+    },
+    "witnesses": {
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": [
+        "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": [
+        "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+        "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.hermWeylCount_char": [
+        "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+        "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd": [
+        "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.hermWeylCount_transfer": [
+        "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": [
+        "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.orthogonalCount_odd": [
+        "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed": [
+        "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two": [
+        "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd": [
+        "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_three": [
+        "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_transfer": [
+        "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_transfer_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two": [
+        "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weylCount_char": [
+        "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": [
+        "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weylCount_transfer": [
+        "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_transfer_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two": [
+        "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+        "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": [
+        "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
+      ]
+    },
+    "surface": [
+      "WeylTransferFiniteFields.weylCount",
+      "WeylTransferFiniteFields.commutingCount",
+      "WeylTransferFiniteFields.transposeWeylCount",
+      "WeylTransferFiniteFields.transposeNormalCount",
+      "WeylTransferFiniteFields.orthogonalCount",
+      "WeylTransferFiniteFields.hermWeylCount",
+      "WeylTransferFiniteFields.frobStar",
+      "WeylTransferFiniteFields.hermNormalCount",
+      "WeylTransferFiniteFields.unitaryCount",
+      "WeylTransferFiniteFields.skewCommutingCount",
+      "WeylTransferFiniteFields.commutingSeries",
+      "WeylTransferFiniteFields.feitFineFactor",
+      "WeylTransferFiniteFields.weylSeries",
+      "WeylTransferFiniteFields.weylFactor",
+      "WeylTransferFiniteFields.IsProdExpansion",
+      "WeylTransferFiniteFields.skewCommutingSeries",
+      "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "WeylTransferFiniteFields.hermSeries",
+      "WeylTransferFiniteFields.hermFactor"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.commutingSeries",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.feitFineFactor",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at PowerSeries"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at PowerSeries"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.hermFactor",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at PowerSeries"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.hermSeries",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.weylFactor",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at PowerSeries"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.weylSeries",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.frobStar",
+          "WeylTransferFiniteFields.e12"
+        ],
+        "name": "WeylTransferFiniteFields.frobStar_e12_ne",
+        "statement": "WeylTransferFiniteFields.frobStar 2 WeylTransferFiniteFields.e12 ≠ WeylTransferFiniteFields.e12"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.hermWeylCount",
+          "WeylTransferFiniteFields.frobStar"
+        ],
+        "name": "WeylTransferFiniteFields.hermWeylCount.eq_1",
+        "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q n : ℕ), WeylTransferFiniteFields.hermWeylCount K q n = Fintype.card { A : Matrix (Fin n) (Fin n) K // A * WeylTransferFiniteFields.frobStar q A - WeylTransferFiniteFields.frobStar q A * A = 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.hermWeylCount"
+        ],
+        "name": "WeylTransferFiniteFields.hermWeylCount_one_not_pos",
+        "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), ¬0 < WeylTransferFiniteFields.hermWeylCount K q 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.orthogonalCount"
+        ],
+        "name": "WeylTransferFiniteFields.orthogonalCount_ne_all",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < m → WeylTransferFiniteFields.orthogonalCount F m ≠ Fintype.card (Matrix (Fin m) (Fin m) F)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F = 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.transposeWeylCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_zmod2_two_pos",
+        "statement": "0 < WeylTransferFiniteFields.transposeWeylCount (ZMod 2) 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.transposeWeylCount"
+        ],
+        "name": "WeylTransferFiniteFields.transposeWeylCount.eq_1",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), WeylTransferFiniteFields.transposeWeylCount F n = Fintype.card { A : Matrix (Fin n) (Fin n) F // A * A.transpose - A.transpose * A = 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.unitaryCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.unitaryCount_zmod2_pos",
+        "statement": "0 < WeylTransferFiniteFields.unitaryCount (ZMod 2) 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.IsProdExpansion"
+        ],
+        "name": "WeylTransferFiniteFields.isProdExpansion_one",
+        "statement": "WeylTransferFiniteFields.IsProdExpansion (fun (x : ℕ) => 1) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.fulmanGuralnickFactor"
+        ],
+        "name": "WeylTransferFiniteFields.fulmanGuralnickFactor_ne_zero",
+        "statement": "∀ (q : ℕ) (ij : ℕ × ℕ), WeylTransferFiniteFields.fulmanGuralnickFactor q ij ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.hermWeylCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.hermWeylCount_zmod2_pos",
+        "statement": "0 < WeylTransferFiniteFields.hermWeylCount (ZMod 2) 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.weylCount"
+        ],
+        "name": "WeylTransferFiniteFields.weylCount.eq_1",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), WeylTransferFiniteFields.weylCount F n = Fintype.card { AB : Matrix (Fin n) (Fin n) F × Matrix (Fin n) (Fin n) F // AB.1 * AB.2 - AB.2 * AB.1 = 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.hermNormalCount"
+        ],
+        "name": "WeylTransferFiniteFields.hermNormalCount_pos",
+        "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q m : ℕ), 0 < WeylTransferFiniteFields.hermNormalCount K q m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F = 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x : Fintype K) (x_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.feitFineFactor"
+        ],
+        "name": "WeylTransferFiniteFields.feitFineFactor_ne_zero",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), WeylTransferFiniteFields.feitFineFactor F ij ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F ≠ 2) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x : Fintype F) (x : DecidableEq F), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x : Fintype F) (x : DecidableEq F), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.transposeWeylCount"
+        ],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_one_not_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ¬0 < WeylTransferFiniteFields.transposeWeylCount F 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x : Fintype F) (x : DecidableEq F) (m : ℕ) (_ : 0 < m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.skewCommutingSeries",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.skewCommutingSeries_zmod2_ne_zero",
+        "statement": "WeylTransferFiniteFields.skewCommutingSeries (ZMod 2) 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (n : ℕ) (_ : ¬ringChar K ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.fulmanGuralnickFactor"
+        ],
+        "name": "WeylTransferFiniteFields.fulmanGuralnickFactor.eq_1",
+        "statement": "∀ (q : ℕ) (ij : ℕ × ℕ), WeylTransferFiniteFields.fulmanGuralnickFactor q ij = (1 - PowerSeries.C ((-1) ^ ij.2 * ↑q ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ij.1 + 1))⁻¹"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.weylCount"
+        ],
+        "name": "WeylTransferFiniteFields.weylCount_one_not_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ¬0 < WeylTransferFiniteFields.weylCount F 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.IsProdExpansion"
+        ],
+        "name": "WeylTransferFiniteFields.isProdExpansion_one_not_zero",
+        "statement": "¬WeylTransferFiniteFields.IsProdExpansion (fun (x : ℕ) => 1) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.hermSeries"
+        ],
+        "name": "WeylTransferFiniteFields.hermSeries_coeff_one",
+        "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), (PowerSeries.coeff 1) (WeylTransferFiniteFields.hermSeries K q) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x : Fintype K) (x_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (m : ℕ) (_ : 0 < m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.fulmanGuralnickFactor"
+        ],
+        "name": "WeylTransferFiniteFields.fulmanGuralnickFactor_constantCoeff",
+        "statement": "∀ (q : ℕ) (ij : ℕ × ℕ), PowerSeries.constantCoeff (WeylTransferFiniteFields.fulmanGuralnickFactor q ij) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.hermNormalCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.hermNormalCount_zmod2_ne_all",
+        "statement": "WeylTransferFiniteFields.hermNormalCount (ZMod 2) 2 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.commutingSeries"
+        ],
+        "name": "WeylTransferFiniteFields.commutingSeries_ne_zero",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.commutingSeries F ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.hermSeries",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.hermSeries_zmod2_ne_zero",
+        "statement": "WeylTransferFiniteFields.hermSeries (ZMod 2) 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.hermFactor"
+        ],
+        "name": "WeylTransferFiniteFields.hermFactor_constantCoeff",
+        "statement": "∀ (K : Type) [inst : Field K] [Fintype K] (q : ℕ) (ij : ℕ × ℕ), PowerSeries.constantCoeff (WeylTransferFiniteFields.hermFactor K q ij) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x : Fintype K) (x_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.weylCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.weylCount_zmod2_two_pos",
+        "statement": "0 < WeylTransferFiniteFields.weylCount (ZMod 2) 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F ≠ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.skewCommutingSeries",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.skewCommutingSeries_zmod2_coeff_one_pos",
+        "statement": "0 < (PowerSeries.coeff 1) (WeylTransferFiniteFields.skewCommutingSeries (ZMod 2) 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.unitaryCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.unitaryCount_zmod2_ne_all",
+        "statement": "WeylTransferFiniteFields.unitaryCount (ZMod 2) 2 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x : Fintype F) (x : DecidableEq F) (m : ℕ) (_ : 0 < m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x : Fintype K) (x_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.orthogonalCount"
+        ],
+        "name": "WeylTransferFiniteFields.orthogonalCount_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < WeylTransferFiniteFields.orthogonalCount F m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.commutingSeries"
+        ],
+        "name": "WeylTransferFiniteFields.commutingSeries_coeff_one_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], 0 < (PowerSeries.coeff 1) (WeylTransferFiniteFields.commutingSeries F)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (_ : ringChar K = 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.feitFineFactor"
+        ],
+        "name": "WeylTransferFiniteFields.feitFineFactor.eq_1",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), WeylTransferFiniteFields.feitFineFactor F ij = (1 - PowerSeries.C (↑(Fintype.card F) ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ij.1 + 1))⁻¹"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.commutingCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.commutingCount_zmod2_two_ne_all",
+        "statement": "WeylTransferFiniteFields.commutingCount (ZMod 2) 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2) × Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.skewCommutingCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.skewCommutingCount_zmod2_ne_all",
+        "statement": "WeylTransferFiniteFields.skewCommutingCount (ZMod 2) 2 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2) × Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (l : ℕ) (_ : ringChar F = 2 * l + 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.weylFactor"
+        ],
+        "name": "WeylTransferFiniteFields.weylFactor_constantCoeff",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), PowerSeries.constantCoeff (WeylTransferFiniteFields.weylFactor F ij) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.frobStar"
+        ],
+        "name": "WeylTransferFiniteFields.frobStar_one",
+        "statement": "∀ {K : Type} [inst : Field K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K), WeylTransferFiniteFields.frobStar 1 A = A.transpose"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.feitFineFactor"
+        ],
+        "name": "WeylTransferFiniteFields.feitFineFactor_constantCoeff",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), PowerSeries.constantCoeff (WeylTransferFiniteFields.feitFineFactor F ij) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F = 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.transposeNormalCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.transposeNormalCount_zmod2_two_ne_all",
+        "statement": "WeylTransferFiniteFields.transposeNormalCount (ZMod 2) 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.skewCommutingCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.skewCommutingCount_zmod2_pos",
+        "statement": "0 < WeylTransferFiniteFields.skewCommutingCount (ZMod 2) 2 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.weylFactor"
+        ],
+        "name": "WeylTransferFiniteFields.weylFactor_ne_zero",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), WeylTransferFiniteFields.weylFactor F ij ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.hermFactor"
+        ],
+        "name": "WeylTransferFiniteFields.hermFactor_ne_zero",
+        "statement": "∀ (K : Type) [inst : Field K] [Fintype K] (q : ℕ) (ij : ℕ × ℕ), WeylTransferFiniteFields.hermFactor K q ij ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.transposeNormalCount"
+        ],
+        "name": "WeylTransferFiniteFields.transposeNormalCount_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < WeylTransferFiniteFields.transposeNormalCount F m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.weylSeries"
+        ],
+        "name": "WeylTransferFiniteFields.weylSeries_coeff_one",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], (PowerSeries.coeff 1) (WeylTransferFiniteFields.weylSeries F) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.commutingCount"
+        ],
+        "name": "WeylTransferFiniteFields.commutingCount_pos",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < WeylTransferFiniteFields.commutingCount F m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.weylSeries",
+          "WeylTransferFiniteFields.commutingSeries"
+        ],
+        "name": "WeylTransferFiniteFields.weylSeries_ne_commutingSeries",
+        "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.weylSeries F ≠ WeylTransferFiniteFields.commutingSeries F"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "62fac9798d8516e3f78592504af685cf99e4ed90f0aa84e1695337097c4d4222"
+  },
+  "target": "WeylTransferFiniteFields",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "WeylTransferFiniteFields/Sanity.lean",
+  "source_doc": "/work/build/weyl-transfer-finite-fields/lean/sources/report.md",
+  "source_files": 21,
+  "sources_sha256": "5b5d8e56eb56e39ce79f7b82c0d5adc8469b706d041e28a77525c645963ac2dc",
+  "per_file_sha256": {
+    "WeylTransferFiniteFields.lean": "ed13cc833a5fc6050b1731863bb97ed00c14fd2fd222f7d164ced570d89c4d6f",
+    "WeylTransferFiniteFields/Algebra.lean": "b6d8ad149391201f5e63f8dd17b2f5d7db0b7360bd9c1f76edf96abb49fb84c8",
+    "WeylTransferFiniteFields/Basic.lean": "2e9ae8ee1f741ff8fcbdb2e2fafa264a53c3122a516868ceb1b52f14d4344c0d",
+    "WeylTransferFiniteFields/Blocks.lean": "bfd5ff6d38ee0a787263f202ce5d8832ddc1de099607db1fc0aa00518e33c5af",
+    "WeylTransferFiniteFields/FormClasses.lean": "5b911f68013dac66b0c1cd54087c2c3705385e7a5464a7004b62cfddd16d6390",
+    "WeylTransferFiniteFields/Forms.lean": "411ceb147b345178cdabd797ce9e3a533ec7a1a60e9605acb575dc02f4be9e90",
+    "WeylTransferFiniteFields/HermDecomp.lean": "df6c33a06e41c098ed110a1a38ed2350a1f794d8294e4ded3e985d90a2363ebe",
+    "WeylTransferFiniteFields/Hermitian.lean": "ad1ff4eda9339470178f5747efb3e351bb19f45ef0bed201ab28616ee8012c58",
+    "WeylTransferFiniteFields/Model.lean": "c819284cf831bc1a368cd29d857d91e9c31702ff6ec552576a8c3757f06e8f9c",
+    "WeylTransferFiniteFields/OddOrthogonal.lean": "02bdacce0560c038d6a2e59baaa6e32e30946d5c2140b6d15e6b6b7a520a0391",
+    "WeylTransferFiniteFields/Sanity.lean": "34e88e1df9674e8d4184a21f454fb7bd19b372333c06eecd3f9e1a30dccb698b",
+    "WeylTransferFiniteFields/SeriesTransfer.lean": "074d1e2b71a85a5162d43d327d5aa597663f32463e11c2cde5d8570fbbe09709",
+    "WeylTransferFiniteFields/SigmaTransfer.lean": "9019ec346e4657c40552d860455650cd34307000dead089ad339adb2076b2a98",
+    "WeylTransferFiniteFields/Small.lean": "ecaff22443d0f000de50be0d0d038ede9c53bdf10a204232c92554bcf2f89583",
+    "WeylTransferFiniteFields/Star.lean": "b4b5d80f112ec88b42dbfe3ccbb0cb99377f29806da6ad817b06cc4a864711f3",
+    "WeylTransferFiniteFields/Structure.lean": "3a624576e9235a4f2c7c74e4e0008a3042535bc7e450a58776093f6662093bab",
+    "WeylTransferFiniteFields/Trace.lean": "a4732701cf6ec889b2268f3612abccfa623144b06150687c4f92be0caf5495cd",
+    "WeylTransferFiniteFields/TransferGL.lean": "4caca8cf074133afa4bc6c88fe0fe57c51d584f1ac0c7c8263e0f61f888144a6",
+    "WeylTransferFiniteFields/TwoByTwo.lean": "161afe562907ade96f21cd8b1acff6a54bc7a2f89104ffb1eac5e710165dc139",
+    "WeylTransferFiniteFields/Verify.lean": "e432fce1662b072e16520bc880a7e7f53644f4da4cf6af38213699825a206f1e",
+    "WeylTransferFiniteFields/Weyl.lean": "10fd3a07af35c24766495696145d581b036d5dc7bfbff0c66c1ea11e9060ec62"
+  },
+  "per_file_code_signatures": {
+    "WeylTransferFiniteFields.lean": {
+      "code_sha256": "273cddc64b94f899f3a47992e3816fd2a33a7828a9028a8abda5b21ce2437b3b",
+      "code_lines": 2,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Algebra.lean": {
+      "code_sha256": "0a2baff6d68aba106d787d15e69cb246e1a14e0cd46879cb9ede9092ecf527b8",
+      "code_lines": 340,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Basic.lean": {
+      "code_sha256": "0015422ad350dccb1d760d5e6a25ed2f2cefd589404102f77f67fa1c289f011e",
+      "code_lines": 388,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "mod_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "mod_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "mod_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "mod_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Blocks.lean": {
+      "code_sha256": "4ad5688d0377dc75e2b141983efc83f91b0fda5a1ef35b394be907badbf93c90",
+      "code_lines": 161,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/FormClasses.lean": {
+      "code_sha256": "489273d448ada2e2187243c89d4e6cece75245c752eecdc69d286bc4033991bd",
+      "code_lines": 321,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Forms.lean": {
+      "code_sha256": "ee4e72128155210b88d9500a61ddaf74fe6f294c050a6cb6cc056a9ec486a0a8",
+      "code_lines": 489,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/HermDecomp.lean": {
+      "code_sha256": "2fb6e75664c853be6191b1a0eaa6245aeb84bca700fdf0c195da17a72c0562fb",
+      "code_lines": 185,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "mod_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "mod_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Hermitian.lean": {
+      "code_sha256": "fdbdce8942e7c9d662ec3f2921445d1a0a2c665f2847a88afd25bfea15ebdfde",
+      "code_lines": 215,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Model.lean": {
+      "code_sha256": "d9e9e1011917719a356c7596e5308dcaa9358ef2a844750cddd385beb808fdb6",
+      "code_lines": 356,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/OddOrthogonal.lean": {
+      "code_sha256": "034483879d324184f93f593e17c3fe8eeccc984dab230c6754d1b13ccf379a1f",
+      "code_lines": 534,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "mod_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          501,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Sanity.lean": {
+      "code_sha256": "f9da1bf3cb327733c81bc783013ff4d2fa9a3280a734aa16f8f224f2b0a0df14",
+      "code_lines": 286,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "mod_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "mod_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "mod_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "mod_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "mod_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "mod_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "mod_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "mod_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "mod_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/SeriesTransfer.lean": {
+      "code_sha256": "0b30d9f7a18131cc8fd5d34fa5eb63c027d764da8d6ea6dc965ac6edd996bc4d",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/SigmaTransfer.lean": {
+      "code_sha256": "b74e5f381b4e7676d88df4f422a45832a8ece00a6d51782fb3e10a309e9b22cc",
+      "code_lines": 389,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Small.lean": {
+      "code_sha256": "3f6f6adfcdbb454abdcc20339f0dba3a9f3411af2b452a4765f27f08cd9b85c7",
+      "code_lines": 83,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Star.lean": {
+      "code_sha256": "2a3eced87fa53a10f1eebfd706c35524b3a45ca1ac84a7c1c5715d3a17e1ce18",
+      "code_lines": 287,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "mod_doc"
+        ],
+        [
+          215,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Structure.lean": {
+      "code_sha256": "a15500100a1c7699d86ae14bb65ef6aa8c0080db77974aaa5a2560ed73fcd986",
+      "code_lines": 541,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "mod_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Trace.lean": {
+      "code_sha256": "aa70b000799797e099cf63f415429f3f1737d8296875e6afbf32094f3b45834a",
+      "code_lines": 22,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/TransferGL.lean": {
+      "code_sha256": "1fb199d0b1dd91bbeffd1320d09c8af57379bafa7d71521ae7cf510724f859aa",
+      "code_lines": 193,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/TwoByTwo.lean": {
+      "code_sha256": "c6edaecccb64bd0670811ec64f92c64283bbf6baabade13308f4bed3879dd17d",
+      "code_lines": 140,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Verify.lean": {
+      "code_sha256": "ad6af69c2d6159cee323e963fe701b4d6823d43217fe6009a7472fcbe0aac988",
+      "code_lines": 25,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WeylTransferFiniteFields/Weyl.lean": {
+      "code_sha256": "16635e53889afbee10157a6f7c643421c51fdead7906a4057f42a5393d67f1f0",
+      "code_lines": 84,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d0f0f8546c35135b71e41e0e63d7d46a6471aa13c25636c63e64f3975c1ef2be",
+    "lakefile.toml": "ce3cea3e2e4791cba00e898aa6da45d5616ae2e1a68f4d845dcefc437914163c"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
+      "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
+      "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+      "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
+      "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
+      "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
+      "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous",
+      "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+      "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+      "WeylTransferFiniteFields.weylCount_zmod2_two_pos",
+      "WeylTransferFiniteFields.weylCount_one_not_pos",
+      "WeylTransferFiniteFields.commutingCount_pos",
+      "WeylTransferFiniteFields.commutingCount_zmod2_two_ne_all",
+      "WeylTransferFiniteFields.transposeWeylCount_zmod2_two_pos",
+      "WeylTransferFiniteFields.transposeWeylCount_one_not_pos",
+      "WeylTransferFiniteFields.transposeNormalCount_pos",
+      "WeylTransferFiniteFields.transposeNormalCount_zmod2_two_ne_all",
+      "WeylTransferFiniteFields.orthogonalCount_pos",
+      "WeylTransferFiniteFields.orthogonalCount_ne_all",
+      "WeylTransferFiniteFields.frobStar_one",
+      "WeylTransferFiniteFields.frobStar_e12_ne",
+      "WeylTransferFiniteFields.hermWeylCount_zmod2_pos",
+      "WeylTransferFiniteFields.hermWeylCount_one_not_pos",
+      "WeylTransferFiniteFields.hermNormalCount_pos",
+      "WeylTransferFiniteFields.hermNormalCount_zmod2_ne_all",
+      "WeylTransferFiniteFields.unitaryCount_zmod2_pos",
+      "WeylTransferFiniteFields.unitaryCount_zmod2_ne_all",
+      "WeylTransferFiniteFields.skewCommutingCount_zmod2_pos",
+      "WeylTransferFiniteFields.skewCommutingCount_zmod2_ne_all",
+      "WeylTransferFiniteFields.isProdExpansion_one",
+      "WeylTransferFiniteFields.isProdExpansion_one_not_zero",
+      "WeylTransferFiniteFields.weylSeries_coeff_one",
+      "WeylTransferFiniteFields.commutingSeries_coeff_one_pos",
+      "WeylTransferFiniteFields.weylSeries_ne_commutingSeries",
+      "WeylTransferFiniteFields.commutingSeries_ne_zero",
+      "WeylTransferFiniteFields.hermSeries_coeff_one",
+      "WeylTransferFiniteFields.hermSeries_zmod2_ne_zero",
+      "WeylTransferFiniteFields.skewCommutingSeries_zmod2_coeff_one_pos",
+      "WeylTransferFiniteFields.skewCommutingSeries_zmod2_ne_zero",
+      "WeylTransferFiniteFields.feitFineFactor_constantCoeff",
+      "WeylTransferFiniteFields.feitFineFactor_ne_zero",
+      "WeylTransferFiniteFields.weylFactor_constantCoeff",
+      "WeylTransferFiniteFields.weylFactor_ne_zero",
+      "WeylTransferFiniteFields.fulmanGuralnickFactor_constantCoeff",
+      "WeylTransferFiniteFields.fulmanGuralnickFactor_ne_zero",
+      "WeylTransferFiniteFields.hermFactor_constantCoeff",
+      "WeylTransferFiniteFields.hermFactor_ne_zero"
+    ],
+    "nonvacuous_witnesses": 18,
+    "positive_tests": 19,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "blind_spec": null
+}

@@ -1,0 +1,340 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.IsProdExpansion",
+      "type": "{ι : Type} → (ι → PowerSeries ℝ) → PowerSeries ℝ → Prop",
+      "value": "fun {ι : Type} (f : ι → PowerSeries ℝ) (S : PowerSeries ℝ) =>\n  ∀ (n : ℕ),\n    Filter.Tendsto (fun (s : Finset ι) => (PowerSeries.coeff n) (∏ i ∈ s, f i)) Filter.atTop\n      (nhds ((PowerSeries.coeff n) S))",
+      "value_typed": "fun {ι : Type} (f : ι → PowerSeries ℝ) (S : PowerSeries ℝ) =>\n  ∀ (n : ℕ),\n    Filter.Tendsto (fun (s : Finset ι) => (PowerSeries.coeff n : PowerSeries ℝ → ℝ) (∏ i ∈ s, f i)) Filter.atTop\n      (nhds ((PowerSeries.coeff n : PowerSeries ℝ → ℝ) S))"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.commutingCount",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (m : ℕ) =>\n  Fintype.card { CD : Matrix (Fin m) (Fin m) F × Matrix (Fin m) (Fin m) F // CD.1 * CD.2 = CD.2 * CD.1 }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.commutingSeries",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (m : ℕ) => ↑(WeylTransferFiniteFields.commutingCount F m) / ↑(Fintype.card (GL (Fin m) F))",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (m : ℕ) =>\n    (↑(WeylTransferFiniteFields.commutingCount F m) : ℝ) / (↑(Fintype.card (GL (Fin m) F)) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.feitFineFactor",
+      "type": "(F : Type) → [Field F] → [Fintype F] → ℕ × ℕ → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) =>\n  (1 - PowerSeries.C (↑(Fintype.card F) ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ij.1 + 1))⁻¹",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) =>\n  (1 - (PowerSeries.C : ℝ → PowerSeries ℝ) ((↑(Fintype.card F) : ℝ) ^ (1 - (↑ij.2 : ℤ))) * PowerSeries.X ^ (ij.1 + 1))⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.frobStar",
+      "type": "{K : Type} → [Field K] → {n : ℕ} → ℕ → Matrix (Fin n) (Fin n) K → Matrix (Fin n) (Fin n) K",
+      "value": "fun {K : Type} [Field K] {n : ℕ} (q : ℕ) (A : Matrix (Fin n) (Fin n) K) => (A.map fun (x : K) => x ^ q).transpose"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "type": "ℕ → ℕ × ℕ → PowerSeries ℝ",
+      "value": "fun (q : ℕ) (ij : ℕ × ℕ) => (1 - PowerSeries.C ((-1) ^ ij.2 * ↑q ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ij.1 + 1))⁻¹",
+      "value_typed": "fun (q : ℕ) (ij : ℕ × ℕ) =>\n  (1 - (PowerSeries.C : ℝ → PowerSeries ℝ) ((-1) ^ ij.2 * (↑q : ℝ) ^ (1 - (↑ij.2 : ℤ))) * PowerSeries.X ^ (ij.1 + 1))⁻¹"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.hermFactor",
+      "type": "(K : Type) → [Field K] → ℕ → ℕ × ℕ → PowerSeries ℝ",
+      "value": "fun (K : Type) [Field K] (q : ℕ) (ij : ℕ × ℕ) =>\n  (1 - PowerSeries.C ((-1) ^ ij.2 * ↑q ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ringChar K * (ij.1 + 1)))⁻¹",
+      "value_typed": "fun (K : Type) [Field K] (q : ℕ) (ij : ℕ × ℕ) =>\n  (1 -\n      (PowerSeries.C : ℝ → PowerSeries ℝ) ((-1) ^ ij.2 * (↑q : ℝ) ^ (1 - (↑ij.2 : ℤ))) *\n        PowerSeries.X ^ (ringChar K * (ij.1 + 1)))⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.hermNormalCount",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → ℕ → ℕ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q m : ℕ) =>\n  Fintype.card\n    { X : Matrix (Fin m) (Fin m) K //\n      X * WeylTransferFiniteFields.frobStar q X = WeylTransferFiniteFields.frobStar q X * X }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.hermSeries",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → PowerSeries ℝ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q : ℕ) =>\n  PowerSeries.mk fun (n : ℕ) =>\n    ↑(WeylTransferFiniteFields.hermWeylCount K q n) / ↑(WeylTransferFiniteFields.unitaryCount K q n)",
+      "value_typed": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q : ℕ) =>\n  PowerSeries.mk fun (n : ℕ) =>\n    (↑(WeylTransferFiniteFields.hermWeylCount K q n) : ℝ) / (↑(WeylTransferFiniteFields.unitaryCount K q n) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.hermWeylCount",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → ℕ → ℕ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q n : ℕ) =>\n  Fintype.card\n    { A : Matrix (Fin n) (Fin n) K //\n      A * WeylTransferFiniteFields.frobStar q A - WeylTransferFiniteFields.frobStar q A * A = 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.orthogonalCount",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (m : ℕ) =>\n  Fintype.card { g : Matrix (Fin m) (Fin m) F // g * g.transpose = 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.skewCommutingCount",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → ℕ → ℕ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q m : ℕ) =>\n  Fintype.card\n    { S : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K //\n      WeylTransferFiniteFields.frobStar q S.1 = -S.1 ∧\n        WeylTransferFiniteFields.frobStar q S.2 = -S.2 ∧ S.1 * S.2 = S.2 * S.1 }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.skewCommutingSeries",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → PowerSeries ℝ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q : ℕ) =>\n  PowerSeries.mk fun (m : ℕ) =>\n    ↑(WeylTransferFiniteFields.skewCommutingCount K q m) / ↑(WeylTransferFiniteFields.unitaryCount K q m)",
+      "value_typed": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q : ℕ) =>\n  PowerSeries.mk fun (m : ℕ) =>\n    (↑(WeylTransferFiniteFields.skewCommutingCount K q m) : ℝ) / (↑(WeylTransferFiniteFields.unitaryCount K q m) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.transposeNormalCount",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (m : ℕ) =>\n  Fintype.card { X : Matrix (Fin m) (Fin m) F // X * X.transpose = X.transpose * X }"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.transposeWeylCount",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (n : ℕ) =>\n  Fintype.card { A : Matrix (Fin n) (Fin n) F // A * A.transpose - A.transpose * A = 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.unitaryCount",
+      "type": "(K : Type) → [Field K] → [Fintype K] → [DecidableEq K] → ℕ → ℕ → ℕ",
+      "value": "fun (K : Type) [Field K] [Fintype K] [DecidableEq K] (q m : ℕ) =>\n  Fintype.card { g : Matrix (Fin m) (Fin m) K // g * WeylTransferFiniteFields.frobStar q g = 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.weylCount",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (n : ℕ) =>\n  Fintype.card { AB : Matrix (Fin n) (Fin n) F × Matrix (Fin n) (Fin n) F // AB.1 * AB.2 - AB.2 * AB.1 = 1 }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.weylFactor",
+      "type": "(F : Type) → [Field F] → [Fintype F] → ℕ × ℕ → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) =>\n  (1 - PowerSeries.C (↑(Fintype.card F) ^ (1 - ↑ij.2)) * PowerSeries.X ^ (ringChar F * (ij.1 + 1)))⁻¹",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) =>\n  (1 -\n      (PowerSeries.C : ℝ → PowerSeries ℝ) ((↑(Fintype.card F) : ℝ) ^ (1 - (↑ij.2 : ℤ))) *\n        PowerSeries.X ^ (ringChar F * (ij.1 + 1)))⁻¹"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.weylSeries",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (n : ℕ) => ↑(WeylTransferFiniteFields.weylCount F n) / ↑(Fintype.card (GL (Fin n) F))",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (n : ℕ) => (↑(WeylTransferFiniteFields.weylCount F n) : ℝ) / (↑(Fintype.card (GL (Fin n) F)) : ℝ)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "WeylTransferFiniteFields.commutingSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.feitFineFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.hermFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.hermSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.weylFactor",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at PowerSeries"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.weylSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m",
+      "statement_sha256": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c"
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q) (WeylTransferFiniteFields.hermSeries K q) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q) (WeylTransferFiniteFields.skewCommutingSeries K q))",
+      "statement_sha256": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d"
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermWeylCount_char",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → WeylTransferFiniteFields.hermWeylCount K q (ringChar K) * (q + 1) = q ^ 2 * WeylTransferFiniteFields.unitaryCount K q (ringChar K)",
+      "statement_sha256": "25d0b3335e1443f5200156209b3f2090ebdf68d961e5d351d796a701d61cebc8"
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (n : ℕ), ¬ringChar K ∣ n → WeylTransferFiniteFields.hermWeylCount K q n = 0",
+      "statement_sha256": "c22f5d5c12fed57b65e00e23cdc35fcfa2c996f1d478f5ac51020ad37c8aeb06"
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermWeylCount_transfer",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), 0 < m → WeylTransferFiniteFields.hermWeylCount K q (ringChar K * m) * WeylTransferFiniteFields.unitaryCount K q m = WeylTransferFiniteFields.unitaryCount K q (ringChar K * m) * WeylTransferFiniteFields.hermNormalCount K q m",
+      "statement_sha256": "18c79c2b85633f614c220c72297c7a71d5d6bddbeef464d00ab9bbf094d56db8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ringChar K = 2 → ↑(WeylTransferFiniteFields.hermWeylCount K q 2) = ↑q ^ 3 * (↑q ^ 2 - 1)",
+      "statement_sha256": "aae68cec70cfb9e17627442dde7de1c8342157ff2a6d1e8d3152f20f898c51d7",
+      "statement_typed": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ringChar K = 2 → (↑(WeylTransferFiniteFields.hermWeylCount K q 2) : ℤ) = (↑q : ℤ) ^ 3 * ((↑q : ℤ) ^ 2 - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → ∀ (l : ℕ), ↑(WeylTransferFiniteFields.orthogonalCount F (2 * l + 1)) = 2 * ↑(Fintype.card F) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1)",
+      "statement_sha256": "a3191f9ec5e955baa34923da64d7c12b73ac680d14dcdd1127085736395e0f22",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → ∀ (l : ℕ), (↑(WeylTransferFiniteFields.orthogonalCount F (2 * l + 1)) : ℤ) = 2 * (↑(Fintype.card F) : ℤ) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, ((↑(Fintype.card F) : ℤ) ^ (2 * i) - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (l : ℕ), ringChar F = 2 * l + 1 → ↑(WeylTransferFiniteFields.orthogonalCount F (ringChar F)) = 2 * ↑(Fintype.card F) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1) ∧ ↑(WeylTransferFiniteFields.transposeWeylCount F (ringChar F)) = ↑(Fintype.card F) ^ (l ^ 2 + 1) * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1)",
+      "statement_sha256": "2ff471545f79ab2bf17ceead18eeb5f521e75a88a8a883882b66fe69447bef28",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (l : ℕ), ringChar F = 2 * l + 1 → (↑(WeylTransferFiniteFields.orthogonalCount F (ringChar F)) : ℤ) = 2 * (↑(Fintype.card F) : ℤ) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, ((↑(Fintype.card F) : ℤ) ^ (2 * i) - 1) ∧ (↑(WeylTransferFiniteFields.transposeWeylCount F (ringChar F)) : ℤ) = (↑(Fintype.card F) : ℤ) ^ (l ^ 2 + 1) * ∏ i ∈ Finset.Icc 1 l, ((↑(Fintype.card F) : ℤ) ^ (2 * i) - 1)"
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → WeylTransferFiniteFields.transposeWeylCount F (ringChar F) * 2 = Fintype.card F * WeylTransferFiniteFields.orthogonalCount F (ringChar F)",
+      "statement_sha256": "2d7acb4325fe743e61b0773d51152e495525c2e50d4bb3f1b5393210934f658c"
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ¬ringChar F ∣ n → WeylTransferFiniteFields.transposeWeylCount F n = 0",
+      "statement_sha256": "3ce4ddd7ccad3c04503e69eb6d21adfa12a394022120e37e593489969e05b8c7"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.transposeWeylCount_three",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 3 → ↑(WeylTransferFiniteFields.transposeWeylCount F 3) = ↑(Fintype.card F) ^ 2 * (↑(Fintype.card F) ^ 2 - 1)",
+      "statement_sha256": "e5bfadcdb34d1b2b08e35fa725afc0956698752c05e91c1ee914132aa8d2b760",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 3 → (↑(WeylTransferFiniteFields.transposeWeylCount F 3) : ℤ) = (↑(Fintype.card F) : ℤ) ^ 2 * ((↑(Fintype.card F) : ℤ) ^ 2 - 1)"
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeWeylCount_transfer",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < m → WeylTransferFiniteFields.transposeWeylCount F (ringChar F * m) * WeylTransferFiniteFields.orthogonalCount F m = WeylTransferFiniteFields.orthogonalCount F (ringChar F * m) * WeylTransferFiniteFields.transposeNormalCount F m",
+      "statement_sha256": "d4e1d58c5b382851917001b1a8e1fc63eaa46eaf4826f1bf070622e164f9f67b"
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → WeylTransferFiniteFields.transposeWeylCount F 2 = Fintype.card F ^ 2",
+      "statement_sha256": "111f4c694d6fe0e27713ef0d02d64a1517ec676407503a5e8b9bac7564d90a98"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.weylCount_char",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ↑(WeylTransferFiniteFields.weylCount F (ringChar F)) * (↑(Fintype.card F) - 1) = ↑(Fintype.card F) ^ 2 * ↑(Fintype.card (GL (Fin (ringChar F)) F))",
+      "statement_sha256": "102e168e468e26d02b8a8ab4e54e8b86edf767f21735b5851558e6c491eff7e5",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], (↑(WeylTransferFiniteFields.weylCount F (ringChar F)) : ℤ) * ((↑(Fintype.card F) : ℤ) - 1) = (↑(Fintype.card F) : ℤ) ^ 2 * (↑(Fintype.card (GL (Fin (ringChar F)) F)) : ℤ)"
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ¬ringChar F ∣ n → WeylTransferFiniteFields.weylCount F n = 0",
+      "statement_sha256": "11b64235459b4788abd6a71034406a8bcb49831a61e2b827a16d7adabc366efd"
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylCount_transfer",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (m : ℕ), 0 < m → WeylTransferFiniteFields.weylCount F (ringChar F * m) * Fintype.card (GL (Fin m) F) = Fintype.card (GL (Fin (ringChar F * m)) F) * WeylTransferFiniteFields.commutingCount F m",
+      "statement_sha256": "c89ac465b6ed7eb592ed2fa8fa936c48dda103f3d3bb93c44a25b3d7a8f5d83f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → ↑(WeylTransferFiniteFields.weylCount F 2) = ↑(Fintype.card F) ^ 3 * (↑(Fintype.card F) ^ 2 - 1)",
+      "statement_sha256": "4d336df5e7e923b6866a8a6f1483cea2048ec54096ca3eb45935af8bfa8059fa",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → (↑(WeylTransferFiniteFields.weylCount F 2) : ℤ) = (↑(Fintype.card F) : ℤ) ^ 3 * ((↑(Fintype.card F) : ℤ) ^ 2 - 1)"
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
+      "statement_sha256": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9"
+    }
+  ]
+}

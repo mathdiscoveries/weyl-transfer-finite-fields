@@ -1,0 +1,603 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import WeylTransferFiniteFields.Trace
+public import WeylTransferFiniteFields.TwoByTwo
+public import WeylTransferFiniteFields.Hermitian
+public import WeylTransferFiniteFields.Small
+public import WeylTransferFiniteFields.TransferGL
+public import WeylTransferFiniteFields.FormClasses
+public import WeylTransferFiniteFields.OddOrthogonal
+public import WeylTransferFiniteFields.HermDecomp
+public import WeylTransferFiniteFields.SeriesTransfer
+
+@[expose] public section
+
+/-!
+# Weyl transfer over finite fields: the counts and the eighteen theorems
+
+The counts, generating series and eighteen compared theorems of `Challenge.lean`
+(Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, and the
+Hermitian decomposition count), with the same statements, proved from the
+library modules:
+
+* `Trace`: the trace obstruction (Theorems 1, 3, and 5).
+* `Algebra`, `Weyl`, `Blocks`, `Model`, `Structure`: every Weyl pair
+  `(P, Q)` on `F ^ (p m)` is conjugate to a model pair built from a commuting
+  pair `(C, D)` of `m × m` matrices, and intertwiners of model pairs are
+  block-diagonal.
+* `TransferGL`: the resulting `GL m`-torsor gives Theorem 6.
+* `Star`, `SigmaTransfer`, `Forms`, `FormClasses`: the same count twisted by
+  an involution `σ`, with the form classification over finite fields, gives
+  Theorems 2 and 4.
+* `Small`, `TwoByTwo`, `Hermitian`: the `1 × 1` counts (Corollaries 7, 9, and
+  11) and the `2 × 2` counts in characteristic `2` (Corollaries 8, 10, and 12).
+* `OddOrthogonal`: `|O_{2l+1}(q)| = 2 q ^ (l ^ 2) ∏ (q ^ (2 i) - 1)` in odd
+  characteristic, giving the closed form of `T_p(q)` and `T_3(q)` (Corollary 15).
+* `SeriesTransfer`, `HermDecomp`: the substitution `x = u ^ p` and the
+  identification of `νU_m(q)` with commuting pairs in `u_m(q)`, which reduce
+  the generating-series identities (Corollaries 13 and 14) exactly to the cited
+  Feit–Fine and Fulman–Guralnick products (`FeitFineHyp`,
+  `FulmanGuralnickHyp`).
+
+Generated and checked by AI systems.
+-/
+
+namespace WeylTransferFiniteFields
+
+open Matrix
+
+/-! ## Counts -/
+
+/-- `W_n(F)`: the number of pairs `(A, B)` of `n × n` matrices over `F` with
+`A * B - B * A = 1`. -/
+def weylCount (F : Type) [Field F] [Fintype F] [DecidableEq F] (n : ℕ) : ℕ :=
+  Fintype.card
+    {AB : Matrix (Fin n) (Fin n) F × Matrix (Fin n) (Fin n) F //
+      AB.1 * AB.2 - AB.2 * AB.1 = 1}
+
+/-- `C_m(F)`: the number of commuting pairs `(C, D)` of `m × m` matrices over
+`F`. -/
+def commutingCount (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (m : ℕ) : ℕ :=
+  Fintype.card
+    {CD : Matrix (Fin m) (Fin m) F × Matrix (Fin m) (Fin m) F //
+      CD.1 * CD.2 = CD.2 * CD.1}
+
+/-- `T_n(F)`: the number of `n × n` matrices `A` over `F` with
+`A * Aᵀ - Aᵀ * A = 1`. -/
+def transposeWeylCount (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (n : ℕ) : ℕ :=
+  Fintype.card {A : Matrix (Fin n) (Fin n) F // A * Aᵀ - Aᵀ * A = 1}
+
+/-- `ν_m(F)`: the number of `m × m` matrices `X` over `F` with
+`X * Xᵀ = Xᵀ * X`. -/
+def transposeNormalCount (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (m : ℕ) : ℕ :=
+  Fintype.card {X : Matrix (Fin m) (Fin m) F // X * Xᵀ = Xᵀ * X}
+
+/-- `|O_m(F)|`: the number of `m × m` matrices `g` over `F` with
+`g * gᵀ = 1` (the isometry group of the dot product, in every
+characteristic). -/
+def orthogonalCount (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (m : ℕ) : ℕ :=
+  Fintype.card {g : Matrix (Fin m) (Fin m) F // g * gᵀ = 1}
+
+/-- `A^*`: the transpose of the entrywise `q`-th power of `A`, i.e.
+`(A^*)_{ij} = (A_{ji}) ^ q`. When `K` has `q ^ 2` elements this is the
+conjugate transpose for `σ(x) = x ^ q`. -/
+def frobStar {K : Type} [Field K] {n : ℕ} (q : ℕ)
+    (A : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
+  (A.map (fun x => x ^ q))ᵀ
+
+/-- `H_n`: the number of `n × n` matrices `A` over `K` with
+`A * A^* - A^* * A = 1`. -/
+def hermWeylCount (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q n : ℕ) : ℕ :=
+  Fintype.card
+    {A : Matrix (Fin n) (Fin n) K // A * frobStar q A - frobStar q A * A = 1}
+
+/-- `νU_m`: the number of `m × m` matrices `X` over `K` with
+`X * X^* = X^* * X`. -/
+def hermNormalCount (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q m : ℕ) : ℕ :=
+  Fintype.card
+    {X : Matrix (Fin m) (Fin m) K // X * frobStar q X = frobStar q X * X}
+
+/-- `|U_m|`: the number of `m × m` matrices `g` over `K` with
+`g * g^* = 1`. -/
+def unitaryCount (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q m : ℕ) : ℕ :=
+  Fintype.card {g : Matrix (Fin m) (Fin m) K // g * frobStar q g = 1}
+
+/-! ## Theorems 5–6 and Corollaries 7–8 (Ordinary Weyl pairs: `A * B - B * A = 1`) -/
+
+/-- Theorem 5 (Ordinary vanishing): `W_n(q) = 0` when `p` does not divide `n`. -/
+theorem weylCount_eq_zero_of_not_dvd (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (n : ℕ) (hn : ¬ ringChar F ∣ n) :
+    weylCount F n = 0 := by
+  unfold weylCount
+  exact Proofs.card_eq_zero_of_commutator _ (fun AB => AB.1) (fun AB => AB.2)
+    (fun _ h => h) hn
+
+/-- Theorem 6 (Ordinary Weyl transfer): for `m ≥ 1`,
+`W_{pm}(q) = |GL_{pm}(q)| * C_m(q) / |GL_m(q)|`. -/
+theorem weylCount_transfer (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (m : ℕ) (hm : 0 < m) :
+    weylCount F (ringChar F * m) * Fintype.card (GL (Fin m) F) =
+      Fintype.card (GL (Fin (ringChar F * m)) F) * commutingCount F m := by
+  unfold weylCount commutingCount
+  exact Proofs.weyl_transfer_gl m hm
+
+/-- Corollary 7 (Ordinary count at `n = p`): `W_p(q) = q ^ 2 * |GL_p(q)| / (q - 1)`. -/
+theorem weylCount_char (F : Type) [Field F] [Fintype F] [DecidableEq F] :
+    (weylCount F (ringChar F) : ℤ) * ((Fintype.card F : ℤ) - 1) =
+      (Fintype.card F : ℤ) ^ 2 *
+        (Fintype.card (GL (Fin (ringChar F)) F) : ℤ) := by
+  have h := weylCount_transfer F 1 one_pos
+  simp only [mul_one] at h
+  have hC : commutingCount F 1 = Fintype.card F ^ 2 := Proofs.card_comm_one F
+  have hG := Proofs.card_GL_one F
+  have hq : 1 ≤ Fintype.card F := Fintype.card_pos
+  have hGp : Fintype.card (GL (Fin (ringChar F * 1)) F) =
+      Fintype.card (GL (Fin (ringChar F)) F) := Proofs.card_GL_congr (finCongr (mul_one _))
+  rw [hC, hG, hGp] at h
+  have h' := congrArg (fun n : ℕ => (n : ℤ)) h
+  push_cast [Nat.cast_sub hq] at h'
+  linear_combination h'
+
+/-- Corollary 8 (Ordinary `2 × 2` count in characteristic `2`):
+for `p = 2`, `W_2(q) = q ^ 3 * (q ^ 2 - 1)`. -/
+theorem weylCount_two_of_ringChar_eq_two (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (hp : ringChar F = 2) :
+    (weylCount F 2 : ℤ) =
+      (Fintype.card F : ℤ) ^ 3 * ((Fintype.card F : ℤ) ^ 2 - 1) := by
+  unfold weylCount
+  exact Proofs.card_weyl_two F hp
+
+/-! ## Theorems 1–2 and Corollaries 9–10 (Transpose Weyl matrices: `A * Aᵀ - Aᵀ * A = 1`) -/
+
+/-- Theorem 1 (Transpose vanishing): `T_n(q) = 0` when `p` does not divide `n`. -/
+theorem transposeWeylCount_eq_zero_of_not_dvd (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] (n : ℕ) (hn : ¬ ringChar F ∣ n) :
+    transposeWeylCount F n = 0 := by
+  unfold transposeWeylCount
+  exact Proofs.card_eq_zero_of_commutator _ (fun A => A) (fun A => Aᵀ) (fun _ h => h) hn
+
+/-- Theorem 2 (Transpose Weyl transfer): for `m ≥ 1`,
+`T_{pm}(q) = |O_{pm}(q)| * ν_m(q) / |O_m(q)|`. -/
+theorem transposeWeylCount_transfer (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (m : ℕ) (hm : 0 < m) :
+    transposeWeylCount F (ringChar F * m) * orthogonalCount F m =
+      orthogonalCount F (ringChar F * m) * transposeNormalCount F m := by
+  unfold transposeWeylCount orthogonalCount transposeNormalCount
+  exact Proofs.transpose_transfer F m hm
+
+/-- Corollary 9 (Transpose count at `n = p`, odd characteristic):
+for `p` odd, `T_p(q) = q * |O_p(q)| / 2`. -/
+theorem transposeWeylCount_char_of_ringChar_ne_two (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] (hp : ringChar F ≠ 2) :
+    transposeWeylCount F (ringChar F) * 2 =
+      Fintype.card F * orthogonalCount F (ringChar F) := by
+  have h := transposeWeylCount_transfer F 1 one_pos
+  simp only [mul_one] at h
+  have hO : orthogonalCount F 1 = 2 := Proofs.card_orth_one F hp
+  have hN : transposeNormalCount F 1 = Fintype.card F := Proofs.card_normal_one F
+  rw [hO, hN] at h
+  rw [h, mul_comm]
+
+/-- Corollary 10 (Transpose `2 × 2` count in characteristic `2`):
+for `p = 2`, `T_2(q) = q ^ 2`. -/
+theorem transposeWeylCount_two_of_ringChar_eq_two (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] (hp : ringChar F = 2) :
+    transposeWeylCount F 2 = Fintype.card F ^ 2 := by
+  unfold transposeWeylCount
+  exact Proofs.card_transpose_weyl_two F hp
+
+/-! ## Theorems 3–4 and Corollaries 11–12 (Hermitian Weyl matrices: `A * A^* - A^* * A = 1` over `F_{q^2}`) -/
+
+/-- Theorem 3 (Hermitian vanishing): `H_n(q) = 0` when `p` does not divide `n`. -/
+theorem hermWeylCount_eq_zero_of_not_dvd (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) (n : ℕ)
+    (hn : ¬ ringChar K ∣ n) :
+    hermWeylCount K q n = 0 := by
+  unfold hermWeylCount
+  exact Proofs.card_eq_zero_of_commutator _ (fun A => A) (fun A => frobStar q A)
+    (fun _ h => h) hn
+
+/-- Theorem 4 (Hermitian Weyl transfer): for `m ≥ 1`,
+`H_{pm}(q) = |U_{pm}(q)| * νU_m(q) / |U_m(q)|`. -/
+theorem hermWeylCount_transfer (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) (m : ℕ)
+    (hm : 0 < m) :
+    hermWeylCount K q (ringChar K * m) * unitaryCount K q m =
+      unitaryCount K q (ringChar K * m) * hermNormalCount K q m := by
+  unfold hermWeylCount unitaryCount hermNormalCount frobStar
+  exact Proofs.herm_transfer K q hq m hm
+
+/-- Corollary 11 (Hermitian count at `n = p`):
+`H_p(q) = q ^ 2 * |U_p(q)| / (q + 1)`. -/
+theorem hermWeylCount_char (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q : ℕ) (hq : Fintype.card K = q ^ 2) :
+    hermWeylCount K q (ringChar K) * (q + 1) =
+      q ^ 2 * unitaryCount K q (ringChar K) := by
+  have h := hermWeylCount_transfer K q hq 1 one_pos
+  simp only [mul_one] at h
+  have hU : unitaryCount K q 1 = q + 1 := Proofs.card_unitary_one K q hq
+  have hN : hermNormalCount K q 1 = q ^ 2 := Proofs.card_herm_normal_one K q hq
+  rw [hU, hN] at h
+  rw [h, mul_comm]
+
+/-- Corollary 12 (Hermitian `2 × 2` count in characteristic `2`):
+for `p = 2`, `H_2(q) = q ^ 3 * (q ^ 2 - 1)`. -/
+theorem hermWeylCount_two_of_ringChar_eq_two (K : Type) [Field K]
+    [Fintype K] [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2)
+    (hp : ringChar K = 2) :
+    (hermWeylCount K q 2 : ℤ) = (q : ℤ) ^ 3 * ((q : ℤ) ^ 2 - 1) := by
+  unfold hermWeylCount frobStar
+  exact Proofs.card_herm_weyl_two K q hq hp
+
+/-! ## Corollary 15 (Transpose count at `n = p` in closed form, odd characteristic) -/
+
+/-- `|O_{2l+1}(q)| = 2 q ^ (l ^ 2) ∏_{i=1}^{l} (q ^ (2 i) - 1)` for `q` odd. -/
+theorem orthogonalCount_odd (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (hp : ringChar F ≠ 2) (l : ℕ) :
+    (orthogonalCount F (2 * l + 1) : ℤ) =
+      2 * (Fintype.card F : ℤ) ^ (l ^ 2) *
+        ∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) := by
+  unfold orthogonalCount
+  exact Proofs.OddOrth.card_orth_odd hp l
+
+/-- Corollary 15 (Transpose count at `n = p` in closed form): for
+`p = 2 l + 1` odd, `|O_p(q)| = 2 q ^ (l ^ 2) ∏_{i=1}^{l} (q ^ (2 i) - 1)` and
+`T_p(q) = q ^ (l ^ 2 + 1) ∏_{i=1}^{l} (q ^ (2 i) - 1)`. -/
+theorem transposeWeylCount_char_closed (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (l : ℕ) (hl : ringChar F = 2 * l + 1) :
+    (orthogonalCount F (ringChar F) : ℤ) =
+        2 * (Fintype.card F : ℤ) ^ (l ^ 2) *
+          ∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) ∧
+      (transposeWeylCount F (ringChar F) : ℤ) =
+        (Fintype.card F : ℤ) ^ (l ^ 2 + 1) *
+          ∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) := by
+  have hp : ringChar F ≠ 2 := by omega
+  have hO : (orthogonalCount F (ringChar F) : ℤ) =
+      2 * (Fintype.card F : ℤ) ^ (l ^ 2) *
+        ∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) := by
+    rw [hl]
+    exact orthogonalCount_odd F hp l
+  refine ⟨hO, ?_⟩
+  have hT : (transposeWeylCount F (ringChar F) : ℤ) * 2 =
+      (Fintype.card F : ℤ) * orthogonalCount F (ringChar F) := by
+    exact_mod_cast transposeWeylCount_char_of_ringChar_ne_two F hp
+  rw [hO] at hT
+  apply mul_right_cancel₀ (two_ne_zero : (2 : ℤ) ≠ 0)
+  rw [hT]
+  ring
+
+/-- Corollary 15 at `p = 3`: `T_3(q) = q ^ 2 * (q ^ 2 - 1)`. -/
+theorem transposeWeylCount_three (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (hp : ringChar F = 3) :
+    (transposeWeylCount F 3 : ℤ) =
+      (Fintype.card F : ℤ) ^ 2 * ((Fintype.card F : ℤ) ^ 2 - 1) := by
+  have h := (transposeWeylCount_char_closed F 1 (by omega)).2
+  rw [hp] at h
+  rw [h]
+  norm_num [Finset.Icc_self]
+
+/-! ## Degree zero and positivity -/
+
+theorem weylCount_zero (F : Type) [Field F] [Fintype F] [DecidableEq F] :
+    weylCount F 0 = 1 := by
+  unfold weylCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨(1, 1), Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem commutingCount_zero (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : commutingCount F 0 = 1 := by
+  unfold commutingCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨(1, 1), Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem transposeWeylCount_zero (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : transposeWeylCount F 0 = 1 := by
+  unfold transposeWeylCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨1, Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem transposeNormalCount_zero (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : transposeNormalCount F 0 = 1 := by
+  unfold transposeNormalCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨1, Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem hermWeylCount_zero (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) : hermWeylCount K q 0 = 1 := by
+  unfold hermWeylCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨1, Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem hermNormalCount_zero (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) : hermNormalCount K q 0 = 1 := by
+  unfold hermNormalCount
+  rw [Fintype.card_eq_one_iff]
+  exact ⟨⟨1, Subsingleton.elim _ _⟩, fun x => Subsingleton.elim _ _⟩
+
+theorem card_GL_pos (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (m : ℕ) : 0 < Fintype.card (GL (Fin m) F) :=
+  Fintype.card_pos_iff.mpr ⟨1⟩
+
+theorem orthogonalCount_pos' (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (m : ℕ) : 0 < orthogonalCount F m :=
+  Fintype.card_pos_iff.mpr ⟨⟨1, by simp⟩⟩
+
+/-- `1` is unitary for every exponent `q ≥ 1`. -/
+theorem unitaryCount_pos (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q : ℕ) (hq : 0 < q) (m : ℕ) : 0 < unitaryCount K q m := by
+  refine Fintype.card_pos_iff.mpr ⟨⟨1, ?_⟩⟩
+  have h : frobStar q (1 : Matrix (Fin m) (Fin m) K) = 1 := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      simp [frobStar]
+    · have hji : j ≠ i := fun h => hij h.symm
+      simp [frobStar, hji, hij, zero_pow hq.ne']
+  rw [h, one_mul]
+
+/-- `q ≥ 1` when `K` has `q ^ 2` elements. -/
+theorem q_pos_of_card (K : Type) [Field K] [Fintype K] (q : ℕ)
+    (hq : Fintype.card K = q ^ 2) : 0 < q := by
+  rcases Nat.eq_zero_or_pos q with h | h
+  · subst h
+    have := Fintype.one_lt_card (α := K)
+    simp [hq] at this
+  · exact h
+
+theorem ringChar_ne_zero_of_fintype (F : Type) [Field F] [Fintype F] :
+    ringChar F ≠ 0 :=
+  (CharP.char_is_prime F (ringChar F)).ne_zero
+
+/-! ## The coefficient transfer laws for the normalized series -/
+
+/-- Ordinary series: `W_n / |GL_n| = [p ∣ n] · C_{n/p} / |GL_{n/p}|`. -/
+theorem weyl_series_coeff (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (n : ℕ) :
+    (weylCount F n : ℝ) / Fintype.card (GL (Fin n) F) =
+      if ringChar F ∣ n then
+        (commutingCount F (n / ringChar F) : ℝ) /
+          Fintype.card (GL (Fin (n / ringChar F)) F)
+      else 0 :=
+  Proofs.Series.coeff_transfer (ringChar F)
+    (Nat.Prime.pos (CharP.char_is_prime F _))
+    (weylCount F) (commutingCount F)
+    (fun k => Fintype.card (GL (Fin k) F))
+    (fun k => Fintype.card (GL (Fin k) F))
+    (card_GL_pos F) (card_GL_pos F)
+    (weylCount_eq_zero_of_not_dvd F)
+    (by rw [weylCount_zero, commutingCount_zero])
+    (weylCount_transfer F) n
+
+/-- Transpose series: `T_n / |O_n| = [p ∣ n] · ν_{n/p} / |O_{n/p}|`. -/
+theorem transpose_series_coeff (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (n : ℕ) :
+    (transposeWeylCount F n : ℝ) / orthogonalCount F n =
+      if ringChar F ∣ n then
+        (transposeNormalCount F (n / ringChar F) : ℝ) /
+          orthogonalCount F (n / ringChar F)
+      else 0 :=
+  Proofs.Series.coeff_transfer (ringChar F)
+    (Nat.Prime.pos (CharP.char_is_prime F _))
+    (transposeWeylCount F) (transposeNormalCount F)
+    (orthogonalCount F) (orthogonalCount F)
+    (orthogonalCount_pos' F) (orthogonalCount_pos' F)
+    (transposeWeylCount_eq_zero_of_not_dvd F)
+    (by rw [transposeWeylCount_zero, transposeNormalCount_zero])
+    (transposeWeylCount_transfer F) n
+
+/-- Hermitian series over a field with `q ^ 2` elements:
+`H_n / |U_n| = [p ∣ n] · νU_{n/p} / |U_{n/p}|`. -/
+theorem herm_series_coeff (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q : ℕ) (hq : Fintype.card K = q ^ 2) (n : ℕ) :
+    (hermWeylCount K q n : ℝ) / unitaryCount K q n =
+      if ringChar K ∣ n then
+        (hermNormalCount K q (n / ringChar K) : ℝ) /
+          unitaryCount K q (n / ringChar K)
+      else 0 :=
+  Proofs.Series.coeff_transfer (ringChar K)
+    (Nat.Prime.pos (CharP.char_is_prime K _))
+    (hermWeylCount K q) (hermNormalCount K q)
+    (unitaryCount K q) (unitaryCount K q)
+    (unitaryCount_pos K q (q_pos_of_card K q hq))
+    (unitaryCount_pos K q (q_pos_of_card K q hq))
+    (fun n hn => hermWeylCount_eq_zero_of_not_dvd K q hq n hn)
+    (by rw [hermWeylCount_zero, hermNormalCount_zero])
+    (hermWeylCount_transfer K q hq) n
+
+/-! ## Commuting pairs in `u_m(q)` (the Hermitian decomposition lemma) -/
+
+/-- `C^U_m(q)`: the number of commuting pairs `(S₁, S₂)` of `m × m`
+matrices over `K` with `S₁^* = -S₁` and `S₂^* = -S₂` (commuting pairs in
+the Lie algebra `u_m(q)`). -/
+def skewCommutingCount (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q m : ℕ) : ℕ :=
+  Fintype.card
+    {S : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K //
+      frobStar q S.1 = -S.1 ∧ frobStar q S.2 = -S.2 ∧ S.1 * S.2 = S.2 * S.1}
+
+/-- Hermitian decomposition lemma: over a field with `q ^ 2` elements, `νU_m(q)` is the number of
+commuting pairs in `u_m(q)`, in every characteristic. -/
+theorem hermNormalCount_eq_skewCommutingCount (K : Type) [Field K]
+    [Fintype K] [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2)
+    (m : ℕ) : hermNormalCount K q m = skewCommutingCount K q m := by
+  unfold hermNormalCount skewCommutingCount
+  exact Proofs.Herm.card_normal_eq_card_skew K q hq m
+
+/-! ## Generating series and their product expansions -/
+
+/-- `S` is the coefficientwise limit of the finite partial products of the
+family `f`: for every `n`, the `n`-th coefficient of `∏_{i ∈ s} f i` tends
+to that of `S` along the finite index sets `s` (unconditional convergence of
+the product in each coefficient). -/
+def IsProdExpansion {ι : Type} (f : ι → PowerSeries ℝ) (S : PowerSeries ℝ) :
+    Prop :=
+  ∀ n : ℕ, Filter.Tendsto
+    (fun s : Finset ι => PowerSeries.coeff n (∏ i ∈ s, f i)) Filter.atTop
+    (nhds (PowerSeries.coeff n S))
+
+/-- `∑_n W_n(q) uⁿ / |GL_n(q)|`. -/
+noncomputable def weylSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun n =>
+    (weylCount F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ)
+
+/-- `∑_m C_m(q) xᵐ / |GL_m(q)|`. -/
+noncomputable def commutingSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun m =>
+    (commutingCount F m : ℝ) / (Fintype.card (GL (Fin m) F) : ℝ)
+
+/-- The factor `(1 - q ^ (1 - j) u ^ (p (i + 1)))⁻¹` of Corollary 13. -/
+noncomputable def weylFactor (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) :
+    PowerSeries ℝ :=
+  (1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *
+    PowerSeries.X ^ (ringChar F * (ij.1 + 1)))⁻¹
+
+/-- The Feit–Fine factor `(1 - q ^ (1 - j) x ^ (i + 1))⁻¹`. -/
+noncomputable def feitFineFactor (F : Type) [Field F] [Fintype F]
+    (ij : ℕ × ℕ) : PowerSeries ℝ :=
+  (1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *
+    PowerSeries.X ^ (ij.1 + 1))⁻¹
+
+/-- `∑_n H_n(q) uⁿ / |U_n(q)|`. -/
+noncomputable def hermSeries (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) : PowerSeries ℝ :=
+  PowerSeries.mk fun n => (hermWeylCount K q n : ℝ) / (unitaryCount K q n : ℝ)
+
+/-- `∑_m C^U_m(q) xᵐ / |U_m(q)|`. -/
+noncomputable def skewCommutingSeries (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) : PowerSeries ℝ :=
+  PowerSeries.mk fun m =>
+    (skewCommutingCount K q m : ℝ) / (unitaryCount K q m : ℝ)
+
+/-- The factor `(1 - (-1) ^ l q ^ (1 - l) u ^ (p (i + 1)))⁻¹` of
+Corollary 14. -/
+noncomputable def hermFactor (K : Type) [Field K] (q : ℕ) (ij : ℕ × ℕ) :
+    PowerSeries ℝ :=
+  (1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *
+    PowerSeries.X ^ (ringChar K * (ij.1 + 1)))⁻¹
+
+/-- The Fulman–Guralnick factor `(1 - (-1) ^ l q ^ (1 - l) x ^ (i + 1))⁻¹`. -/
+noncomputable def fulmanGuralnickFactor (q : ℕ) (ij : ℕ × ℕ) :
+    PowerSeries ℝ :=
+  (1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *
+    PowerSeries.X ^ (ij.1 + 1))⁻¹
+
+theorem weylSeries_eq_expand (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    weylSeries F = PowerSeries.expand (ringChar F)
+      (ringChar_ne_zero_of_fintype F) (commutingSeries F) := by
+  ext n
+  simp only [weylSeries, commutingSeries, PowerSeries.coeff_mk,
+    PowerSeries.coeff_expand]
+  exact weyl_series_coeff F n
+
+theorem weylFactor_eq_expand (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) :
+    weylFactor F ij = PowerSeries.expand (ringChar F)
+      (ringChar_ne_zero_of_fintype F) (feitFineFactor F ij) := by
+  unfold weylFactor feitFineFactor
+  rw [Proofs.Series.expand_factor]
+
+theorem hermSeries_eq_expand (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) :
+    hermSeries K q = PowerSeries.expand (ringChar K)
+      (ringChar_ne_zero_of_fintype K) (skewCommutingSeries K q) := by
+  ext n
+  simp only [hermSeries, skewCommutingSeries, PowerSeries.coeff_mk,
+    PowerSeries.coeff_expand]
+  rw [herm_series_coeff K q hq n]
+  simp only [hermNormalCount_eq_skewCommutingCount K q hq]
+
+theorem hermFactor_eq_expand (K : Type) [Field K] [Fintype K] (q : ℕ)
+    (ij : ℕ × ℕ) :
+    hermFactor K q ij = PowerSeries.expand (ringChar K)
+      (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q ij) := by
+  unfold hermFactor fulmanGuralnickFactor
+  rw [Proofs.Series.expand_factor]
+
+/-! ## Corollaries 13–14 (generating series under `x = u ^ p`) -/
+
+/-- Corollary 13 (Ordinary series transfer): the product expansion
+`∑_n W_n(q) uⁿ / |GL_n(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) u ^ (p i))⁻¹`
+holds if and only if the Feit–Fine expansion
+`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`
+does: the left side is the right side under `x = u ^ p`. -/
+theorem weylSeries_isProdExpansion_iff (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    IsProdExpansion (weylFactor F) (weylSeries F) ↔
+      IsProdExpansion (feitFineFactor F) (commutingSeries F) := by
+  have hf : weylFactor F = fun ij => PowerSeries.expand (ringChar F)
+      (ringChar_ne_zero_of_fintype F) (feitFineFactor F ij) :=
+    funext (weylFactor_eq_expand F)
+  rw [hf, weylSeries_eq_expand F]
+  unfold IsProdExpansion
+  exact Proofs.Series.tendsto_expand_iff (ringChar F)
+    (ringChar_ne_zero_of_fintype F) (feitFineFactor F) (commutingSeries F)
+
+/-- Corollary 14 (Hermitian series transfer): over a field with `q ^ 2`
+elements, the product expansion
+`∑_n H_n(q) uⁿ / |U_n(q)| = ∏_{i ≥ 1} ∏_{l ≥ 0} (1 - (-1) ^ l q ^ (1 - l) u ^ (p i))⁻¹`
+holds if and only if the Fulman–Guralnick expansion for commuting pairs in
+`u_m(q)`,
+`∑_m C^U_m(q) xᵐ / |U_m(q)| = ∏_{i ≥ 1} ∏_{l ≥ 0} (1 - (-1) ^ l q ^ (1 - l) xⁱ)⁻¹`,
+does. -/
+theorem hermSeries_isProdExpansion_iff (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) :
+    IsProdExpansion (hermFactor K q) (hermSeries K q) ↔
+      IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q) := by
+  have hf : hermFactor K q = fun ij => PowerSeries.expand (ringChar K)
+      (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q ij) :=
+    funext (hermFactor_eq_expand K q)
+  rw [hf, hermSeries_eq_expand K q hq]
+  unfold IsProdExpansion
+  exact Proofs.Series.tendsto_expand_iff (ringChar K)
+    (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q)
+    (skewCommutingSeries K q)
+
+/-! ## The two cited products, as atomic external hypotheses -/
+
+/-- The Feit–Fine product formula, cited and not formalized:
+W. Feit and N. J. Fine, *Pairs of commuting matrices over a finite field*,
+Duke Math. J. 27 (1960), no. 1, 91–94 (doi:10.1215/S0012-7094-60-02709-5),
+in the form restated as Theorem 1.1 of J. Fulman and R. Guralnick,
+*Enumeration of commuting pairs in Lie algebras over finite fields*,
+Ann. Comb. 22 (2018), no. 2, 295–316:
+`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`. -/
+structure FeitFineHyp (F : Type) [Field F] [Fintype F] [DecidableEq F] :
+    Prop where
+  prod : IsProdExpansion (feitFineFactor F) (commutingSeries F)
+
+/-- The Fulman–Guralnick product for commuting pairs in `u_m(q)`, cited and
+not formalized: J. Fulman and R. Guralnick, *Enumeration of commuting pairs
+in Lie algebras over finite fields*, Ann. Comb. 22 (2018), no. 2, 295–316,
+Theorem 3.7:
+`∑_m C^U_m(q) xᵐ / |U_m(q)| = ∏_{i ≥ 1} ∏_{l ≥ 0} (1 - (-1) ^ l q ^ (1 - l) xⁱ)⁻¹`. -/
+structure FulmanGuralnickHyp (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q : ℕ) : Prop where
+  prod : IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q)
+
+/-- Corollary 13, given the cited Feit–Fine product. -/
+theorem weylSeries_isProdExpansion (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (h : FeitFineHyp F) :
+    IsProdExpansion (weylFactor F) (weylSeries F) :=
+  (weylSeries_isProdExpansion_iff F).2 h.prod
+
+/-- Corollary 14, given the cited Fulman–Guralnick product. -/
+theorem hermSeries_isProdExpansion (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2)
+    (h : FulmanGuralnickHyp K q) :
+    IsProdExpansion (hermFactor K q) (hermSeries K q) :=
+  (hermSeries_isProdExpansion_iff K q hq).2 h.prod
+
+end WeylTransferFiniteFields

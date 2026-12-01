@@ -1,0 +1,81 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Weyl Transfer Laws over Finite Fields: AB - BA = I Counts and Involution-Twisted Reductions",
+  "description": "Let q be a power of a prime p. The ordinary and transpose identity-commutator counts over F_q, and the Hermitian count over F_{q^2}, vanish unless p divides the dimension. In dimension n=pm, restriction to a canonical eigenspace preserves automorphism groups. Dividing counts in each dimension by the corresponding group order identifies these counts with those of commuting pairs, transpose-normal matrices and Hermitian-normal matrices in dimension m, respectively. The transpose uses the bilinear dot product. At n=p the counts are q^2|GL_p(q)|/(q-1), q|O_p(q)|/2 (odd p) and q^2|U_p(q)|/(q+1); in characteristic two the plane counts are q^3(q^2-1), q^2 and q^3(q^2-1). A self-contained proof of |O_{2l+1}(q)| gives the closed polynomial for T_p(q) and T_3(q). Substituting x=u^p reduces the ordinary and Hermitian generating series equivalently to the cited Feit-Fine and Fulman-Guralnick products. All 18 compared theorems are proved in pure-kernel Lean 4 with standard axioms only. https://mathdiscoveries.org/results/weyl-transfer-finite-fields",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "finite fields",
+    "matrix commutators",
+    "Weyl algebra",
+    "normal matrices"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/weyl-transfer-finite-fields",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1938-1501952-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1960-0121392-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4007/annals.2008.167.945",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/jlms/jdq088",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00026-018-0390-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.jalgebra.2024.10.034",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1215/S0012-7094-60-02709-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/03081087908817267",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00029890.1987.12000748",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/gsm/039",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
