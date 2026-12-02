@@ -19,7 +19,9 @@
     "WeylTransferFiniteFields.transposeWeylCount_three",
     "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
     "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
-    "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff"
+    "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
+    "WeylTransferFiniteFields.weyl_canonical_reduction",
+    "WeylTransferFiniteFields.herm_decomp_and_skew_bijection"
   ],
   "definition_names": [],
   "permitted_axioms": [

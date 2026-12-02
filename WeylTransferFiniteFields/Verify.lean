@@ -35,6 +35,8 @@ Generated and checked by AI systems.
 #print axioms WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount
 #print axioms WeylTransferFiniteFields.weylSeries_isProdExpansion_iff
 #print axioms WeylTransferFiniteFields.hermSeries_isProdExpansion_iff
+#print axioms WeylTransferFiniteFields.weyl_canonical_reduction
+#print axioms WeylTransferFiniteFields.herm_decomp_and_skew_bijection
 
 #print axioms WeylTransferFiniteFields.weyl_series_coeff
 #print axioms WeylTransferFiniteFields.transpose_series_coeff

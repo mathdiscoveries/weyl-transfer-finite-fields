@@ -1,158 +1,179 @@
 {
-  "schema_version": 1,
-  "packet_sha256": "62fac9798d8516e3f78592504af685cf99e4ed90f0aa84e1695337097c4d4222",
-  "model": "claude-opus-5-5",
-  "family": "anthropic",
-  "definitions": [
-    {
-      "name": "WeylTransferFiniteFields.IsProdExpansion",
-      "english": "IsProdExpansion f S, for an implicit index type ι : Type, a family f : ι → PowerSeries ℝ of formal power series in one variable x with real coefficients, and a target S : PowerSeries ℝ, is the proposition: for EVERY natural number n (n = 0 included), the function s ↦ coeff_n(∏_{i ∈ s} f(i)), defined on finite subsets s of ι (Finset ι) and taking real values, tends along Filter.atTop on Finset ι (finite subsets directed by inclusion ⊆) to the real number coeff_n(S) in the usual topology of ℝ (nhds). Explicitly: for every n and every ε > 0 there is a finite s₀ ⊆ ι such that every finite s ⊇ s₀ satisfies |[xⁿ](∏_{i ∈ s} f(i)) − [xⁿ]S| < ε. The finite products are formal (Cauchy) products in the commutative ring PowerSeries ℝ; the empty product is 1. So IsProdExpansion f S says that the infinite product ∏_{i ∈ ι} f(i) converges to S coefficient by coefficient, unconditionally (as a net over all finite subsets, independent of any enumeration of ι). It is NOT convergence in the X-adic topology: the coefficients of the partial products are not required to stabilise, only to converge as real numbers. Edge cases: if ι is finite the net has a largest element (all of ι), so the condition is exactly ∏_{i ∈ ι} f(i) = S; if ι is empty it says S = 1. Not recoverable from the packet: Mathlib's definitions of PowerSeries, PowerSeries.coeff, Finset products, Filter.Tendsto, Filter.atTop and nhds (read with their standard meanings)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.commutingCount",
-      "english": "commutingCount F m, for a type F : Type with instances [Field F] [Fintype F] [DecidableEq F] (a finite field) and a natural number m, is the natural number Fintype.card of the subtype {CD : Matrix (Fin m) (Fin m) F × Matrix (Fin m) (Fin m) F // CD.1 * CD.2 = CD.2 * CD.1}, i.e. the number of ORDERED pairs (C, D) of m×m matrices over F (rows and columns indexed by Fin m = {0, …, m−1}) that commute under matrix multiplication, C·D = D·C: commutingCount F m = #{(C, D) ∈ M_m(F)² : CD = DC}. Edge cases: m = 0 gives 1 (there is exactly one 0×0 matrix, and the single pair commutes); m = 1 gives |F|² (all pairs of scalars commute). The DecidableEq instance only makes the predicate decidable; the cardinality does not depend on the instances. Not recoverable from the packet: Mathlib's Fintype.card and the Fintype instance on the subtype (read as the size of the finite set)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.commutingSeries",
-      "english": "commutingSeries F, for a finite field F (instances [Field F] [Fintype F] [DecidableEq F]), is the formal power series in PowerSeries ℝ (one variable x, real coefficients) built by PowerSeries.mk whose coefficient of x^m, for every m ≥ 0, is the real number (commutingCount F m : ℝ) / (Fintype.card (GL (Fin m) F) : ℝ): both natural numbers are cast ℕ → ℝ by Nat.cast and divided with real division (HDiv.hDiv at ℝ). GL (Fin m) F is Mathlib's general linear group, the group of units of the ring of m×m matrices over F, and Fintype.card of it is |GL_m(F)|. Thus commutingSeries F = Σ_{m ≥ 0} (#{(C, D) ∈ M_m(F)² : CD = DC} / |GL_m(F)|) x^m. Division footgun: Lean's real division returns r / 0 = 0, but the denominator here is never 0 because GL_m(F) always contains the identity matrix (for m = 0 it is the trivial group of order 1), so every coefficient is a genuine quotient; the constant coefficient is 1/1 = 1. Not recoverable from the packet: Mathlib's GL (Matrix.GeneralLinearGroup) and its Fintype instance, Fintype.card, and PowerSeries.mk (the series with the prescribed coefficient sequence)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.feitFineFactor",
-      "english": "feitFineFactor F ij, for a type F : Type with [Field F] [Fintype F] (no DecidableEq needed) and a pair ij = (i, j) ∈ ℕ × ℕ (i = ij.1, j = ij.2, each ranging over ALL natural numbers including 0), is the power series (1 − C(c) · X^{i+1})⁻¹ in PowerSeries ℝ, where X is the formal variable, C : ℝ → PowerSeries ℝ the constant-series embedding, X^{i+1} a natural-number power, and c = (q : ℝ)^{(1 − j : ℤ)} with q = Fintype.card F cast ℕ → ℝ, raised to the INTEGER exponent 1 − j (j is cast ℕ → ℤ before the subtraction, so 1 − j is genuine integer subtraction and is negative for j ≥ 2; the power is zpow on ℝ). So c = q for j = 0, c = 1 for j = 1, c = 1/q^{j−1} for j ≥ 2, and feitFineFactor F (i, j) = (1 − q^{1−j} x^{i+1})^{−1}, where the exponent i + 1 runs over all positive integers. Inverse footgun (Inv.inv at PowerSeries ℝ): Mathlib's power-series inverse over a field returns 0 when the constant coefficient is 0, but here the constant coefficient of 1 − c·x^{i+1} is 1 (since i + 1 ≥ 1), so this is the true multiplicative inverse, the geometric series Σ_{k ≥ 0} q^{k(1−j)} x^{k(i+1)}. The name suggests the factors of the Feit–Fine product for commuting pairs; the packet itself only defines the factor. Not recoverable from the packet: Mathlib's PowerSeries.C, PowerSeries.X, Inv.inv on PowerSeries, zpow on ℝ and Fintype.card."
-    },
-    {
-      "name": "WeylTransferFiniteFields.frobStar",
-      "english": "frobStar q A, for any field K : Type ([Field K] only; no finiteness required), any implicit matrix size n : ℕ, any natural number q and any n×n matrix A over K (Matrix (Fin n) (Fin n) K), is the n×n matrix obtained by raising every entry of A to the q-th power (Matrix.map with x ↦ x^q, a natural-number power) and then transposing: (frobStar q A)_{r,c} = (A_{c,r})^q for all r, c ∈ Fin n. The definition places no hypothesis on q: for example q = 0 gives the all-ones matrix (x^0 = 1, including 0^0 = 1) and q = 1 gives the plain transpose. Context (inferred, not part of the definition): in the theorems q satisfies |K| = q², so x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} and frobStar q A is the conjugate transpose A* for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: Mathlib's Matrix.map and Matrix.transpose (read with their standard meanings)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.fulmanGuralnickFactor",
-      "english": "fulmanGuralnickFactor q ij, for a natural number q and a pair ij = (i, j) ∈ ℕ × ℕ (i = ij.1, j = ij.2, each ranging over all natural numbers including 0), is the power series (1 − C(c) · X^{i+1})⁻¹ in PowerSeries ℝ with c = (−1)^j · (q : ℝ)^{(1 − j : ℤ)}: (−1)^j is the real number −1 to the natural power j (+1 for even j, −1 for odd j), q is cast ℕ → ℝ, and q^{1−j} is zpow on ℝ with the INTEGER exponent 1 − j (j cast ℕ → ℤ before subtracting, so no truncation; negative for j ≥ 2). So the factor is (1 − (−1)^j q^{1−j} x^{i+1})^{−1}, with c = q for j = 0, −1 for j = 1, +1/q for j = 2, −1/q² for j = 3, and so on; X^{i+1} runs over all positive powers. Inverse footgun (Inv.inv at PowerSeries ℝ): the constant coefficient of 1 − c·x^{i+1} is 1, so this is the true inverse, Σ_{k ≥ 0} c^k x^{k(i+1)}, not Mathlib's zero-constant-coefficient convention (inverse = 0). Edge case of the bare definition: q is an arbitrary natural number; if q = 0, Lean's zpow gives 0^1 = 0, 0^0 = 1 and 0^{negative} = 0, so the factor is 1 unless j = 1. The only theorem that uses it has q² = |K| ≥ 2. The name suggests the Fulman–Guralnick product; the packet only defines the factor. Not recoverable from the packet: Mathlib's PowerSeries.C, PowerSeries.X, Inv.inv on PowerSeries and zpow on ℝ."
-    },
-    {
-      "name": "WeylTransferFiniteFields.hermFactor",
-      "english": "hermFactor K q ij, for any field K : Type ([Field K] only; finiteness not required by the definition), a natural number q and a pair ij = (i, j) ∈ ℕ × ℕ (i = ij.1, j = ij.2, all naturals including 0), is the power series (1 − C(c) · X^{p·(i+1)})⁻¹ in PowerSeries ℝ, where p = ringChar K (a natural number; p·(i+1) is natural-number multiplication) and c = (−1)^j · (q : ℝ)^{(1 − j : ℤ)} exactly as in fulmanGuralnickFactor: (−1)^j is a real natural power, q is cast ℕ → ℝ, and 1 − j is INTEGER subtraction (j cast ℕ → ℤ), zpow on ℝ. So hermFactor K q (i, j) = (1 − (−1)^j q^{1−j} x^{p(i+1)})^{−1}: the same coefficient as fulmanGuralnickFactor q (i, j), with the exponent of x multiplied by the characteristic p. Inverse footgun (Inv.inv at PowerSeries ℝ): when K is finite (the only use in the theorems), p is mathematically a prime ≥ 2, so the exponent p(i+1) ≥ 2, the constant coefficient is 1 and this is the true inverse Σ_k c^k x^{k p (i+1)}. Edge case of the bare definition: if ringChar K = 0 (characteristic 0), X^0 = 1 and the factor is the inverse of the constant series 1 − c, namely the constant (1 − c)^{−1} when c ≠ 1, and 0 by Mathlib's convention when c = 1 (e.g. j = 0, q = 1). Not recoverable from the packet: Mathlib's ringChar, PowerSeries.C, PowerSeries.X, Inv.inv on PowerSeries and zpow on ℝ."
-    },
-    {
-      "name": "WeylTransferFiniteFields.hermNormalCount",
-      "english": "hermNormalCount K q m, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and natural numbers q and m, is the number of m×m matrices X over K (Matrix (Fin m) (Fin m) K) with X · X* = X* · X, where X* = frobStar q X is the matrix with (X*)_{r,c} = (X_{c,r})^q. These are the matrices that commute with their q-conjugate transpose ('normal' matrices for the Hermitian structure when |K| = q²). The definition itself assumes nothing about q relative to |K|. Edge case: m = 0 gives 1 (the unique 0×0 matrix). Not recoverable from the packet: Mathlib's Fintype.card on the subtype (read as the size of the finite set)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.hermSeries",
-      "english": "hermSeries K q, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and a natural number q, is the formal power series in PowerSeries ℝ (variable x) built by PowerSeries.mk whose coefficient of x^n, for every n ≥ 0, is (hermWeylCount K q n : ℝ) / (unitaryCount K q n : ℝ): the two natural numbers are cast ℕ → ℝ by Nat.cast and divided with real division (HDiv.hDiv at ℝ). That is, hermSeries K q = Σ_{n ≥ 0} (#{A ∈ M_n(K) : A A* − A* A = I_n} / #{g ∈ M_n(K) : g g* = I_n}) x^n with A* = frobStar q A. Division footgun: Lean sets r / 0 = 0, so a coefficient whose denominator unitaryCount K q n is 0 would silently be 0 rather than undefined. When q ≥ 1 the identity matrix satisfies g · frobStar q g = I (because 0^q = 0 and 1^q = 1), so the denominator is ≥ 1; the theorems assume |K| = q², which forces q ≥ 2. Without such a hypothesis (q = 0 and n ≥ 2) the denominator is 0 and the coefficient is 0 by convention. The constant coefficient is 1/1 = 1. Not recoverable from the packet: Mathlib's PowerSeries.mk and Fintype.card."
-    },
-    {
-      "name": "WeylTransferFiniteFields.hermWeylCount",
-      "english": "hermWeylCount K q n, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and natural numbers q and n, is the number of n×n matrices A over K with A · A* − A* · A = 1, where A* = frobStar q A ((A*)_{r,c} = (A_{c,r})^q), the subtraction is subtraction in the matrix ring Matrix (Fin n) (Fin n) K (an additive group, so no truncation), and 1 is the n×n identity matrix. Edge cases: n = 0 gives 1 (the 0×0 matrix ring is the zero ring, where 1 = 0, so the unique 0×0 matrix satisfies the equation); n = 1 gives 0 (a·a^q − a^q·a = 0 ≠ 1 in a field). The definition places no hypothesis on q. Not recoverable from the packet: Mathlib's Fintype.card on the subtype and the matrix-ring operations (standard meanings)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.orthogonalCount",
-      "english": "orthogonalCount F m, for a finite field F ([Field F] [Fintype F] [DecidableEq F]) and a natural number m, is the number of m×m matrices g over F with g · gᵀ = 1 (gᵀ the transpose, 1 the identity matrix): the order of the orthogonal group of the standard dot-product form Σ x_k y_k on F^m (identity Gram matrix). This is a one-sided condition, mathematically equivalent to gᵀ · g = 1 for square matrices over a field. The definition applies in every characteristic, including 2, and always uses the identity form; for even m it does not choose between orthogonal-group types. Edge cases: m = 0 gives 1; m = 1 gives #{a : a² = 1}, which is 2 in odd characteristic and 1 in characteristic 2. Not recoverable from the packet: Mathlib's Fintype.card and Matrix.transpose (standard meanings)."
-    },
-    {
-      "name": "WeylTransferFiniteFields.skewCommutingCount",
-      "english": "skewCommutingCount K q m, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and natural numbers q and m, is the number of ORDERED pairs (S₁, S₂) of m×m matrices over K such that frobStar q S₁ = −S₁, frobStar q S₂ = −S₂ (each is 'skew-Hermitian' for the q-conjugate transpose: (S_k)_{c,r}^q = −(S_k)_{r,c} for all r, c, where − is the additive inverse in the matrix ring), and S₁ · S₂ = S₂ · S₁. In characteristic 2, −S = S, so the first two conditions say S_k* = S_k (Hermitian). The definition places no hypothesis on q. Edge case: m = 0 gives 1. Not recoverable from the packet: Mathlib's Fintype.card on the subtype of pairs."
-    },
-    {
-      "name": "WeylTransferFiniteFields.skewCommutingSeries",
-      "english": "skewCommutingSeries K q, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and a natural number q, is the formal power series in PowerSeries ℝ (variable x) built by PowerSeries.mk whose coefficient of x^m, for every m ≥ 0, is (skewCommutingCount K q m : ℝ) / (unitaryCount K q m : ℝ) (Nat.cast ℕ → ℝ, real division HDiv.hDiv at ℝ): Σ_{m ≥ 0} (#{(S₁, S₂) : S₁* = −S₁, S₂* = −S₂, S₁S₂ = S₂S₁} / #{g ∈ M_m(K) : g g* = I_m}) x^m with A* = frobStar q A. Division footgun: Lean's r / 0 = 0 convention would make a coefficient with a zero denominator 0. The denominator is ≥ 1 whenever q ≥ 1 (the identity matrix is counted), and |K| = q² in the theorems forces q ≥ 2; for q = 0 and m ≥ 2 the denominator is 0. The constant coefficient is 1/1 = 1. Not recoverable from the packet: Mathlib's PowerSeries.mk and Fintype.card."
-    },
-    {
-      "name": "WeylTransferFiniteFields.transposeNormalCount",
-      "english": "transposeNormalCount F m, for a finite field F ([Field F] [Fintype F] [DecidableEq F]) and a natural number m, is the number of m×m matrices X over F with X · Xᵀ = Xᵀ · X (matrices commuting with their own transpose). Edge cases: m = 0 gives 1, m = 1 gives |F|. Not recoverable from the packet: Mathlib's Fintype.card and Matrix.transpose."
-    },
-    {
-      "name": "WeylTransferFiniteFields.transposeWeylCount",
-      "english": "transposeWeylCount F n, for a finite field F ([Field F] [Fintype F] [DecidableEq F]) and a natural number n, is the number of n×n matrices A over F with A · Aᵀ − Aᵀ · A = 1 (subtraction in the matrix ring, so no truncation; 1 the n×n identity matrix). Edge cases: n = 0 gives 1 (in the zero ring of 0×0 matrices 1 = 0, so the equation holds); n = 1 gives 0. Not recoverable from the packet: Mathlib's Fintype.card and Matrix.transpose."
-    },
-    {
-      "name": "WeylTransferFiniteFields.unitaryCount",
-      "english": "unitaryCount K q m, for a finite field K ([Field K] [Fintype K] [DecidableEq K]) and natural numbers q and m, is the number of m×m matrices g over K with g · frobStar q g = 1, i.e. g · g* = I_m where (g*)_{r,c} = (g_{c,r})^q. The condition is one-sided; for square matrices over a field it is mathematically equivalent to g* g = I. When |K| = q² (as in the theorems) this is the order of the finite unitary group U_m(q), but the definition makes no such assumption: for general q it simply counts solutions, and the count can be 0 (for example q = 0, m ≥ 2, where g* is the all-ones matrix). Edge case: m = 0 gives 1. Not recoverable from the packet: Mathlib's Fintype.card on the subtype."
-    },
-    {
-      "name": "WeylTransferFiniteFields.weylCount",
-      "english": "weylCount F n, for a finite field F ([Field F] [Fintype F] [DecidableEq F]) and a natural number n, is the number of ORDERED pairs (A, B) of n×n matrices over F with A · B − B · A = 1 (commutator equal to the identity matrix; subtraction in the matrix ring). These are the n-dimensional matrix representations over F of the Weyl relation [A, B] = I. Edge cases: n = 0 gives 1 (in the zero ring of 0×0 matrices 1 = 0); n = 1 gives 0. Not recoverable from the packet: Mathlib's Fintype.card on the subtype of pairs."
-    },
-    {
-      "name": "WeylTransferFiniteFields.weylFactor",
-      "english": "weylFactor F ij, for a type F : Type with [Field F] [Fintype F] (a finite field; no DecidableEq needed) and a pair ij = (i, j) ∈ ℕ × ℕ (i = ij.1, j = ij.2, all naturals including 0), is the power series (1 − C(c) · X^{p·(i+1)})⁻¹ in PowerSeries ℝ, where p = ringChar F (natural-number multiplication p·(i+1)) and c = (q : ℝ)^{(1 − j : ℤ)} with q = Fintype.card F cast ℕ → ℝ and INTEGER exponent 1 − j (j cast ℕ → ℤ before subtracting; zpow on ℝ; c = q for j = 0, 1 for j = 1, 1/q^{j−1} for j ≥ 2). So weylFactor F (i, j) = (1 − q^{1−j} x^{p(i+1)})^{−1}, the feitFineFactor with x replaced by x^p. Inverse footgun (Inv.inv at PowerSeries ℝ): F is finite, so p is mathematically a prime ≥ 2, the exponent p(i+1) ≥ 2 > 0 and the constant coefficient is 1; this is the true inverse Σ_{k ≥ 0} q^{k(1−j)} x^{k p (i+1)}, not Mathlib's convention that a series with zero constant coefficient has inverse 0. Not recoverable from the packet: Mathlib's ringChar, Fintype.card, PowerSeries.C, PowerSeries.X, Inv.inv on PowerSeries and zpow on ℝ."
-    },
-    {
-      "name": "WeylTransferFiniteFields.weylSeries",
-      "english": "weylSeries F, for a finite field F ([Field F] [Fintype F] [DecidableEq F]), is the formal power series in PowerSeries ℝ (variable x) built by PowerSeries.mk whose coefficient of x^n, for every n ≥ 0, is (weylCount F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ) (Nat.cast ℕ → ℝ, real division HDiv.hDiv at ℝ), where GL (Fin n) F is Mathlib's group of invertible n×n matrices over F. Thus weylSeries F = Σ_{n ≥ 0} (#{(A, B) ∈ M_n(F)² : AB − BA = I_n} / |GL_n(F)|) x^n. Division footgun: Lean's r / 0 = 0 convention never applies here because |GL_n(F)| ≥ 1 (the identity; GL_0 is trivial of order 1). The constant coefficient is 1/1 = 1; the coefficient of x^n is 0 when p ∤ n (by the theorem weylCount_eq_zero_of_not_dvd, not by this definition). Not recoverable from the packet: Mathlib's GL (Matrix.GeneralLinearGroup) and its Fintype instance, Fintype.card and PowerSeries.mk."
-    }
-  ],
-  "renderings": [
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
-      "english": "For every finite field K and every natural number q with Fintype.card K = q², and for every natural number m (m = 0 included): hermNormalCount K q m = skewCommutingCount K q m, an equality of natural numbers. In words: the number of m×m matrices X over K that commute with their q-conjugate transpose (X X* = X* X) equals the number of ordered pairs (S₁, S₂) of m×m matrices over K with S₁* = −S₁, S₂* = −S₂ and S₁ S₂ = S₂ S₁. Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. No restriction on the characteristic (p = 2 included). Not recoverable from the packet: the proof (and whether it uses sorry or extra axioms), and the Mathlib definitions of Fintype.card and ringChar."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
-      "english": "For every finite field K and every natural number q with Fintype.card K = q²: IsProdExpansion (hermFactor K q) (hermSeries K q) holds if and only if IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q) holds; in both, the index type is ι = ℕ × ℕ. Left side: for every n ≥ 0, the coefficient of x^n in the finite products ∏_{(i,j) ∈ s} (1 − (−1)^j q^{1−j} x^{p(i+1)})^{−1}, over finite s ⊆ ℕ × ℕ directed by inclusion, converges in ℝ to hermWeylCount K q n / unitaryCount K q n. Informally: Σ_{n ≥ 0} (#{A ∈ M_n(K) : A A* − A* A = I_n} / #{g ∈ M_n(K) : g g* = I_n}) x^n = ∏_{i ≥ 0} ∏_{j ≥ 0} (1 − (−1)^j q^{1−j} x^{p(i+1)})^{−1}. Right side: Σ_{m ≥ 0} (skewCommutingCount K q m / unitaryCount K q m) x^m = ∏_{i ≥ 0} ∏_{j ≥ 0} (1 − (−1)^j q^{1−j} x^{i+1})^{−1}, in the same sense. Exponents 1 − j are integer (ℤ) exponents of the real number q; (−1)^j is real; the inverses are true power-series inverses (constant coefficient 1; p ≥ 2); the coefficient divisions are real divisions (denominators ≥ 1 because q ≥ 2). Convergence is coefficientwise in ℝ and unconditional over finite subsets of ℕ × ℕ, not X-adic: for fixed n, infinitely many factors (all j for each small i) affect the coefficient of x^n, so the limit is a genuine real limit. The theorem asserts only the EQUIVALENCE; it asserts neither product formula. Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card, PowerSeries (coeff, C, X, inverse), Filter.Tendsto, Filter.atTop and nhds."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_char",
-      "english": "For every finite field K and every natural number q with Fintype.card K = q², with p = ringChar K: hermWeylCount K q p · (q + 1) = q² · unitaryCount K q p, an equality in ℕ (only multiplication and addition, so no truncation). In words: (number of p×p matrices A over K with A A* − A* A = I_p) × (q + 1) = q² × (number of p×p matrices g over K with g g* = I_p). Equivalently, as a rational identity (my rephrasing, not the Lean form): hermWeylCount(p) = q² · |U_p| / (q + 1). Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
-      "english": "For every finite field K, every natural number q with Fintype.card K = q², and every natural number n such that p = ringChar K does NOT divide n: hermWeylCount K q n = 0. That is, when p ∤ n there is no n×n matrix A over K with A A* − A* A = I_n. Since p divides 0, the case n = 0 is not covered (and hermWeylCount K q 0 = 1). Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and divisibility on ℕ."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_transfer",
-      "english": "For every finite field K, every natural number q with Fintype.card K = q², and every natural number m with m > 0 (m = 0 excluded by hypothesis), writing p = ringChar K: hermWeylCount K q (p·m) · unitaryCount K q m = unitaryCount K q (p·m) · hermNormalCount K q m, an equality in ℕ (products only). In words: #{A ∈ M_{pm}(K) : A A* − A* A = I_{pm}} · #{g ∈ M_m(K) : g g* = I_m} = #{g ∈ M_{pm}(K) : g g* = I_{pm}} · #{X ∈ M_m(K) : X X* = X* X}. Equivalently (my rephrasing; the denominators are nonzero), hermWeylCount(pm) / |U_{pm}| = hermNormalCount(m) / |U_m|: the count of Hermitian-Weyl matrices in dimension pm, normalised by the unitary group, equals the normalised count of q-normal matrices in dimension m. Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
-      "english": "For every finite field K and every natural number q with Fintype.card K = q² and ringChar K = 2 (characteristic 2): (hermWeylCount K q 2 : ℤ) = (q : ℤ)³ · ((q : ℤ)² − 1). Both sides are integers after Nat.cast ℕ → ℤ, and the subtraction q² − 1 is integer subtraction (no truncation). In words: in characteristic 2 the number of 2×2 matrices A over K with A A* − A* A = I_2 is q³(q² − 1). Here K : Type (universe 0) carries arbitrary instances [Field K] [Fintype K] [DecidableEq K] (a finite field) and q : ℕ is a natural number with the hypothesis Fintype.card K = q ^ 2 (equality in ℕ: K has exactly q² elements); p := ringChar K (Mathlib's characteristic, not defined in the packet). A* denotes frobStar q A, the matrix with (A*)_{r,c} = (A_{c,r})^q (entrywise q-th power, then transpose). Mathematical consequences that are NOT part of the statement: q² = |K| forces q ≥ 2, q a power of the prime p, and x ↦ x^q is the order-2 Frobenius automorphism of K ≅ F_{q²} over F_q, so A* is the conjugate transpose for the quadratic extension F_{q²}/F_q. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.orthogonalCount_odd",
-      "english": "For every finite field F (F : Type with [Field F] [Fintype F] [DecidableEq F]) with ringChar F ≠ 2, and for every natural number l (l = 0 included): (orthogonalCount F (2l + 1) : ℤ) = 2 · q^{l²} · ∏_{i ∈ Finset.Icc 1 l} (q^{2i} − 1), computed in ℤ, where q = (Fintype.card F : ℤ) (Nat.cast ℕ → ℤ), the expression q ^ l ^ 2 parses as q^{(l²)} (right-associative ^), Finset.Icc 1 l = {i ∈ ℕ : 1 ≤ i ≤ l} (empty when l = 0, giving the empty product 1), and each q^{2i} − 1 is integer subtraction. In words: the number of (2l+1)×(2l+1) matrices g over F with g gᵀ = I equals 2 q^{l²} (q² − 1)(q⁴ − 1)⋯(q^{2l} − 1). For l = 0 this says orthogonalCount F 1 = 2. Since F is finite, ringChar F ≠ 2 means F has odd prime characteristic (inference, not in the packet). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and Finset.Icc."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
-      "english": "For every finite field F and every natural number l with ringChar F = 2l + 1 (so p = ringChar F is odd and l = (p − 1)/2; l = 0 would require characteristic 1, which a field cannot have, so for fields the statement is non-vacuous only for l ≥ 1; this is an inference, not part of the packet), both of the following hold in ℤ (Nat.cast ℕ → ℤ, q = (Fintype.card F : ℤ)): (a) (orthogonalCount F p : ℤ) = 2 · q^{l²} · ∏_{i ∈ Finset.Icc 1 l} (q^{2i} − 1); and (b) (transposeWeylCount F p : ℤ) = q^{l²+1} · ∏_{i ∈ Finset.Icc 1 l} (q^{2i} − 1). Here q ^ l ^ 2 parses as q^{(l²)}, Finset.Icc 1 l = {1, …, l}, and each q^{2i} − 1 is integer subtraction. In words: in odd characteristic p = 2l + 1, the number of p×p matrices g with g gᵀ = I is 2 q^{l²} ∏_{i=1}^{l} (q^{2i} − 1), and the number of p×p matrices A with A Aᵀ − Aᵀ A = I is q^{l²+1} ∏_{i=1}^{l} (q^{2i} − 1). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and Finset.Icc."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
-      "english": "For every finite field F with ringChar F ≠ 2, writing p = ringChar F and q = Fintype.card F: transposeWeylCount F p · 2 = q · orthogonalCount F p, an equality in ℕ (products only). In words: twice the number of p×p matrices A over F with A Aᵀ − Aᵀ A = I_p equals q times the number of p×p matrices g over F with g gᵀ = I_p; equivalently (my rephrasing) transposeWeylCount(p) = q · |O_p(F)| / 2. Since F is finite, ringChar F ≠ 2 means odd prime characteristic (inference). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
-      "english": "For every finite field F and every natural number n such that p = ringChar F does NOT divide n: transposeWeylCount F n = 0, i.e. there is no n×n matrix A over F with A Aᵀ − Aᵀ A = I_n. No restriction on the characteristic (p = 2 included). Since p divides 0, n = 0 is not covered (and transposeWeylCount F 0 = 1). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and divisibility on ℕ."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_three",
-      "english": "For every finite field F with ringChar F = 3 (characteristic 3), writing q = (Fintype.card F : ℤ): (transposeWeylCount F 3 : ℤ) = q² · (q² − 1), computed in ℤ after Nat.cast ℕ → ℤ, with integer subtraction q² − 1. In words: in characteristic 3, the number of 3×3 matrices A over F with A Aᵀ − Aᵀ A = I_3 is q²(q² − 1) (for F = F_3 this is 72). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_transfer",
-      "english": "For every finite field F and every natural number m with m > 0 (m = 0 excluded by hypothesis), writing p = ringChar F: transposeWeylCount F (p·m) · orthogonalCount F m = orthogonalCount F (p·m) · transposeNormalCount F m, an equality in ℕ (products only). In words: #{A ∈ M_{pm}(F) : A Aᵀ − Aᵀ A = I_{pm}} · #{g ∈ M_m(F) : g gᵀ = I_m} = #{g ∈ M_{pm}(F) : g gᵀ = I_{pm}} · #{X ∈ M_m(F) : X Xᵀ = Xᵀ X}. Equivalently (my rephrasing; the denominators are ≥ 1 because the identity is orthogonal), transposeWeylCount(pm) / |O_{pm}| = transposeNormalCount(m) / |O_m|, with O the group of the identity form. No restriction on the characteristic (p = 2 included). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
-      "english": "For every finite field F with ringChar F = 2 (characteristic 2): transposeWeylCount F 2 = (Fintype.card F)², an equality in ℕ. In words: in characteristic 2 the number of 2×2 matrices A over F with A Aᵀ − Aᵀ A = I_2 is q², where q = |F|. Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.weylCount_char",
-      "english": "For every finite field F, writing p = ringChar F and q = Fintype.card F: (weylCount F p : ℤ) · ((q : ℤ) − 1) = (q : ℤ)² · (|GL_p(F)| : ℤ), computed in ℤ after Nat.cast ℕ → ℤ (q − 1 is integer subtraction, so no truncation), where |GL_p(F)| = Fintype.card (GL (Fin p) F) is the order of the group of invertible p×p matrices over F. In words: (number of ordered pairs (A, B) of p×p matrices over F with AB − BA = I_p) × (q − 1) = q² · |GL_p(F)|; equivalently (my rephrasing; q ≥ 2) weylCount(p) = q² |GL_p(F)| / (q − 1). No restriction on the characteristic. Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and GL (Matrix.GeneralLinearGroup)."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
-      "english": "For every finite field F and every natural number n such that p = ringChar F does NOT divide n: weylCount F n = 0, i.e. there is no ordered pair (A, B) of n×n matrices over F with AB − BA = I_n. Since p divides 0, n = 0 is not covered (and weylCount F 0 = 1). No restriction on the characteristic. Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and divisibility on ℕ."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.weylCount_transfer",
-      "english": "For every finite field F and every natural number m with m > 0 (m = 0 excluded by hypothesis), writing p = ringChar F: weylCount F (p·m) · |GL_m(F)| = |GL_{pm}(F)| · commutingCount F m, an equality in ℕ (products only), where |GL_k(F)| = Fintype.card (GL (Fin k) F). In words: #{(A, B) ∈ M_{pm}(F)² : AB − BA = I_{pm}} · |GL_m(F)| = |GL_{pm}(F)| · #{(C, D) ∈ M_m(F)² : CD = DC}; equivalently (my rephrasing) weylCount(pm) / |GL_{pm}(F)| = commutingCount(m) / |GL_m(F)|. No restriction on the characteristic (p = 2 included). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card and GL (Matrix.GeneralLinearGroup)."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
-      "english": "For every finite field F with ringChar F = 2 (characteristic 2), writing q = (Fintype.card F : ℤ): (weylCount F 2 : ℤ) = q³ · (q² − 1), computed in ℤ after Nat.cast ℕ → ℤ, with integer subtraction q² − 1. In words: in characteristic 2 the number of ordered pairs (A, B) of 2×2 matrices over F with AB − BA = I_2 is q³(q² − 1). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar and Fintype.card."
-    },
-    {
-      "lean_theorem": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
-      "english": "For every finite field F (no restriction on the characteristic; p = ringChar F, q = Fintype.card F): IsProdExpansion (weylFactor F) (weylSeries F) holds if and only if IsProdExpansion (feitFineFactor F) (commutingSeries F) holds; in both, the index type is ι = ℕ × ℕ. Left side: for every n ≥ 0, the coefficient of x^n in the finite products ∏_{(i,j) ∈ s} (1 − q^{1−j} x^{p(i+1)})^{−1}, over finite s ⊆ ℕ × ℕ directed by inclusion, converges in ℝ to weylCount F n / |GL_n(F)|. Informally: Σ_{n ≥ 0} (#{(A, B) ∈ M_n(F)² : AB − BA = I_n} / |GL_n(F)|) x^n = ∏_{i ≥ 0} ∏_{j ≥ 0} (1 − q^{1−j} x^{p(i+1)})^{−1}. Right side: Σ_{m ≥ 0} (#{(C, D) ∈ M_m(F)² : CD = DC} / |GL_m(F)|) x^m = ∏_{i ≥ 0} ∏_{j ≥ 0} (1 − q^{1−j} x^{i+1})^{−1} (the shape of the Feit–Fine product), in the same sense. The exponents 1 − j are integer (ℤ) exponents of the real number q (so q^{1−j} = q, 1, 1/q, 1/q², …); the inverses are true power-series inverses (constant coefficient 1); the coefficient divisions are real divisions with nonzero denominators |GL_n(F)| ≥ 1. Convergence is coefficientwise in ℝ and unconditional over finite subsets of ℕ × ℕ, not X-adic: for fixed n, infinitely many factors (all j for each small i) affect the coefficient of x^n. The theorem asserts only the EQUIVALENCE; it does not assert that either product formula holds (the truth of the right-hand Feit–Fine formula is not stated in the packet). Here F : Type (universe 0) carries arbitrary instances [Field F] [Fintype F] [DecidableEq F], i.e. F is a finite field; q := Fintype.card F is its number of elements and p := ringChar F is Mathlib's characteristic of F (for a finite field mathematically a prime ≥ 2; ringChar and Fintype.card are not defined in the packet). The DecidableEq instance only makes the counting predicates decidable; Fintype.card is independent of the instances chosen. Not recoverable from the packet: the proof, and Mathlib's ringChar, Fintype.card, GL, PowerSeries (mk, coeff, C, X, inverse), Filter.Tendsto, Filter.atTop and nhds."
-    }
-  ]
+ "schema_version": 1,
+ "packet_sha256": "21a6e6aafdde7eb9faee2a9fe6505c98d658f46daabf759a13ee867551a5561e",
+ "model": "claude-opus-5-5",
+ "family": "anthropic",
+ "harness": "claude",
+ "definitions": [
+  {
+   "name": "WeylTransferFiniteFields.IsAdjointForm",
+   "english": "For a field F, a natural number n, a ring endomorphism σ : F →+* F and three n×n matrices P, Q, H over F, IsAdjointForm σ P Q H is the proposition: (σ applied entrywise to H, then transposed) equals H (H is σ-Hermitian / σ-symmetric: H^σᵀ = H), and det H ≠ 0 (H nondegenerate), and H * Q = (σ applied entrywise to P)ᵀ * H (Q is the H-adjoint of P in the σ-sesquilinear sense). No involutivity of σ is required by the definition itself. For n = 0 the conditions hold trivially (det of the empty matrix is 1 ≠ 0)."
+  },
+  {
+   "name": "WeylTransferFiniteFields.IsKerFrame",
+   "english": "For a field F, natural numbers n, m, an n×n matrix L and an n×m matrix φ over F, IsKerFrame L φ is the proposition: the linear map w ↦ φ.mulVec w from F^m to F^n is injective, and for every v ∈ F^n, L.mulVec v = 0 if and only if v = φ.mulVec w for some w ∈ F^m. Equivalently, the columns of φ form a basis of ker L, so dim ker L = m. For m = 0 it says ker L = 0; for n = 0 injectivity forces m = 0."
+  },
+  {
+   "name": "WeylTransferFiniteFields.IsProdExpansion",
+   "english": "For a type ι, a family f : ι → ℝ⟦X⟧ of real formal power series and a real power series S, IsProdExpansion f S is the proposition: for every n : ℕ, the n-th coefficient of the finite product ∏_{i ∈ s} f i converges (in the usual topology of ℝ) to the n-th coefficient of S as the finite set s ⊆ ι grows along the directed filter Filter.atTop on Finset ι. This is coefficientwise unconditional convergence of the infinite product ∏_{i∈ι} f i to S; it says nothing about convergence of S as a function."
+  },
+  {
+   "name": "WeylTransferFiniteFields.commutingCount",
+   "english": "For a finite field-like type F (Field, Fintype, DecidableEq) and m : ℕ, commutingCount F m is the number (in ℕ) of ordered pairs (C, D) of m×m matrices over F with C * D = D * C. For m = 0 the count is 1 (the unique pair of empty matrices)."
+  },
+  {
+   "name": "WeylTransferFiniteFields.commutingSeries",
+   "english": "For finite F, commutingSeries F is the real formal power series Σ_m a_m X^m with a_m = (commutingCount F m : ℝ) / (|GL_m(F)| : ℝ), where |GL_m(F)| = Fintype.card (GL (Fin m) F) and / is real division (x/0 = 0 in Lean, but |GL_m(F)| ≥ 1 since the identity is invertible, so the denominator is never 0). The constant coefficient is 1/1 = 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.feitFineFactor",
+   "english": "For finite F with q = Fintype.card F (cast to ℝ) and an index pair (i, j) ∈ ℕ × ℕ, feitFineFactor F (i, j) is the power series inverse (1 − q^(1 − j) X^(i+1))⁻¹ in ℝ⟦X⟧, where the exponent 1 − j is computed in ℤ (so it is q for j = 0, 1 for j = 1 and q^(−(j−1)) = 1/q^(j−1) for j ≥ 2, a real zpow). The inner series 1 − c X^(i+1) has constant coefficient 1, so Lean's PowerSeries inverse is the true multiplicative inverse, i.e. the geometric series Σ_k c^k X^(k(i+1)). Since a finite field has at least 2 elements, q ≥ 2 and every coefficient q^(1−j) is a positive real."
+  },
+  {
+   "name": "WeylTransferFiniteFields.frobStar",
+   "english": "For a field K, n : ℕ, q : ℕ and an n×n matrix A over K, frobStar q A is the transpose of the matrix obtained by raising every entry of A to the q-th power: (frobStar q A)_{ij} = (A_{ji})^q. For q = 1 it is the plain transpose; for q = 0 it is the all-ones matrix (since x^0 = 1 including 0^0 = 1). When |K| = q², x ↦ x^q is the order-2 Frobenius automorphism and frobStar q is the conjugate transpose A*. No hypothesis on q is part of the definition."
+  },
+  {
+   "name": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+   "english": "For q : ℕ (cast to ℝ) and (i, j) ∈ ℕ × ℕ, fulmanGuralnickFactor q (i, j) is the power series inverse (1 − (−1)^j q^(1 − j) X^(i+1))⁻¹ in ℝ⟦X⟧, with the exponent 1 − j taken in ℤ (real zpow, so q^(1−j) = 1/q^(j−1) for j ≥ 2). The constant coefficient of the inverted series is 1, so the inverse is the genuine geometric-series inverse. For q = 0 the real zpow conventions give 0^1 = 0, 0^0 = 1, 0^(negative) = 0; this edge case is outside the theorems, which assume |K| = q²."
+  },
+  {
+   "name": "WeylTransferFiniteFields.hermFactor",
+   "english": "For a field K, q : ℕ and (i, j) ∈ ℕ × ℕ, hermFactor K q (i, j) is (1 − (−1)^j q^(1 − j) X^(p(i+1)))⁻¹ in ℝ⟦X⟧ where p = ringChar K and 1 − j is an integer exponent of the real number q. It equals fulmanGuralnickFactor q (i, j) with X replaced by X^p. Constant coefficient of the inverted series is 1 provided p(i+1) > 0; if ringChar K = 0 (only possible for infinite K; this definition does not require Fintype) then X^0 = 1 and the series is the constant 1 − (−1)^j q^(1−j), whose PowerSeries inverse is the constant reciprocal, or 0 when that constant is 0 (e.g. j = 1)."
+  },
+  {
+   "name": "WeylTransferFiniteFields.hermNormalCount",
+   "english": "For finite K (Field, Fintype, DecidableEq), q, m : ℕ, hermNormalCount K q m is the number of m×m matrices X over K with X * frobStar q X = frobStar q X * X (X commutes with its q-Frobenius conjugate transpose; when |K| = q² these are the normal matrices for the Hermitian conjugate). For m = 0 the count is 1. q is unconstrained in the definition."
+  },
+  {
+   "name": "WeylTransferFiniteFields.hermSeries",
+   "english": "For finite K and q : ℕ, hermSeries K q is the real power series Σ_n (hermWeylCount K q n : ℝ)/(unitaryCount K q n : ℝ) X^n with real division. Lean's x/0 = 0 would apply if unitaryCount K q n = 0, which can happen for degenerate q (e.g. q = 0, where frobStar 0 1 is the all-ones matrix, so for n ≥ 2 the identity is not counted); when |K| = q² the identity is unitary and the denominator is ≥ 1. Constant coefficient: 1/1 = 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.hermWeylCount",
+   "english": "For finite K and q, n : ℕ, hermWeylCount K q n is the number of n×n matrices A over K with A * frobStar q A − frobStar q A * A = 1 (the identity), i.e. A and its q-conjugate transpose satisfy the Weyl/Heisenberg relation [A, A*] = I. For n = 0 the count is 1 (the empty matrix; 0×0 identity equals 0×0 zero). q is unconstrained in the definition."
+  },
+  {
+   "name": "WeylTransferFiniteFields.orthogonalCount",
+   "english": "For finite F and m : ℕ, orthogonalCount F m is the number of m×m matrices g over F with g * gᵀ = 1, i.e. the order of the orthogonal group of the standard dot-product form on F^m. For m = 0 it is 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.skewCommutingCount",
+   "english": "For finite K and q, m : ℕ, skewCommutingCount K q m is the number of ordered pairs (S₁, S₂) of m×m matrices over K with frobStar q S₁ = −S₁, frobStar q S₂ = −S₂ (both skew-Hermitian with respect to the q-Frobenius conjugate transpose) and S₁ * S₂ = S₂ * S₁. In characteristic 2 skew-Hermitian equals Hermitian. For m = 0 the count is 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.skewCommutingSeries",
+   "english": "For finite K and q : ℕ, skewCommutingSeries K q is the real power series Σ_m (skewCommutingCount K q m : ℝ)/(unitaryCount K q m : ℝ) X^m with real division (x/0 = 0 if the unitary count vanishes for degenerate q; when |K| = q² the denominator is ≥ 1). Constant coefficient 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.transposeNormalCount",
+   "english": "For finite F and m : ℕ, transposeNormalCount F m is the number of m×m matrices X over F with X * Xᵀ = Xᵀ * X (transpose-normal matrices). For m = 0 it is 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.transposeWeylCount",
+   "english": "For finite F and n : ℕ, transposeWeylCount F n is the number of n×n matrices A over F with A * Aᵀ − Aᵀ * A = 1 (the identity). For n = 0 it is 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.unitaryCount",
+   "english": "For finite K and q, m : ℕ, unitaryCount K q m is the number of m×m matrices g over K with g * frobStar q g = 1 (when |K| = q² this is the order of the unitary group U_m(q) for the standard Hermitian form). For m = 0 it is 1. For degenerate q the count can be 0: with q = 0, frobStar 0 g is the all-ones matrix J, so for m ≥ 2 no g satisfies g J = I (J has rank 1) and the count is 0, while for m = 1 the only solution is g = 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.weylCount",
+   "english": "For finite F and n : ℕ, weylCount F n is the number of ordered pairs (A, B) of n×n matrices over F with A * B − B * A = 1 (solutions of the Weyl/Heisenberg relation [A, B] = I). For n = 0 it is 1 (the pair of empty matrices; the 0×0 identity is the 0×0 zero matrix)."
+  },
+  {
+   "name": "WeylTransferFiniteFields.weylFactor",
+   "english": "For finite F with q = Fintype.card F (in ℝ) and (i, j) ∈ ℕ × ℕ, weylFactor F (i, j) is the PowerSeries inverse (1 − q^(1 − j) X^(p(i+1)))⁻¹ in ℝ⟦X⟧ where p = ringChar F and 1 − j is an integer exponent (real zpow). It is feitFineFactor F (i, j) with X replaced by X^p. For a finite field p is prime, so the constant coefficient of the inverted series is 1 and the inverse is the genuine geometric series; the definition itself only assumes Fintype, so ringChar = 0 does not arise for fields here."
+  },
+  {
+   "name": "WeylTransferFiniteFields.weylSeries",
+   "english": "For finite F, weylSeries F is the real power series Σ_n (weylCount F n : ℝ)/(|GL_n(F)| : ℝ) X^n with real division (the denominator is ≥ 1, so no x/0 issue). Constant coefficient 1."
+  },
+  {
+   "name": "WeylTransferFiniteFields.weylTwistDelta",
+   "english": "For a field F, weylTwistDelta F is the element ∏_{i ∈ {0, …, p−1}} (−1)^i · (i! : F) of F, where p = ringChar F and i! is cast from ℕ into F. If ringChar F = 0 the range is empty and the value is 1. For prime p every factor i! with i < p is a unit mod p, so the product is nonzero in F (the definition itself makes no such claim)."
+  }
+ ],
+ "renderings": [
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+   "english": "For every finite field K (Field, Fintype, DecidableEq) and every q : ℕ with |K| = q², and every m : ℕ (m = 0 included), hermNormalCount K q m = skewCommutingCount K q m in ℕ: the number of m×m matrices X with X X* = X* X equals the number of ordered pairs of commuting skew-Hermitian m×m matrices (S₁* = −S₁, S₂* = −S₂, S₁S₂ = S₂S₁), where * = frobStar q is the q-Frobenius conjugate transpose."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
+   "english": "For every finite field K and q : ℕ with |K| = q²: hermSeries K q (= Σ_n hermWeylCount(n)/unitaryCount(n) X^n) is the coefficientwise unconditional infinite product over (i, j) ∈ ℕ×ℕ of (1 − (−1)^j q^(1−j) X^(p(i+1)))⁻¹, p = ringChar K, if and only if skewCommutingSeries K q (= Σ_m skewCommutingCount(m)/unitaryCount(m) X^m) is the coefficientwise unconditional infinite product over (i, j) of (1 − (−1)^j q^(1−j) X^(i+1))⁻¹. This is a pure biconditional: it does not assert that either product expansion holds."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_char",
+   "english": "For every finite field K and q : ℕ with |K| = q², letting p = ringChar K: hermWeylCount K q p · (q + 1) = q² · unitaryCount K q p in ℕ, i.e. the number of p×p matrices A with A A* − A* A = I equals q² |U_p(q)| / (q + 1), in cleared-denominator form."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+   "english": "For every finite field K, every q : ℕ with |K| = q², and every n : ℕ with ringChar K ∤ n: hermWeylCount K q n = 0, i.e. no n×n matrix A satisfies A A* − A* A = I (* = frobStar q) unless the characteristic divides n."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_transfer",
+   "english": "For every finite field K, q : ℕ with |K| = q², and every m : ℕ with 0 < m, with p = ringChar K: hermWeylCount K q (p m) · unitaryCount K q m = unitaryCount K q (p m) · hermNormalCount K q m in ℕ; i.e. (cleared denominators) #{A ∈ M_{pm} : AA* − A*A = I}/|U_{pm}(q)| = #{X ∈ M_m : XX* = X*X}/|U_m(q)|. The case m = 0 is excluded by hypothesis (it would hold trivially as 1·1 = 1·1)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+   "english": "For every finite field K, q : ℕ with |K| = q², and ringChar K = 2: (hermWeylCount K q 2 : ℤ) = q³ (q² − 1) computed in ℤ (q cast to ℤ), i.e. the number of 2×2 matrices A with A A* − A* A = I is q³(q² − 1)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+   "english": "For every finite field K, q : ℕ with |K| = q², and every m : ℕ (m = 0 allowed), all of the following hold, writing A* = frobStar q A: (1) there is e ∈ K with e^q ≠ e; (2) there is θ ∈ K with θ ≠ 0 and θ^q = −θ; (3) if ringChar K = 2 then 1 ≠ 0 and 1^q = −1 (in K; an explicit witness θ = 1 for (2) in characteristic 2, trivially true since −1 = 1); (4) for every e with e^q ≠ e and every m×m matrix A, setting K' := (e − e^q)⁻¹ • (A − A*) and H := A − e • K', one has H* = H, K'* = K', A = H + e • K', uniqueness (any H', K'' with H'* = H', K''* = K'' and A = H' + e • K'' satisfy H' = H and K'' = K'), and the commutator identity A A* − A* A = (e^q − e) • (H K' − K' H); here (e − e^q)⁻¹ is the field inverse of a nonzero element, so no 0⁻¹ = 0 convention is used; (5) for every θ with θ ≠ 0 and θ^q = −θ, the map (H, K) ↦ (θ • H, θ • K) is a bijection (Set.BijOn: maps into, injective on, and surjective onto) from the set of ordered pairs of commuting Hermitian m×m matrices (H* = H, K* = K, HK = KH) onto the set of ordered pairs of commuting skew-Hermitian m×m matrices (S₁* = −S₁, S₂* = −S₂, S₁S₂ = S₂S₁); and (6) hermNormalCount K q m = skewCommutingCount K q m."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.orthogonalCount_odd",
+   "english": "For every finite field F with ringChar F ≠ 2 and every l : ℕ (l = 0 included), with q = |F|: (orthogonalCount F (2l + 1) : ℤ) = 2 · q^(l²) · ∏_{i=1}^{l} (q^(2i) − 1), computed in ℤ; i.e. the number of (2l+1)×(2l+1) matrices g with g gᵀ = I is 2 q^(l²) ∏_{i=1}^{l}(q^(2i) − 1). For l = 0 this says there are exactly 2 such 1×1 matrices (±1)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+   "english": "For every finite field F and every l : ℕ with ringChar F = 2l + 1 (so the characteristic p is odd and l = (p − 1)/2 ≥ 1), with q = |F|, computed in ℤ: orthogonalCount F p = 2 q^(l²) ∏_{i=1}^{l}(q^(2i) − 1), and transposeWeylCount F p = q^(l² + 1) ∏_{i=1}^{l}(q^(2i) − 1), the number of p×p matrices A with A Aᵀ − Aᵀ A = I."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+   "english": "For every finite field F with ringChar F ≠ 2, letting p = ringChar F and q = |F|: transposeWeylCount F p · 2 = q · orthogonalCount F p in ℕ, i.e. #{A ∈ M_p(F) : AAᵀ − AᵀA = I} = q |O_p(F)| / 2 in cleared-denominator form."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+   "english": "For every finite field F and every n : ℕ with ringChar F ∤ n: transposeWeylCount F n = 0, i.e. no n×n matrix A over F satisfies A Aᵀ − Aᵀ A = I."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_three",
+   "english": "For every finite field F with ringChar F = 3, with q = |F|: (transposeWeylCount F 3 : ℤ) = q² (q² − 1) in ℤ, i.e. the number of 3×3 matrices A with A Aᵀ − Aᵀ A = I is q²(q² − 1)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_transfer",
+   "english": "For every finite field F and every m : ℕ with 0 < m, with p = ringChar F: transposeWeylCount F (p m) · orthogonalCount F m = orthogonalCount F (p m) · transposeNormalCount F m in ℕ; i.e. (cleared denominators) #{A ∈ M_{pm} : AAᵀ − AᵀA = I}/|O_{pm}| = #{X ∈ M_m : XXᵀ = XᵀX}/|O_m|, where O_k is the group of g with g gᵀ = I. m = 0 is excluded by hypothesis."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+   "english": "For every finite field F with ringChar F = 2, with q = |F|: transposeWeylCount F 2 = q² in ℕ, i.e. exactly q² matrices A ∈ M_2(F) satisfy A Aᵀ − Aᵀ A = I."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weylCount_char",
+   "english": "For every finite field F (no further hypothesis), with p = ringChar F and q = |F|: (weylCount F p : ℤ) · (q − 1) = q² · |GL_p(F)| in ℤ; i.e. the number of pairs (A, B) of p×p matrices with AB − BA = I is q² |GL_p(F)| / (q − 1) in cleared-denominator form (q − 1 ≥ 1, cast to ℤ)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+   "english": "For every finite field F and every n : ℕ with ringChar F ∤ n: weylCount F n = 0, i.e. no pair of n×n matrices (A, B) over F satisfies AB − BA = I."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weylCount_transfer",
+   "english": "For every finite field F and every m : ℕ with 0 < m, with p = ringChar F: weylCount F (p m) · |GL_m(F)| = |GL_{pm}(F)| · commutingCount F m in ℕ; i.e. (cleared denominators) #{(A, B) ∈ M_{pm}² : AB − BA = I}/|GL_{pm}(F)| = #{(C, D) ∈ M_m² : CD = DC}/|GL_m(F)|. m = 0 is excluded by hypothesis."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+   "english": "For every finite field F with ringChar F = 2, with q = |F|: (weylCount F 2 : ℤ) = q³ (q² − 1) in ℤ, i.e. the number of pairs of 2×2 matrices (A, B) with AB − BA = I is q³(q² − 1)."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
+   "english": "For every finite field F (no further hypothesis), with q = |F| and p = ringChar F: weylSeries F (= Σ_n weylCount(n)/|GL_n(F)| X^n) is the coefficientwise unconditional infinite product over (i, j) ∈ ℕ×ℕ of (1 − q^(1−j) X^(p(i+1)))⁻¹ if and only if commutingSeries F (= Σ_m commutingCount(m)/|GL_m(F)| X^m) is the coefficientwise unconditional infinite product over (i, j) of (1 − q^(1−j) X^(i+1))⁻¹ (integer exponent 1 − j, real zpow). This is a pure biconditional: it does not assert that either product expansion holds."
+  },
+  {
+   "lean_theorem": "WeylTransferFiniteFields.weyl_canonical_reduction",
+   "english": "For every finite field F with p = ringChar F, the conjunction of: (A) for every n : ℕ and n×n matrices P, Q with PQ − QP = I, p ∣ n. (B) For every m : ℕ there exists a function L : M_{pm}(F) × M_{pm}(F) → M_{pm}(F) (written L P Q) such that all of the following hold, writing 'Weyl pair' for (P, Q) ∈ M_{pm}² with PQ − QP = I and 'frame data (φ, C, D) for (P, Q)' for φ ∈ M_{pm×m}(F), C, D ∈ M_m(F) with IsKerFrame (L P Q) φ (columns of φ a basis of ker L(P,Q)), P^p φ = φ C and Q^p φ = φ D: (B1) GL-equivariance: for all P, Q, P', Q' and g ∈ GL_{pm}(F) with P' g = g P and Q' g = g Q, one has L(P', Q') g = g L(P, Q) (no Weyl hypothesis here); (B2) for every Weyl pair, L(P,Q)^p = L(P,Q); (B3) every Weyl pair has frame data (φ, C, D) with additionally C D = D C; (B4) for any two Weyl pairs (P₁,Q₁), (P₂,Q₂) with arbitrary frame data (φ₁,C₁,D₁), (φ₂,C₂,D₂) (commutation of C_k, D_k not assumed): (∃ g ∈ GL_{pm}, P₂ g = g P₁ ∧ Q₂ g = g Q₁) ↔ (∃ h ∈ GL_m, C₂ h = h C₁ ∧ D₂ h = h D₁); (B5) essential surjectivity: for every commuting pair (C, D) ∈ M_m² there exist a Weyl pair (P, Q) and φ with IsKerFrame (L P Q) φ, P^p φ = φ C, Q^p φ = φ D; (B6) for every Weyl pair with frame data (φ, C, D) there is an equivalence (bijection) res from the stabilizer {g ∈ GL_{pm} : Pg = gP, Qg = gQ} to {h ∈ GL_m : Ch = hC, Dh = hD} with g φ = φ res(g) for all g and res(g₁) res(g₂) = res(g₃) whenever g₁ g₂ = g₃ (so res is a group isomorphism of centralizers); (B7) for every ring endomorphism σ of F with σ(σ x) = x for all x (an involution, possibly the identity): (a) every Weyl pair (P, Q) with an H satisfying IsAdjointForm σ P Q H has frame data (φ, C, D) with CD = DC and IsAdjointForm σ C D (φ^σᵀ H φ); (b) for two such (P_k, Q_k, H_k) with frame data, (∃ g ∈ GL_{pm}: P₂ g = g P₁, Q₂ g = g Q₁, g^σᵀ H₂ g = H₁) ↔ (∃ h ∈ GL_m: C₂ h = h C₁, D₂ h = h D₁, h^σᵀ (φ₂^σᵀ H₂ φ₂) h = φ₁^σᵀ H₁ φ₁); (c) for every commuting (C, D) and every H_W with IsAdjointForm σ C D H_W there are a Weyl pair (P, Q), H with IsAdjointForm σ P Q H and φ with IsKerFrame (L P Q) φ, P^p φ = φ C, Q^p φ = φ D and φ^σᵀ H φ = H_W; (d) for every such (P, Q, H) with frame data there is a bijection res from {g ∈ GL_{pm}: commutes with P, Q, g^σᵀ H g = H} to {h ∈ GL_m: commutes with C, D, h^σᵀ (φ^σᵀ H φ) h = φ^σᵀ H φ} with g φ = φ res(g) and multiplicativity as in (B6); (B8) for every q : ℕ with |F| = q²: there is a ring endomorphism σ with σ x = x^q and σ(σ x) = x for all x, and for every r : ℕ and r×r matrix H with frobStar q H = H and det H ≠ 0 there is g ∈ GL_r(F) with frobStar q g · g = H (all nondegenerate Hermitian forms are congruent to the standard one; r = 0 allowed); (B9) if p ≠ 2: weylTwistDelta F ≠ 0, and for every Weyl pair (P, Q), H with IsAdjointForm (id) P Q H (H symmetric, nondegenerate, HQ = PᵀH) and frame data (φ, C, D): (∃ g ∈ GL_{pm}, gᵀ g = H) ↔ (∃ h ∈ GL_m, hᵀ (δ • I) h = φᵀ H φ) with δ = weylTwistDelta F; (B10) if p = 2: for every Weyl pair, H with IsAdjointForm (id) P Q H and frame data (φ, C, D): (∃ g ∈ GL_{pm}, gᵀ g = H) ↔ (∃ h ∈ GL_m, hᵀ h = φᵀ H φ), and (∀ x ∈ F^{pm}, x · (H x) = 0) ↔ (∀ y ∈ F^m, y · ((φᵀ H φ) y) = 0) (H alternating iff the restricted form is alternating). All of (B1)–(B10) are about one witness L for the given m; L is existentially quantified and not specified. Conjuncts (B8) and the δ ≠ 0 part of (B9) do not involve L or m. The case m = 0 is permitted (all matrices are empty)."
+  }
+ ]
 }

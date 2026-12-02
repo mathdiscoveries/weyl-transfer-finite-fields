@@ -3,13 +3,13 @@
   "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "WeylTransferFiniteFields/Verify.lean",
-  "declarations_verified": 23,
-  "axioms_stdout_sha256": "1ed45040b01ae607c0d7bc7953cec197ab092cbff11e0764a1bc3d1734a59da0",
+  "declarations_verified": 25,
+  "axioms_stdout_sha256": "3ca068e4dfe4d02ddf151b2a62c399995f8204ab5cf1804cc5ec45a320a76d11",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 276,
+      "line": 277,
       "kind": "division_operator",
       "declaration": "WeylTransferFiniteFields.commutingSeries",
       "snippet": "(commutingCount F m : ℝ) / (Fintype.card (GL (Fin m) F) : ℝ)",
@@ -38,7 +38,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 287,
+      "line": 288,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.feitFineFactor",
       "snippet": "(1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *",
@@ -63,7 +63,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 311,
+      "line": 312,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
       "snippet": "(1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *",
@@ -88,7 +88,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 305,
+      "line": 306,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.hermFactor",
       "snippet": "(1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *",
@@ -99,7 +99,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 293,
+      "line": 294,
       "kind": "division_operator",
       "declaration": "WeylTransferFiniteFields.hermSeries",
       "snippet": "PowerSeries.mk fun n => (hermWeylCount K q n : ℝ) / (unitaryCount K q n : ℝ)",
@@ -114,7 +114,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 95,
+      "line": 96,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.hermWeylCount",
       "snippet": "{A : Matrix (Fin n) (Fin n) K // A * frobStar q A - frobStar q A * A = 1}",
@@ -125,7 +125,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 203,
+      "line": 204,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
       "snippet": "(hermWeylCount K q 2 : ℤ) = (q : ℤ) ^ 3 * ((q : ℤ) ^ 2 - 1)",
@@ -135,8 +135,32 @@
       ]
     },
     {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "details": [
+        "Inv.inv"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
       "file": "Challenge.lean",
-      "line": 214,
+      "line": 510,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "snippet": "let K' := (e - e ^ q)⁻¹ • (A - frobStar q A)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 215,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.orthogonalCount_odd",
       "snippet": "∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1)",
@@ -147,7 +171,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 299,
+      "line": 300,
       "kind": "division_operator",
       "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
       "snippet": "(skewCommutingCount K q m : ℝ) / (unitaryCount K q m : ℝ)",
@@ -162,7 +186,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 68,
+      "line": 69,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.transposeWeylCount",
       "snippet": "Fintype.card {A : Matrix (Fin n) (Fin n) F // A * Aᵀ - Aᵀ * A = 1}",
@@ -173,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 224,
+      "line": 225,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
       "snippet": "∏ i ∈ Finset.Icc 1 l, ((Fintype.card F : ℤ) ^ (2 * i) - 1) ∧",
@@ -184,7 +208,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 54,
+      "line": 55,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.weylCount",
       "snippet": "AB.1 * AB.2 - AB.2 * AB.1 = 1}",
@@ -195,7 +219,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 128,
+      "line": 129,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.weylCount_char",
       "snippet": "(weylCount F (ringChar F) : ℤ) * ((Fintype.card F : ℤ) - 1) =",
@@ -220,7 +244,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 281,
+      "line": 282,
       "kind": "nat_truncating_sub",
       "declaration": "WeylTransferFiniteFields.weylFactor",
       "snippet": "(1 - PowerSeries.C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) *",
@@ -231,7 +255,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 270,
+      "line": 271,
       "kind": "division_operator",
       "declaration": "WeylTransferFiniteFields.weylSeries",
       "snippet": "(weylCount F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ)",
@@ -243,6 +267,17 @@
         "static",
         "kernel"
       ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 379,
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "snippet": "P * Q - Q * P = 1 → ringChar F ∣ n) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
     }
   ],
   "fidelity": {
@@ -251,20 +286,34 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 18,
-    "exact_lean_claims": 18,
-    "lean_coverage_pct": 100.0,
+    "total_claims": 22,
+    "exact_lean_claims": 20,
+    "lean_coverage_pct": 90.9,
     "counts_by_fidelity": {
-      "exact": 18,
+      "exact": 20,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 2
     },
-    "g11_summary": "18 of 18 claims exact in Lean",
+    "g11_summary": "20 of 22 claims exact in Lean",
     "auditors_count": 1,
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "E1",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Feit–Fine (1960), Pairs of commuting matrices over a finite field, Duke Math. J. 27, 91–94 (restated as Theorem 1.1 of Fulman–Guralnick 2018): the Euler product ∑_m C_m(q) x^m / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q^(1-j) x^i)^(-1). Formalizing it needs the rational-canonical-form parametrization of conjugacy classes of M_m(F_q), centralizer orders of primary F_q[T]-modules, the finite-field polynomial Euler product and q-Pochhammer partition identities, none of which is in Mathlib. Lean proves the exact unconditional x = u^p biconditional reduction (C17, weylSeries_isProdExpansion_iff) to this product; see WeylTransferFiniteFields/BARRIERS.md."
+      },
+      {
+        "claim_id": "E2",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "Fulman–Guralnick (2018), Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22, Theorem 3.7: ∑_m CU_m(q) x^m / |U_m(q)| = ∏_{i ≥ 1} ∏_{l ≥ 0} (1 - (-1)^l q^(1-l) x^i)^(-1) for commuting pairs in u_m(q). Formalizing it needs the Wall/Springer classification of conjugacy classes and Hermitian-form centralizers in u_m(q) across self-conjugate and conjugate-pair irreducible polynomials, which Mathlib lacks. Lean proves the exact unconditional x = u^p biconditional reduction (C18, hermSeries_isProdExpansion_iff) together with νU_m = CU_m (C16/C20); see WeylTransferFiniteFields/BARRIERS.md."
+      }
+    ]
   },
-  "fidelity_evidence_sha256": "96339720d727e11190de6a1aacd89787d48c59a6723013638d496f2e9459253c",
+  "fidelity_evidence_sha256": "219caa2c5e4ac27a0565c66468760a2a31690cd1081ce1ca51405565a181108f",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -286,6 +335,8 @@
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (m : Nat), Eq (WeylTransferFiniteFields.hermNormalCount K q m) (WeylTransferFiniteFields.skewCommutingCount K q m)",
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],   Iff     (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F)       (WeylTransferFiniteFields.weylSeries F))     (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F)       (WeylTransferFiniteFields.commutingSeries F))",
       "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     Iff       (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q)         (WeylTransferFiniteFields.hermSeries K q))       (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q)         (WeylTransferFiniteFields.skewCommutingSeries K q))",
+      "WeylTransferFiniteFields.weyl_canonical_reduction": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [DecidableEq F],   And     (∀ (n : Nat) (P Q : Matrix (Fin n) (Fin n) F),       Eq           (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))           1 →         Nat.instDvd.dvd (ringChar F) n)     (∀ (m : Nat),       Exists fun L =>         And           (∀ (P Q P' Q' : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)             (g : Matrix.GeneralLinearGroup (Fin (instHMul.hMul (ringChar F) m)) F),             Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P' g.val)                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P) →               Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q' g.val)                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q) →                 Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (L P' Q') g.val)                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val (L P Q)))           (And             (∀ (P Q : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F),               Eq                   (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                   1 →                 Eq (instHPow.hPow (L P Q) (ringChar F)) (L P Q))             (And               (∀ (P Q : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F),                 Eq                     (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                     1 →                   Exists fun φ =>                     Exists fun C =>                       Exists fun D =>                         And (WeylTransferFiniteFields.IsKerFrame (L P Q) φ)                           (And                             (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C D)                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D C))                             (And                               (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow P (ringChar F)) φ)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C))                               (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow Q (ringChar F)) φ)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D)))))               (And                 (∀ (P₁ Q₁ P₂ Q₂ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                   (φ₁ φ₂ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F)                   (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F),                   Eq                       (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₁ Q₁)                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₁ P₁))                       1 →                     Eq                         (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₂ Q₂)                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₂ P₂))                         1 →                       WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ →                         WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ →                           Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow P₁ (ringChar F)) φ₁)                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₁ C₁) →                             Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow Q₁ (ringChar F)) φ₁)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₁ D₁) →                               Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow P₂ (ringChar F)) φ₂)                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₂ C₂) →                                 Eq                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow Q₂ (ringChar F))                                       φ₂)                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₂ D₂) →                                   Iff                                     (Exists fun g =>                                       And                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₂ g.val)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P₁))                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₂ g.val)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q₁)))                                     (Exists fun h =>                                       And                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C₂ h.val)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val C₁))                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D₂ h.val)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val D₁))))                 (And                   (∀ (C D : Matrix (Fin m) (Fin m) F),                     Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C D)                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D C) →                       Exists fun P =>                         Exists fun Q =>                           Exists fun φ =>                             And                               (Eq                                 (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                 1)                               (And (WeylTransferFiniteFields.IsKerFrame (L P Q) φ)                                 (And                                   (Eq                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow P (ringChar F)) φ)                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C))                                   (Eq                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow Q (ringChar F)) φ)                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D)))))                   (And                     (∀ (P Q : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                       (φ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F),                       Eq                           (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                           1 →                         WeylTransferFiniteFields.IsKerFrame (L P Q) φ →                           Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow P (ringChar F)) φ)                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C) →                             Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (instHPow.hPow Q (ringChar F)) φ)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D) →                               Exists fun res =>                                 And                                   (∀                                     (g :                                       Subtype fun g =>                                         And                                           (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P g.val)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P))                                           (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q g.val)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q))),                                     Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val.val φ)                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ                                         (EquivLike.toFunLike.coe res g).val.val))                                   (∀                                     (g₁ g₂ g₃ :                                       Subtype fun g =>                                         And                                           (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P g.val)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P))                                           (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q g.val)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q))),                                     Eq (instHMul.hMul g₁.val g₂.val) g₃.val →                                       Eq                                         (instHMul.hMul (EquivLike.toFunLike.coe res g₁).val                                           (EquivLike.toFunLike.coe res g₂).val)                                         (EquivLike.toFunLike.coe res g₃).val))                     (And                       (∀ (σ : RingHom F F),                         (∀ (x : F), Eq (RingHom.instFunLike.coe σ (RingHom.instFunLike.coe σ x)) x) →                           And                             (∀                               (P Q H :                                 Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F),                               Eq                                   (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                   1 →                                 WeylTransferFiniteFields.IsAdjointForm σ P Q H →                                   Exists fun φ =>                                     Exists fun C =>                                       Exists fun D =>                                         And (WeylTransferFiniteFields.IsKerFrame (L P Q) φ)                                           (And                                             (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C D)                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D C))                                             (And                                               (Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                   (instHPow.hPow P (ringChar F)) φ)                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C))                                               (And                                                 (Eq                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                     (instHPow.hPow Q (ringChar F)) φ)                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D))                                                 (WeylTransferFiniteFields.IsAdjointForm σ C D                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                       (φ.map (RingHom.instFunLike.coe σ)).transpose H)                                                     φ))))))                             (And                               (∀                                 (P₁ Q₁ H₁ P₂ Q₂ H₂ :                                   Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                                 (φ₁ φ₂ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F)                                 (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F),                                 Eq                                     (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₁ Q₁)                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₁ P₁))                                     1 →                                   WeylTransferFiniteFields.IsAdjointForm σ P₁ Q₁ H₁ →                                     Eq                                         (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₂ Q₂)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₂ P₂))                                         1 →                                       WeylTransferFiniteFields.IsAdjointForm σ P₂ Q₂ H₂ →                                         WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ →                                           WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ →                                             Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                   (instHPow.hPow P₁ (ringChar F)) φ₁)                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₁ C₁) →                                               Eq                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                     (instHPow.hPow Q₁ (ringChar F)) φ₁)                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₁ D₁) →                                                 Eq                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                       (instHPow.hPow P₂ (ringChar F)) φ₂)                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₂ C₂) →                                                   Eq                                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                         (instHPow.hPow Q₂ (ringChar F)) φ₂)                                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ₂ D₂) →                                                     Iff                                                       (Exists fun g =>                                                         And                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P₂ g.val)                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val                                                               P₁))                                                           (And                                                             (Eq                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q₂                                                                 g.val)                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val                                                                 Q₁))                                                             (Eq                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                   (g.val.map (RingHom.instFunLike.coe σ)).transpose H₂)                                                                 g.val)                                                               H₁)))                                                       (Exists fun h =>                                                         And                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C₂ h.val)                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val                                                               C₁))                                                           (And                                                             (Eq                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D₂                                                                 h.val)                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val                                                                 D₁))                                                             (Eq                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                   (h.val.map (RingHom.instFunLike.coe σ)).transpose                                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                       (φ₂.map (RingHom.instFunLike.coe σ)).transpose H₂)                                                                     φ₂))                                                                 h.val)                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                   (φ₁.map (RingHom.instFunLike.coe σ)).transpose H₁)                                                                 φ₁)))))                               (And                                 (∀ (C D H_W : Matrix (Fin m) (Fin m) F),                                   Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul C D)                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul D C) →                                     WeylTransferFiniteFields.IsAdjointForm σ C D H_W →                                       Exists fun P =>                                         Exists fun Q =>                                           Exists fun H =>                                             Exists fun φ =>                                               And                                                 (Eq                                                   (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                                   1)                                                 (And (WeylTransferFiniteFields.IsAdjointForm σ P Q H)                                                   (And (WeylTransferFiniteFields.IsKerFrame (L P Q) φ)                                                     (And                                                       (Eq                                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                           (instHPow.hPow P (ringChar F)) φ)                                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C))                                                       (And                                                         (Eq                                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                             (instHPow.hPow Q (ringChar F)) φ)                                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D))                                                         (Eq                                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                               (φ.map (RingHom.instFunLike.coe σ)).transpose H)                                                             φ)                                                           H_W))))))                                 (∀                                   (P Q H :                                     Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                                   (φ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F)                                   (C D : Matrix (Fin m) (Fin m) F),                                   Eq                                       (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                       1 →                                     WeylTransferFiniteFields.IsAdjointForm σ P Q H →                                       WeylTransferFiniteFields.IsKerFrame (L P Q) φ →                                         Eq                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                               (instHPow.hPow P (ringChar F)) φ)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C) →                                           Eq                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                 (instHPow.hPow Q (ringChar F)) φ)                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D) →                                             Exists fun res =>                                               And                                                 (∀                                                   (g :                                                     Subtype fun g =>                                                       And                                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P g.val)                                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P))                                                         (And                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q g.val)                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q))                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                 (g.val.map (RingHom.instFunLike.coe σ)).transpose H)                                                               g.val)                                                             H))),                                                   Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val.val φ)                                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ                                                       (EquivLike.toFunLike.coe res g).val.val))                                                 (∀                                                   (g₁ g₂ g₃ :                                                     Subtype fun g =>                                                       And                                                         (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P g.val)                                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val P))                                                         (And                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q g.val)                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val Q))                                                           (Eq                                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                               (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                                 (g.val.map (RingHom.instFunLike.coe σ)).transpose H)                                                               g.val)                                                             H))),                                                   Eq (instHMul.hMul g₁.val g₂.val) g₃.val →                                                     Eq                                                       (instHMul.hMul (EquivLike.toFunLike.coe res g₁).val                                                         (EquivLike.toFunLike.coe res g₂).val)                                                       (EquivLike.toFunLike.coe res g₃).val)))))                       (And                         (∀ (q : Nat),                           Eq (Fintype.card F) (instHPow.hPow q 2) →                             And                               (Exists fun σ =>                                 And (∀ (x : F), Eq (RingHom.instFunLike.coe σ x) (instHPow.hPow x q))                                   (∀ (x : F), Eq (RingHom.instFunLike.coe σ (RingHom.instFunLike.coe σ x)) x))                               (∀ (r : Nat) (H : Matrix (Fin r) (Fin r) F),                                 Eq (WeylTransferFiniteFields.frobStar q H) H →                                   Ne H.det 0 →                                     Exists fun g =>                                       Eq                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                           (WeylTransferFiniteFields.frobStar q g.val) g.val)                                         H))                         (And                           (Ne (ringChar F) 2 →                             And (Ne (WeylTransferFiniteFields.weylTwistDelta F) 0)                               (∀                                 (P Q H :                                   Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                                 (φ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F)                                 (C D : Matrix (Fin m) (Fin m) F),                                 Eq                                     (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                       (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                     1 →                                   WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H →                                     WeylTransferFiniteFields.IsKerFrame (L P Q) φ →                                       Eq                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                             (instHPow.hPow P (ringChar F)) φ)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C) →                                         Eq                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                               (instHPow.hPow Q (ringChar F)) φ)                                             (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D) →                                           Iff                                             (Exists fun g =>                                               Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val.transpose                                                   g.val)                                                 H)                                             (Exists fun h =>                                               Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val.transpose                                                     (instHSMul.hSMul (WeylTransferFiniteFields.weylTwistDelta F) 1))                                                   h.val)                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ.transpose H)                                                   φ))))                           (Eq (ringChar F) 2 →                             ∀                               (P Q H :                                 Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin (instHMul.hMul (ringChar F) m)) F)                               (φ : Matrix (Fin (instHMul.hMul (ringChar F) m)) (Fin m) F)                               (C D : Matrix (Fin m) (Fin m) F),                               Eq                                   (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul P Q)                                     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul Q P))                                   1 →                                 WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H →                                   WeylTransferFiniteFields.IsKerFrame (L P Q) φ →                                     Eq                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                           (instHPow.hPow P (ringChar F)) φ)                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ C) →                                       Eq                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                             (instHPow.hPow Q (ringChar F)) φ)                                           (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ D) →                                         And                                           (Iff                                             (Exists fun g =>                                               Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul g.val.transpose                                                   g.val)                                                 H)                                             (Exists fun h =>                                               Eq                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul h.val.transpose                                                   h.val)                                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ.transpose H) φ)))                                           (Iff                                             (∀ (x : Fin (instHMul.hMul (ringChar F) m) → F),                                               Eq (dotProduct x (H.mulVec x)) 0)                                             (∀ (y : Fin m → F),                                               Eq                                                 (dotProduct y                                                   ((Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                                         (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul φ.transpose                                                           H)                                                         φ).mulVec                                                     y))                                                 0))))))))))))",
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (m : Nat),       And (Exists fun e => Ne (instHPow.hPow e q) e)         (And           (Exists fun θ =>             And (Ne θ 0) (Eq (instHPow.hPow θ q) (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg θ)))           (And (Eq (ringChar K) 2 → And (Ne 1 0) (Eq (instHPow.hPow 1 q) (-1)))             (And               (∀ (e : K),                 Ne (instHPow.hPow e q) e →                   ∀ (A : Matrix (Fin m) (Fin m) K),                     have K' :=                       instHSMul.hSMul                         (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv (instHSub.hSub e (instHPow.hPow e q)))                         (instHSub.hSub A (WeylTransferFiniteFields.frobStar q A));                     have H := instHSub.hSub A (instHSMul.hSMul e K');                     And (Eq (WeylTransferFiniteFields.frobStar q H) H)                       (And (Eq (WeylTransferFiniteFields.frobStar q K') K')                         (And (Eq A (instHAdd.hAdd H (instHSMul.hSMul e K')))                           (And                             (∀ (H' K'' : Matrix (Fin m) (Fin m) K),                               Eq (WeylTransferFiniteFields.frobStar q H') H' →                                 Eq (WeylTransferFiniteFields.frobStar q K'') K'' →                                   Eq A (instHAdd.hAdd H' (instHSMul.hSMul e K'')) → And (Eq H' H) (Eq K'' K'))                             (Eq                               (instHSub.hSub                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul A                                   (WeylTransferFiniteFields.frobStar q A))                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul                                   (WeylTransferFiniteFields.frobStar q A) A))                               (instHSMul.hSMul (instHSub.hSub (instHPow.hPow e q) e)                                 (instHSub.hSub (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul H K')                                   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul K' H))))))))               (And                 (∀ (θ : K),                   Ne θ 0 →                     Eq (instHPow.hPow θ q) (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg θ) →                       Set.BijOn (fun HK => { fst := instHSMul.hSMul θ HK.fst, snd := instHSMul.hSMul θ HK.snd })                         (Set.ofPred fun HK =>                           And (Eq (WeylTransferFiniteFields.frobStar q HK.fst) HK.fst)                             (And (Eq (WeylTransferFiniteFields.frobStar q HK.snd) HK.snd)                               (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul HK.fst HK.snd)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul HK.snd HK.fst))))                         (Set.ofPred fun S =>                           And (Eq (WeylTransferFiniteFields.frobStar q S.fst) (Matrix.neg.neg S.fst))                             (And (Eq (WeylTransferFiniteFields.frobStar q S.snd) (Matrix.neg.neg S.snd))                               (Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul S.fst S.snd)                                 (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul S.snd S.fst)))))                 (Eq (WeylTransferFiniteFields.hermNormalCount K q m)                   (WeylTransferFiniteFields.skewCommutingCount K q m))))))",
       "WeylTransferFiniteFields.weyl_series_coeff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Eq     (instHDiv.hDiv (WeylTransferFiniteFields.weylCount F n).cast       (Fintype.card (Matrix.GeneralLinearGroup (Fin n) F)).cast)     (ite (Nat.instDvd.dvd (ringChar F) n)       (instHDiv.hDiv (WeylTransferFiniteFields.commutingCount F (instHDiv.hDiv n (ringChar F))).cast         (Fintype.card (Matrix.GeneralLinearGroup (Fin (instHDiv.hDiv n (ringChar F))) F)).cast)       0)",
       "WeylTransferFiniteFields.transpose_series_coeff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : Nat),   Eq     (instHDiv.hDiv (WeylTransferFiniteFields.transposeWeylCount F n).cast       (WeylTransferFiniteFields.orthogonalCount F n).cast)     (ite (Nat.instDvd.dvd (ringChar F) n)       (instHDiv.hDiv (WeylTransferFiniteFields.transposeNormalCount F (instHDiv.hDiv n (ringChar F))).cast         (WeylTransferFiniteFields.orthogonalCount F (instHDiv.hDiv n (ringChar F))).cast)       0)",
       "WeylTransferFiniteFields.herm_series_coeff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : Nat),   Eq (Fintype.card K) (instHPow.hPow q 2) →     ∀ (n : Nat),       Eq         (instHDiv.hDiv (WeylTransferFiniteFields.hermWeylCount K q n).cast           (WeylTransferFiniteFields.unitaryCount K q n).cast)         (ite (Nat.instDvd.dvd (ringChar K) n)           (instHDiv.hDiv (WeylTransferFiniteFields.hermNormalCount K q (instHDiv.hDiv n (ringChar K))).cast             (WeylTransferFiniteFields.unitaryCount K q (instHDiv.hDiv n (ringChar K))).cast)           0)",
@@ -295,6 +346,8 @@
     "trusted_definition_surface": [
       "WeylTransferFiniteFields.FeitFineHyp (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.FulmanGuralnickHyp (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.IsAdjointForm (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.IsKerFrame (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.commutingCount (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.commutingSeries (WeylTransferFiniteFields.Basic)",
@@ -313,10 +366,11 @@
       "WeylTransferFiniteFields.unitaryCount (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.weylCount (WeylTransferFiniteFields.Basic)",
       "WeylTransferFiniteFields.weylFactor (WeylTransferFiniteFields.Basic)",
-      "WeylTransferFiniteFields.weylSeries (WeylTransferFiniteFields.Basic)"
+      "WeylTransferFiniteFields.weylSeries (WeylTransferFiniteFields.Basic)",
+      "WeylTransferFiniteFields.weylTwistDelta (WeylTransferFiniteFields.Basic)"
     ],
-    "custom_definition_count": 21,
-    "spec_comparator_checked": 37,
+    "custom_definition_count": 24,
+    "spec_comparator_checked": 42,
     "spec_mismatches": [],
     "stderr_tail": ""
   },
@@ -342,7 +396,9 @@
       "WeylTransferFiniteFields.transposeWeylCount_three": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 3 → ↑(WeylTransferFiniteFields.transposeWeylCount F 3) = ↑(Fintype.card F) ^ 2 * (↑(Fintype.card F) ^ 2 - 1)",
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m",
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
-      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q) (WeylTransferFiniteFields.hermSeries K q) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q) (WeylTransferFiniteFields.skewCommutingSeries K q))"
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → (WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.hermFactor K q) (WeylTransferFiniteFields.hermSeries K q) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.fulmanGuralnickFactor q) (WeylTransferFiniteFields.skewCommutingSeries K q))",
+      "WeylTransferFiniteFields.weyl_canonical_reduction": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [DecidableEq F], (∀ (n : ℕ) (P Q : Matrix (Fin n) (Fin n) F), P * Q - Q * P = 1 → ringChar F ∣ n) ∧ ∀ (m : ℕ), ∃ (L : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), (∀ (P Q P' Q' : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (g : GL (Fin (ringChar F * m)) F), P' * ↑g = ↑g * P → Q' * ↑g = ↑g * Q → L P' Q' * ↑g = ↑g * L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → L P Q ^ ringChar F = L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P₁ Q₁ P₂ Q₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * ↑g = ↑g * P₁ ∧ Q₂ * ↑g = ↑g * Q₁) ↔ ∃ (h : GL (Fin m) F), C₂ * ↑h = ↑h * C₁ ∧ D₂ * ↑h = ↑h * D₁)) ∧ (∀ (C D : Matrix (Fin m) (Fin m) F), C * D = D * C → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q } ≃ { h : GL (Fin m) F // C * ↑h = ↑h * C ∧ D * ↑h = ↑h * D }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q }), ↑↑g * φ = φ * ↑↑(res g)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q }), ↑g₁ * ↑g₂ = ↑g₃ → ↑(res g₁) * ↑(res g₂) = ↑(res g₃)) ∧ (∀ (σ : F →+* F), (∀ (x : F), σ (σ x) = x) → (∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ WeylTransferFiniteFields.IsAdjointForm σ C D ((φ.map ⇑σ).transpose * H * φ)) ∧ (∀ (P₁ Q₁ H₁ P₂ Q₂ H₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₁ Q₁ H₁ → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₂ Q₂ H₂ → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * ↑g = ↑g * P₁ ∧ Q₂ * ↑g = ↑g * Q₁ ∧ ((↑g).map ⇑σ).transpose * H₂ * ↑g = H₁) ↔ ∃ (h : GL (Fin m) F), C₂ * ↑h = ↑h * C₁ ∧ D₂ * ↑h = ↑h * D₁ ∧ ((↑h).map ⇑σ).transpose * ((φ₂.map ⇑σ).transpose * H₂ * φ₂) * ↑h = (φ₁.map ⇑σ).transpose * H₁ * φ₁)) ∧ (∀ (C D H_W : Matrix (Fin m) (Fin m) F), C * D = D * C → WeylTransferFiniteFields.IsAdjointForm σ C D H_W → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsAdjointForm σ P Q H ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ (φ.map ⇑σ).transpose * H * φ = H_W) ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H } ≃ { h : GL (Fin m) F // C * ↑h = ↑h * C ∧ D * ↑h = ↑h * D ∧ ((↑h).map ⇑σ).transpose * ((φ.map ⇑σ).transpose * H * φ) * ↑h = (φ.map ⇑σ).transpose * H * φ }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H }), ↑↑g * φ = φ * ↑↑(res g)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H }), ↑g₁ * ↑g₂ = ↑g₃ → ↑(res g₁) * ↑(res g₂) = ↑(res g₃)) ∧ (∀ (q : ℕ), Fintype.card F = q ^ 2 → (∃ (σ : F →+* F), (∀ (x : F), σ x = x ^ q) ∧ ∀ (x : F), σ (σ x) = x) ∧ ∀ (r : ℕ) (H : Matrix (Fin r) (Fin r) F), WeylTransferFiniteFields.frobStar q H = H → H.det ≠ 0 → ∃ (g : GL (Fin r) F), WeylTransferFiniteFields.frobStar q ↑g * ↑g = H) ∧ (ringChar F ≠ 2 → WeylTransferFiniteFields.weylTwistDelta F ≠ 0 ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g).transpose * ↑g = H) ↔ ∃ (h : GL (Fin m) F), (↑h).transpose * WeylTransferFiniteFields.weylTwistDelta F • 1 * ↑h = φ.transpose * H * φ)) ∧ (ringChar F = 2 → ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g).transpose * ↑g = H) ↔ ∃ (h : GL (Fin m) F), (↑h).transpose * ↑h = φ.transpose * H * φ) ∧ ((∀ (x : Fin (ringChar F * m) → F), x ⬝ᵥ H.mulVec x = 0) ↔ ∀ (y : Fin m → F), y ⬝ᵥ (φ.transpose * H * φ).mulVec y = 0))",
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ),\n  Fintype.card K = q ^ 2 →\n    ∀ (m : ℕ),\n      (∃ (e : K), e ^ q ≠ e) ∧\n        (∃ (θ : K), θ ≠ 0 ∧ θ ^ q = -θ) ∧\n          (ringChar K = 2 → 1 ≠ 0 ∧ 1 ^ q = -1) ∧\n            (∀ (e : K),\n                e ^ q ≠ e →\n                  ∀ (A : Matrix (Fin m) (Fin m) K),\n                    have K' := (e - e ^ q)⁻¹ • (A - WeylTransferFiniteFields.frobStar q A);\n                    have H := A - e • K';\n                    WeylTransferFiniteFields.frobStar q H = H ∧ WeylTransferFiniteFields.frobStar q K' = K' ∧ A = H + e • K' ∧ (∀ (H' K'' : Matrix (Fin m) (Fin m) K), WeylTransferFiniteFields.frobStar q H' = H' → WeylTransferFiniteFields.frobStar q K'' = K'' → A = H' + e • K'' → H' = H ∧ K'' = K') ∧ A * WeylTransferFiniteFields.frobStar q A - WeylTransferFiniteFields.frobStar q A * A = (e ^ q - e) • (H * K' - K' * H)) ∧\n              (∀ (θ : K), θ ≠ 0 → θ ^ q = -θ → Set.BijOn (fun (HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K) => (θ • HK.1, θ • HK.2)) {HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K | WeylTransferFiniteFields.frobStar q HK.1 = HK.1 ∧ WeylTransferFiniteFields.frobStar q HK.2 = HK.2 ∧ HK.1 * HK.2 = HK.2 * HK.1} {S : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K | WeylTransferFiniteFields.frobStar q S.1 = -S.1 ∧ WeylTransferFiniteFields.frobStar q S.2 = -S.2 ∧ S.1 * S.2 = S.2 * S.1}) ∧ WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m"
     },
     "statement_sha256": {
       "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "11b64235459b4788abd6a71034406a8bcb49831a61e2b827a16d7adabc366efd",
@@ -362,7 +418,9 @@
       "WeylTransferFiniteFields.transposeWeylCount_three": "e5bfadcdb34d1b2b08e35fa725afc0956698752c05e91c1ee914132aa8d2b760",
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c",
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9",
-      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d"
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d",
+      "WeylTransferFiniteFields.weyl_canonical_reduction": "c147afcc89493583eb569681efdc5c7afe612ab5555a96db58603fb3a30293b1",
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": "a91704881b94f04282387418fc43976f68e4d9a35cb6ff9d927ff07c3a765dfe"
     },
     "binders": {
       "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": 6,
@@ -382,7 +440,9 @@
       "WeylTransferFiniteFields.transposeWeylCount_three": 5,
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": 7,
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": 4,
-      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": 6
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": 6,
+      "WeylTransferFiniteFields.weyl_canonical_reduction": 4,
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": 7
     },
     "nonvacuity": {
       "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True",
@@ -402,11 +462,14 @@
       "WeylTransferFiniteFields.transposeWeylCount_three": "∃ (F : Type) (inst : Field F) (inst_1 : Fintype F) (inst_2 : DecidableEq F) (_ : ringChar F = 3), True",
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (m : ℕ), True",
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F), True",
-      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True"
+      "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2), True",
+      "WeylTransferFiniteFields.weyl_canonical_reduction": "∃ (F : Type) (inst : Field F) (inst : Fintype F) (inst : DecidableEq F), True",
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": "∃ (K : Type) (inst : Field K) (inst : Fintype K) (inst_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (m : ℕ), True"
     },
     "witnesses": {
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount": [
-        "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous"
+        "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+        "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous"
       ],
       "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff": [
         "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
@@ -424,6 +487,10 @@
       ],
       "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two": [
         "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection": [
+        "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+        "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous"
       ],
       "WeylTransferFiniteFields.orthogonalCount_odd": [
         "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous"
@@ -451,7 +518,8 @@
       ],
       "WeylTransferFiniteFields.weylCount_char": [
         "WeylTransferFiniteFields.weylCount_char_nonvacuous",
-        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+        "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous"
       ],
       "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd": [
         "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
@@ -467,7 +535,13 @@
       ],
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff": [
         "WeylTransferFiniteFields.weylCount_char_nonvacuous",
-        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+        "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous"
+      ],
+      "WeylTransferFiniteFields.weyl_canonical_reduction": [
+        "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+        "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous"
       ]
     },
     "surface": [
@@ -489,7 +563,10 @@
       "WeylTransferFiniteFields.skewCommutingSeries",
       "WeylTransferFiniteFields.fulmanGuralnickFactor",
       "WeylTransferFiniteFields.hermSeries",
-      "WeylTransferFiniteFields.hermFactor"
+      "WeylTransferFiniteFields.hermFactor",
+      "WeylTransferFiniteFields.weylTwistDelta",
+      "WeylTransferFiniteFields.IsAdjointForm",
+      "WeylTransferFiniteFields.IsKerFrame"
     ],
     "footguns": [
       {
@@ -544,6 +621,16 @@
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+        "details": [
+          "Inv.inv"
         ],
         "source": "kernel"
       },
@@ -746,6 +833,20 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "WeylTransferFiniteFields.weylTwistDelta"
+        ],
+        "name": "WeylTransferFiniteFields.weylTwistDelta.eq_1",
+        "statement": "∀ (F : Type) [inst : Field F], WeylTransferFiniteFields.weylTwistDelta F = ∏ i ∈ Finset.range (ringChar F), (-1) ^ i * ↑i.factorial"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "WeylTransferFiniteFields.hermWeylCount",
           "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
         ],
@@ -779,6 +880,20 @@
         ],
         "name": "WeylTransferFiniteFields.hermNormalCount_pos",
         "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q m : ℕ), 0 < WeylTransferFiniteFields.hermNormalCount K q m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.IsKerFrame"
+        ],
+        "name": "WeylTransferFiniteFields.not_isKerFrame_one_one",
+        "statement": "¬WeylTransferFiniteFields.IsKerFrame 1 1"
       },
       {
         "axioms": [
@@ -829,6 +944,20 @@
         "constants": [],
         "name": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
         "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F ≠ 2) (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WeylTransferFiniteFields.weylTwistDelta"
+        ],
+        "name": "WeylTransferFiniteFields.weylTwistDelta_zmod5_ne_one",
+        "statement": "∀ [inst : Fact (Nat.Prime 5)], WeylTransferFiniteFields.weylTwistDelta (ZMod 5) ≠ 1"
       },
       {
         "axioms": [
@@ -984,6 +1113,20 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "WeylTransferFiniteFields.IsAdjointForm"
+        ],
+        "name": "WeylTransferFiniteFields.isAdjointForm_id_one",
+        "statement": "WeylTransferFiniteFields.IsAdjointForm (RingHom.id (ZMod 2)) 1 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "WeylTransferFiniteFields.fulmanGuralnickFactor"
         ],
         "name": "WeylTransferFiniteFields.fulmanGuralnickFactor_constantCoeff",
@@ -1055,9 +1198,12 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [],
-        "name": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
-        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True"
+        "constants": [
+          "WeylTransferFiniteFields.weylCount",
+          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+        ],
+        "name": "WeylTransferFiniteFields.weylCount_zmod2_two_pos",
+        "statement": "0 < WeylTransferFiniteFields.weylCount (ZMod 2) 2"
       },
       {
         "axioms": [
@@ -1078,13 +1224,24 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
+        "class": "negative",
         "constants": [
-          "WeylTransferFiniteFields.weylCount",
-          "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime"
+          "WeylTransferFiniteFields.IsAdjointForm"
         ],
-        "name": "WeylTransferFiniteFields.weylCount_zmod2_two_pos",
-        "statement": "0 < WeylTransferFiniteFields.weylCount (ZMod 2) 2"
+        "name": "WeylTransferFiniteFields.not_isAdjointForm_zero",
+        "statement": "¬WeylTransferFiniteFields.IsAdjointForm (RingHom.id (ZMod 2)) 1 1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (n : ℕ) (_ : ¬ringChar F ∣ n), True"
       },
       {
         "axioms": [
@@ -1097,6 +1254,18 @@
         "constants": [],
         "name": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
         "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (_ : ringChar F ≠ 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous",
+        "statement": "∃ (K : Type) (x : Field K) (x : Fintype K) (x_1 : DecidableEq K) (q : ℕ) (_ : Fintype.card K = q ^ 2) (x : ℕ), True"
       },
       {
         "axioms": [
@@ -1127,6 +1296,20 @@
         ],
         "name": "WeylTransferFiniteFields.unitaryCount_zmod2_ne_all",
         "statement": "WeylTransferFiniteFields.unitaryCount (ZMod 2) 2 2 ≠ Fintype.card (Matrix (Fin 2) (Fin 2) (ZMod 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.IsKerFrame"
+        ],
+        "name": "WeylTransferFiniteFields.isKerFrame_zero_one",
+        "statement": "WeylTransferFiniteFields.IsKerFrame 0 1"
       },
       {
         "axioms": [
@@ -1244,6 +1427,20 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
+        "constants": [
+          "WeylTransferFiniteFields.weylTwistDelta"
+        ],
+        "name": "WeylTransferFiniteFields.weylTwistDelta_zmod3",
+        "statement": "WeylTransferFiniteFields.weylTwistDelta (ZMod 3) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
         "constants": [],
         "name": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
         "statement": "∃ (F : Type) (x : Field F) (x_1 : Fintype F) (x_2 : DecidableEq F) (l : ℕ) (_ : ringChar F = 2 * l + 1), True"
@@ -1261,6 +1458,18 @@
         ],
         "name": "WeylTransferFiniteFields.weylFactor_constantCoeff",
         "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] (ij : ℕ × ℕ), PowerSeries.constantCoeff (WeylTransferFiniteFields.weylFactor F ij) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous",
+        "statement": "∃ (F : Type) (x : Field F) (x : Fintype F) (x : DecidableEq F), True"
       },
       {
         "axioms": [
@@ -1418,27 +1627,28 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "62fac9798d8516e3f78592504af685cf99e4ed90f0aa84e1695337097c4d4222"
+    "packet_sha256": "21a6e6aafdde7eb9faee2a9fe6505c98d658f46daabf759a13ee867551a5561e"
   },
   "target": "WeylTransferFiniteFields",
   "spec_file": "Challenge.lean",
   "blind_spec_file": null,
   "sanity_file": "WeylTransferFiniteFields/Sanity.lean",
-  "source_doc": "/work/build/weyl-transfer-finite-fields/lean/sources/report.md",
-  "source_files": 21,
-  "sources_sha256": "5b5d8e56eb56e39ce79f7b82c0d5adc8469b706d041e28a77525c645963ac2dc",
+  "source_doc": "/work/build/weyl-transfer-finite-fields/lean/sources/claims.md",
+  "source_files": 22,
+  "sources_sha256": "2ebaec6aa9d77cc39c5df06dc8e0447c0882264925388d71ed50fc409572c1a7",
   "per_file_sha256": {
-    "WeylTransferFiniteFields.lean": "ed13cc833a5fc6050b1731863bb97ed00c14fd2fd222f7d164ced570d89c4d6f",
+    "WeylTransferFiniteFields.lean": "0872b233156286d49365b272ded96ed773582340d2f7eac6714af5696ad391d2",
     "WeylTransferFiniteFields/Algebra.lean": "b6d8ad149391201f5e63f8dd17b2f5d7db0b7360bd9c1f76edf96abb49fb84c8",
-    "WeylTransferFiniteFields/Basic.lean": "2e9ae8ee1f741ff8fcbdb2e2fafa264a53c3122a516868ceb1b52f14d4344c0d",
+    "WeylTransferFiniteFields/Basic.lean": "954eea62f33bfdde10faee9e6a648683e803c897667340aa6e7e55495c2fbed4",
     "WeylTransferFiniteFields/Blocks.lean": "bfd5ff6d38ee0a787263f202ce5d8832ddc1de099607db1fc0aa00518e33c5af",
     "WeylTransferFiniteFields/FormClasses.lean": "5b911f68013dac66b0c1cd54087c2c3705385e7a5464a7004b62cfddd16d6390",
     "WeylTransferFiniteFields/Forms.lean": "411ceb147b345178cdabd797ce9e3a533ec7a1a60e9605acb575dc02f4be9e90",
-    "WeylTransferFiniteFields/HermDecomp.lean": "df6c33a06e41c098ed110a1a38ed2350a1f794d8294e4ded3e985d90a2363ebe",
+    "WeylTransferFiniteFields/HermDecomp.lean": "da413e5b1b32755c2a1fed540a420f613f057901b67219cae0f6294d02b2ff70",
     "WeylTransferFiniteFields/Hermitian.lean": "ad1ff4eda9339470178f5747efb3e351bb19f45ef0bed201ab28616ee8012c58",
     "WeylTransferFiniteFields/Model.lean": "c819284cf831bc1a368cd29d857d91e9c31702ff6ec552576a8c3757f06e8f9c",
     "WeylTransferFiniteFields/OddOrthogonal.lean": "02bdacce0560c038d6a2e59baaa6e32e30946d5c2140b6d15e6b6b7a520a0391",
-    "WeylTransferFiniteFields/Sanity.lean": "34e88e1df9674e8d4184a21f454fb7bd19b372333c06eecd3f9e1a30dccb698b",
+    "WeylTransferFiniteFields/Reduction.lean": "68c4fe01af8b6e6cf23a0c436802faa2c41b323497e2a84fdabcc2c1a95fcfb9",
+    "WeylTransferFiniteFields/Sanity.lean": "13303cfa3ce5bca4dfaaa18c951170f56a5c6ddfcd5fe4894d9e7997fb5e2a7a",
     "WeylTransferFiniteFields/SeriesTransfer.lean": "074d1e2b71a85a5162d43d327d5aa597663f32463e11c2cde5d8570fbbe09709",
     "WeylTransferFiniteFields/SigmaTransfer.lean": "9019ec346e4657c40552d860455650cd34307000dead089ad339adb2076b2a98",
     "WeylTransferFiniteFields/Small.lean": "ecaff22443d0f000de50be0d0d038ede9c53bdf10a204232c92554bcf2f89583",
@@ -1447,8 +1657,33 @@
     "WeylTransferFiniteFields/Trace.lean": "a4732701cf6ec889b2268f3612abccfa623144b06150687c4f92be0caf5495cd",
     "WeylTransferFiniteFields/TransferGL.lean": "4caca8cf074133afa4bc6c88fe0fe57c51d584f1ac0c7c8263e0f61f888144a6",
     "WeylTransferFiniteFields/TwoByTwo.lean": "161afe562907ade96f21cd8b1acff6a54bc7a2f89104ffb1eac5e710165dc139",
-    "WeylTransferFiniteFields/Verify.lean": "e432fce1662b072e16520bc880a7e7f53644f4da4cf6af38213699825a206f1e",
+    "WeylTransferFiniteFields/Verify.lean": "5f16a233cd2949445697b1bac1e75a5b0f467b74e189a7cbd3fd59dbf1165b5e",
     "WeylTransferFiniteFields/Weyl.lean": "10fd3a07af35c24766495696145d581b036d5dc7bfbff0c66c1ea11e9060ec62"
+  },
+  "inputs_sha256": {
+    "WeylTransferFiniteFields/Verify.lean": "5f16a233cd2949445697b1bac1e75a5b0f467b74e189a7cbd3fd59dbf1165b5e",
+    "WeylTransferFiniteFields.lean": "0872b233156286d49365b272ded96ed773582340d2f7eac6714af5696ad391d2",
+    "WeylTransferFiniteFields/Algebra.lean": "b6d8ad149391201f5e63f8dd17b2f5d7db0b7360bd9c1f76edf96abb49fb84c8",
+    "WeylTransferFiniteFields/Basic.lean": "954eea62f33bfdde10faee9e6a648683e803c897667340aa6e7e55495c2fbed4",
+    "WeylTransferFiniteFields/Blocks.lean": "bfd5ff6d38ee0a787263f202ce5d8832ddc1de099607db1fc0aa00518e33c5af",
+    "WeylTransferFiniteFields/FormClasses.lean": "5b911f68013dac66b0c1cd54087c2c3705385e7a5464a7004b62cfddd16d6390",
+    "WeylTransferFiniteFields/Forms.lean": "411ceb147b345178cdabd797ce9e3a533ec7a1a60e9605acb575dc02f4be9e90",
+    "WeylTransferFiniteFields/HermDecomp.lean": "da413e5b1b32755c2a1fed540a420f613f057901b67219cae0f6294d02b2ff70",
+    "WeylTransferFiniteFields/Hermitian.lean": "ad1ff4eda9339470178f5747efb3e351bb19f45ef0bed201ab28616ee8012c58",
+    "WeylTransferFiniteFields/Model.lean": "c819284cf831bc1a368cd29d857d91e9c31702ff6ec552576a8c3757f06e8f9c",
+    "WeylTransferFiniteFields/OddOrthogonal.lean": "02bdacce0560c038d6a2e59baaa6e32e30946d5c2140b6d15e6b6b7a520a0391",
+    "WeylTransferFiniteFields/Reduction.lean": "68c4fe01af8b6e6cf23a0c436802faa2c41b323497e2a84fdabcc2c1a95fcfb9",
+    "WeylTransferFiniteFields/SeriesTransfer.lean": "074d1e2b71a85a5162d43d327d5aa597663f32463e11c2cde5d8570fbbe09709",
+    "WeylTransferFiniteFields/SigmaTransfer.lean": "9019ec346e4657c40552d860455650cd34307000dead089ad339adb2076b2a98",
+    "WeylTransferFiniteFields/Small.lean": "ecaff22443d0f000de50be0d0d038ede9c53bdf10a204232c92554bcf2f89583",
+    "WeylTransferFiniteFields/Star.lean": "b4b5d80f112ec88b42dbfe3ccbb0cb99377f29806da6ad817b06cc4a864711f3",
+    "WeylTransferFiniteFields/Structure.lean": "3a624576e9235a4f2c7c74e4e0008a3042535bc7e450a58776093f6662093bab",
+    "WeylTransferFiniteFields/Trace.lean": "a4732701cf6ec889b2268f3612abccfa623144b06150687c4f92be0caf5495cd",
+    "WeylTransferFiniteFields/TransferGL.lean": "4caca8cf074133afa4bc6c88fe0fe57c51d584f1ac0c7c8263e0f61f888144a6",
+    "WeylTransferFiniteFields/TwoByTwo.lean": "161afe562907ade96f21cd8b1acff6a54bc7a2f89104ffb1eac5e710165dc139",
+    "WeylTransferFiniteFields/Weyl.lean": "10fd3a07af35c24766495696145d581b036d5dc7bfbff0c66c1ea11e9060ec62",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "d0f0f8546c35135b71e41e0e63d7d46a6471aa13c25636c63e64f3975c1ef2be"
   },
   "per_file_code_signatures": {
     "WeylTransferFiniteFields.lean": {
@@ -1580,296 +1815,326 @@
       "unclosed_string": false
     },
     "WeylTransferFiniteFields/Basic.lean": {
-      "code_sha256": "0015422ad350dccb1d760d5e6a25ed2f2cefd589404102f77f67fa1c289f011e",
-      "code_lines": 388,
+      "code_sha256": "b0b1c527b96f649f0aedcacd478d9d25fbed61c0a085e2145b0884a5251e33a0",
+      "code_lines": 546,
       "doc_slots": [
         [
-          11,
+          12,
           false,
           "mod_doc"
         ],
         [
-          13,
+          14,
           false,
           "mod_doc"
         ],
         [
-          13,
+          14,
           false,
           "decl_doc"
         ],
         [
-          17,
+          18,
           false,
           "decl_doc"
         ],
         [
-          22,
+          23,
           false,
           "decl_doc"
         ],
         [
-          25,
+          26,
           false,
           "decl_doc"
         ],
         [
-          28,
+          29,
           false,
           "decl_doc"
         ],
         [
-          31,
+          32,
           false,
           "decl_doc"
         ],
         [
-          34,
+          35,
           false,
           "decl_doc"
         ],
         [
-          38,
+          39,
           false,
           "decl_doc"
         ],
         [
-          42,
+          43,
           false,
           "decl_doc"
         ],
         [
-          45,
+          46,
           false,
           "mod_doc"
         ],
         [
-          45,
+          46,
           false,
           "decl_doc"
         ],
         [
-          51,
+          52,
           false,
           "decl_doc"
         ],
         [
-          57,
+          58,
           false,
           "decl_doc"
         ],
         [
-          72,
+          73,
           false,
           "decl_doc"
         ],
         [
-          78,
+          79,
           false,
           "mod_doc"
         ],
         [
-          78,
+          79,
           false,
           "decl_doc"
         ],
         [
-          83,
+          84,
           false,
           "decl_doc"
         ],
         [
-          89,
+          90,
           false,
           "decl_doc"
         ],
         [
-          99,
+          100,
           false,
           "decl_doc"
         ],
         [
-          104,
+          105,
           false,
           "mod_doc"
         ],
         [
-          104,
+          105,
           false,
           "decl_doc"
         ],
         [
-          111,
+          112,
           false,
           "decl_doc"
         ],
         [
-          118,
+          119,
           false,
           "decl_doc"
         ],
         [
-          128,
+          129,
           false,
           "decl_doc"
         ],
         [
-          134,
+          135,
           false,
           "mod_doc"
         ],
         [
-          134,
+          135,
           false,
           "decl_doc"
         ],
         [
-          141,
+          142,
           false,
           "decl_doc"
         ],
         [
-          163,
+          164,
           false,
           "decl_doc"
         ],
         [
-          171,
+          172,
           false,
           "mod_doc"
         ],
         [
-          207,
+          208,
           false,
           "decl_doc"
         ],
         [
-          218,
+          219,
           false,
           "decl_doc"
         ],
         [
-          228,
+          229,
           false,
           "mod_doc"
         ],
         [
-          228,
+          229,
           false,
           "decl_doc"
         ],
         [
-          244,
+          245,
           false,
           "decl_doc"
         ],
         [
-          259,
+          260,
           false,
           "decl_doc"
         ],
         [
-          275,
+          276,
           false,
           "mod_doc"
         ],
         [
-          275,
+          276,
           false,
           "decl_doc"
         ],
         [
-          280,
+          281,
           false,
           "decl_doc"
         ],
         [
-          285,
+          286,
           false,
           "mod_doc"
         ],
         [
-          285,
+          286,
           false,
           "decl_doc"
         ],
         [
-          290,
+          291,
           false,
           "decl_doc"
         ],
         [
-          294,
+          295,
           false,
           "decl_doc"
         ],
         [
-          298,
+          299,
           false,
           "decl_doc"
         ],
         [
-          302,
+          303,
           false,
           "decl_doc"
         ],
         [
-          306,
+          307,
           false,
           "decl_doc"
         ],
         [
-          309,
+          310,
           false,
           "decl_doc"
         ],
         [
-          313,
+          314,
           false,
           "decl_doc"
         ],
         [
-          317,
+          318,
           false,
           "decl_doc"
         ],
         [
-          349,
+          350,
           false,
           "mod_doc"
         ],
         [
-          349,
+          350,
           false,
           "decl_doc"
         ],
         [
-          360,
+          361,
           false,
           "decl_doc"
         ],
         [
-          372,
+          373,
           false,
           "mod_doc"
         ],
         [
-          372,
+          373,
           false,
           "decl_doc"
         ],
         [
-          375,
+          376,
           false,
           "decl_doc"
         ],
         [
-          378,
+          379,
           false,
           "decl_doc"
         ],
         [
-          382,
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "mod_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          392,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
           false,
           "decl_doc"
         ]
@@ -2091,8 +2356,8 @@
       "unclosed_string": false
     },
     "WeylTransferFiniteFields/HermDecomp.lean": {
-      "code_sha256": "2fb6e75664c853be6191b1a0eaa6245aeb84bca700fdf0c195da17a72c0562fb",
-      "code_lines": 185,
+      "code_sha256": "54438eba45813dad36d8ae0ed45fb7dc81c6fee2f6042b1025a9c1f7e2916c61",
+      "code_lines": 270,
       "doc_slots": [
         [
           6,
@@ -2180,7 +2445,32 @@
           "mod_doc"
         ],
         [
-          175,
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "mod_doc"
+        ],
+        [
+          260,
           false,
           "decl_doc"
         ]
@@ -2476,9 +2766,78 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "WeylTransferFiniteFields/Reduction.lean": {
+      "code_sha256": "f66dd5dec5c167411c6cff3c83c6663c3e9e56b74a257733374a8f063bbb93a1",
+      "code_lines": 1703,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "mod_doc"
+        ],
+        [
+          1416,
+          false,
+          "mod_doc"
+        ],
+        [
+          1416,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "WeylTransferFiniteFields/Sanity.lean": {
-      "code_sha256": "f9da1bf3cb327733c81bc783013ff4d2fa9a3280a734aa16f8f224f2b0a0df14",
-      "code_lines": 286,
+      "code_sha256": "d7f441b911dc5e971b3c1c71bc63bcfb5739381f345a3986b69375fdbe158fa6",
+      "code_lines": 348,
       "doc_slots": [
         [
           6,
@@ -2516,27 +2875,12 @@
           "mod_doc"
         ],
         [
-          105,
+          114,
           false,
           "mod_doc"
         ],
         [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "mod_doc"
-        ],
-        [
-          113,
+          114,
           false,
           "decl_doc"
         ],
@@ -2546,27 +2890,27 @@
           "decl_doc"
         ],
         [
-          121,
+          122,
           false,
           "mod_doc"
         ],
         [
-          121,
+          122,
           false,
           "decl_doc"
         ],
         [
-          123,
+          125,
           false,
           "decl_doc"
         ],
         [
-          129,
+          130,
           false,
           "mod_doc"
         ],
         [
-          129,
+          130,
           false,
           "decl_doc"
         ],
@@ -2576,17 +2920,17 @@
           "decl_doc"
         ],
         [
-          136,
+          138,
           false,
           "mod_doc"
         ],
         [
-          136,
+          138,
           false,
           "decl_doc"
         ],
         [
-          139,
+          141,
           false,
           "decl_doc"
         ],
@@ -2601,32 +2945,32 @@
           "decl_doc"
         ],
         [
-          149,
+          148,
           false,
           "decl_doc"
         ],
         [
-          151,
+          154,
           false,
           "mod_doc"
         ],
         [
-          151,
+          154,
           false,
           "decl_doc"
         ],
         [
-          153,
+          158,
           false,
           "decl_doc"
         ],
         [
-          159,
+          160,
           false,
           "mod_doc"
         ],
         [
-          159,
+          160,
           false,
           "decl_doc"
         ],
@@ -2636,14 +2980,9 @@
           "decl_doc"
         ],
         [
-          166,
+          168,
           false,
           "mod_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
         ],
         [
           168,
@@ -2651,27 +2990,32 @@
           "decl_doc"
         ],
         [
-          172,
-          false,
-          "mod_doc"
-        ],
-        [
-          172,
+          171,
           false,
           "decl_doc"
         ],
         [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
+          175,
           false,
           "mod_doc"
         ],
         [
-          179,
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          181,
           false,
           "decl_doc"
         ],
@@ -2681,42 +3025,52 @@
           "decl_doc"
         ],
         [
-          192,
+          188,
           false,
           "mod_doc"
         ],
         [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
           192,
           false,
           "decl_doc"
         ],
         [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
+          201,
           false,
           "mod_doc"
         ],
         [
-          216,
+          201,
           false,
           "decl_doc"
         ],
         [
-          223,
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "mod_doc"
+        ],
+        [
+          225,
           false,
           "decl_doc"
         ],
@@ -2726,52 +3080,92 @@
           "decl_doc"
         ],
         [
-          239,
+          241,
           false,
           "decl_doc"
         ],
         [
-          245,
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
           false,
           "mod_doc"
         ],
         [
-          245,
+          254,
           false,
           "decl_doc"
         ],
         [
-          249,
+          258,
           false,
           "decl_doc"
         ],
         [
-          255,
+          264,
           false,
           "decl_doc"
         ],
         [
-          259,
+          268,
           false,
           "decl_doc"
         ],
         [
-          265,
+          274,
           false,
           "decl_doc"
         ],
         [
-          269,
+          278,
           false,
           "decl_doc"
         ],
         [
-          275,
+          284,
           false,
           "decl_doc"
         ],
         [
-          279,
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "mod_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
           false,
           "decl_doc"
         ]
@@ -3203,8 +3597,8 @@
       "unclosed_string": false
     },
     "WeylTransferFiniteFields/Verify.lean": {
-      "code_sha256": "ad6af69c2d6159cee323e963fe701b4d6823d43217fe6009a7472fcbe0aac988",
-      "code_lines": 25,
+      "code_sha256": "1aa777f1ea3b89fd55268484405bcde728d2b127f3add03bc4415f0160d35d73",
+      "code_lines": 27,
       "doc_slots": [
         [
           2,
@@ -3253,6 +3647,7 @@
   },
   "allow_native_decide": false,
   "fidelity_mode": true,
+  "fidelity_graded": true,
   "audit": {
     "ok": true,
     "file": "audit.md"
@@ -3280,6 +3675,8 @@
       "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
       "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
       "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+      "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous",
+      "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous",
       "WeylTransferFiniteFields.weylCount_zmod2_two_pos",
       "WeylTransferFiniteFields.weylCount_one_not_pos",
       "WeylTransferFiniteFields.commutingCount_pos",
@@ -3317,11 +3714,17 @@
       "WeylTransferFiniteFields.fulmanGuralnickFactor_constantCoeff",
       "WeylTransferFiniteFields.fulmanGuralnickFactor_ne_zero",
       "WeylTransferFiniteFields.hermFactor_constantCoeff",
-      "WeylTransferFiniteFields.hermFactor_ne_zero"
+      "WeylTransferFiniteFields.hermFactor_ne_zero",
+      "WeylTransferFiniteFields.isKerFrame_zero_one",
+      "WeylTransferFiniteFields.not_isKerFrame_one_one",
+      "WeylTransferFiniteFields.isAdjointForm_id_one",
+      "WeylTransferFiniteFields.not_isAdjointForm_zero",
+      "WeylTransferFiniteFields.weylTwistDelta_zmod3",
+      "WeylTransferFiniteFields.weylTwistDelta_zmod5_ne_one"
     ],
-    "nonvacuous_witnesses": 18,
-    "positive_tests": 19,
-    "negative_tests": 19,
+    "nonvacuous_witnesses": 20,
+    "positive_tests": 22,
+    "negative_tests": 22,
     "errors": []
   },
   "blind_spec": null

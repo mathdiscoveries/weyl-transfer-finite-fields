@@ -1,583 +1,414 @@
 {
- "schema_version": 2,
- "target": "WeylTransferFiniteFields",
- "spec": "Challenge.lean",
- "sanity": "WeylTransferFiniteFields/Sanity.lean",
- "report": "../evidence/theoretician/report.md",
- "sources_sha256": "5b5d8e56eb56e39ce79f7b82c0d5adc8469b706d041e28a77525c645963ac2dc",
- "packet_sha256": "62fac9798d8516e3f78592504af685cf99e4ed90f0aa84e1695337097c4d4222",
- "spec_author": {
-  "model": "gemini-4-neon-xhigh",
-  "family": "google",
-  "role": "lean-spec",
-  "date": "2026-12-01"
- },
- "auditors": [
-  {
-   "seat": "lean-auditor-blind",
-   "blind": true,
-   "model": "claude-opus-5-5",
-   "family": "anthropic",
-   "effort": "xhigh",
-   "verdict": "PASS",
-   "blocking_reds": 0,
-   "date": "2026-12-01"
-  }
- ],
- "coverage": {
-  "compared_theorems": 18,
-  "exact_counts_as_lean": 18,
-  "main_exact": 6,
-  "main_total": 6,
-  "compared_with_unproved_hypothesis": 0,
-  "headline_identities_resting_on_cited_products": [
-   "C'",
-   "B'"
+  "schema_version": 2,
+  "target": "WeylTransferFiniteFields",
+  "source_doc": "sources/claims.md",
+  "sources_sha256": "2ebaec6aa9d77cc39c5df06dc8e0447c0882264925388d71ed50fc409572c1a7",
+  "packet_sha256": "21a6e6aafdde7eb9faee2a9fe6505c98d658f46daabf759a13ee867551a5561e",
+  "first_reading_sha256": "a9fd9ea6343df1c1660e8516c212e33e6a8be6faa762a22f8d337f7e9a8d7c9c",
+  "spec_author": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "a9fd9ea6343df1c1660e8516c212e33e6a8be6faa762a22f8d337f7e9a8d7c9c"
+    }
   ],
-  "summary": "18 of 18 compared theorems exact in Lean (6 of 6 main). Report status-table statements: A, B, C, D1, D2, D3 fully in Lean; C' and B' in Lean as exact x = u^p reductions, their unconditional identities resting on the cited Feit-Fine and Fulman-Guralnick Theorem 3.7 products (outside Lean)."
- },
- "claims": [
-  {
-   "id": "C-1",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
-   "report_location": "Section 1, Theorem C (ZQ01), first clause; paper Theorem 5",
-   "informal_statement": "W_n(q) = 0 if p does not divide n",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "11b64235459b4788abd6a71034406a8bcb49831a61e2b827a16d7adabc366efd",
-   "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous"
-   ],
-   "notes": "Lean: for every finite field F and every n with not (ringChar F | n), weylCount F n = 0. n = 0 is excluded automatically (p | 0), matching the report quantifier n >= 1. Quantifying over all finite fields F covers every q = p^k, k >= 1."
-  },
-  {
-   "id": "C-2",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.weylCount_transfer",
-   "report_location": "Section 1, Theorem C (ZQ01), second clause; paper Theorem 6",
-   "informal_statement": "W_{pm}(q) = |GL_{pm}(q)| C_m(q)/|GL_m(q)|",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "c89ac465b6ed7eb592ed2fa8fa936c48dda103f3d3bb93c44a25b3d7a8f5d83f",
-   "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_transfer_nonvacuous"
-   ],
-   "notes": "Lean states the cleared-denominator form W_{pm} * |GL_m| = |GL_{pm}| * C_m in N for m > 0; |GL_m| >= 1, so it is equivalent to the quotient. m >= 1 is the report quantifier (Theorem A, shared by B and C); m = 0 is the trivial 1 = 1 convention. Numerically re-checked: W_3(3), W_4(2) (C_2(2) = 88)."
-  },
-  {
-   "id": "A-1",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
-   "report_location": "Section 1, Theorem A (ZQ02), first clause; paper Theorem 1",
-   "informal_statement": "For all primes p, k >= 1, q = p^k, n >= 1: T_n(q) = 0 if p does not divide n",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "3ce4ddd7ccad3c04503e69eb6d21adfa12a394022120e37e593489969e05b8c7",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous"
-   ],
-   "notes": "Lean: for every finite field F and n with not (ringChar F | n), transposeWeylCount F n = 0, in every characteristic including 2."
-  },
-  {
-   "id": "A-2",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_transfer",
-   "report_location": "Section 1, Theorem A (ZQ02), second clause; paper Theorem 2",
-   "informal_statement": "T_{pm}(q) = |O_{pm}(q)| nu_m(q) / |O_m(q)| for m >= 1",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "d4e1d58c5b382851917001b1a8e1fc63eaa46eaf4826f1bf070622e164f9f67b",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_transfer_nonvacuous"
-   ],
-   "notes": "Cleared-denominator form T_{pm} * |O_m| = |O_{pm}| * nu_m in N for m > 0, with O_r = {g : g g^T = 1} (dot product, every characteristic, as in report Section 0); |O_m| >= 1. Numerically re-checked: T_4(2)|O_2(2)| = |O_4(2)| nu_2(2) = 384, 2 T_3(3) = 3 |O_3(3)|."
-  },
-  {
-   "id": "B-1",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
-   "report_location": "Section 1, Theorem B (ZQ03), first clause; paper Theorem 3",
-   "informal_statement": "Same quantifiers: H_n(q) = 0 if p does not divide n",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "c22f5d5c12fed57b65e00e23cdc35fcfa2c996f1d478f5ac51020ad37c8aeb06",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous"
-   ],
-   "notes": "Lean: K finite with Fintype.card K = q^2 (so K = F_{q^2}, q = p^k, k >= 1), A^* = frobStar q A = transpose of the entrywise q-th power (report Section 0); hermWeylCount K q n = 0 when not (ringChar K | n)."
-  },
-  {
-   "id": "B-2",
-   "is_main": true,
-   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_transfer",
-   "report_location": "Section 1, Theorem B (ZQ03), second clause; paper Theorem 4",
-   "informal_statement": "H_{pm}(q) = |U_{pm}(q)| nuU_m(q) / |U_m(q)|",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "18c79c2b85633f614c220c72297c7a71d5d6bddbeef464d00ab9bbf094d56db8",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous"
-   ],
-   "notes": "Cleared-denominator form H_{pm} * |U_m| = |U_{pm}| * nuU_m in N for m > 0; |U_m| >= 1 since q >= 2. U_m counts g with g g^* = 1 (report Section 0). Numerically re-checked at p = 2, m = 1 over F_4 and F_16."
-  },
-  {
-   "id": "D1-1",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.weylCount_char",
-   "report_location": "Section 1, D1; paper Corollary 7",
-   "informal_statement": "W_p(q) = q^2 |GL_p(q)|/(q-1)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "102e168e468e26d02b8a8ab4e54e8b86edf767f21735b5851558e6c491eff7e5",
-   "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_char_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.weylCount_char_nonvacuous",
-    "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
-   ],
-   "notes": "Lean: (W_p : Z) * ((q : Z) - 1) = q^2 * |GL_p| in Z; q >= 2 so q - 1 is a nonzero integer and the form is equivalent. Re-checked W_3(3), W_2(2), W_2(4)."
-  },
-  {
-   "id": "D1-2",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
-   "report_location": "Section 1, D1 (p = 2 clause); paper Corollary 8",
-   "informal_statement": "p = 2: W_2(q) = q^3(q^2-1)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "4d336df5e7e923b6866a8a6f1483cea2048ec54096ca3eb45935af8bfa8059fa",
-   "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous"
-   ],
-   "notes": "Lean: ringChar F = 2 implies (W_2 : Z) = q^3 (q^2 - 1) in Z. Re-checked W_2(2) = 24, W_2(4) = 960."
-  },
-  {
-   "id": "D2-1",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
-   "report_location": "Section 1, D2 (first equality); paper Corollary 9",
-   "informal_statement": "p odd: T_p(q) = q|O_p(q)|/2",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "2d7acb4325fe743e61b0773d51152e495525c2e50d4bb3f1b5393210934f658c",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous"
-   ],
-   "notes": "Lean: ringChar F != 2 implies T_p * 2 = q * |O_p| in N (cleared denominator, exact). For finite F, ringChar F != 2 is exactly p odd."
-  },
-  {
-   "id": "D2-2",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
-   "report_location": "Section 1, D2 (p = 2 clause); paper Corollary 10",
-   "informal_statement": "p = 2: T_2(q) = q^2",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "111f4c694d6fe0e27713ef0d02d64a1517ec676407503a5e8b9bac7564d90a98",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
-    "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous"
-   ],
-   "notes": "Lean: ringChar F = 2 implies T_2 = q^2 in N. Re-checked T_2(2) = 4, T_2(4) = 16."
-  },
-  {
-   "id": "D3-1",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_char",
-   "report_location": "Section 1, D3; paper Corollary 11",
-   "informal_statement": "H_p(q) = q^2|U_p(q)|/(q+1)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "25d0b3335e1443f5200156209b3f2090ebdf68d961e5d351d796a701d61cebc8",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
-    "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous"
-   ],
-   "notes": "Lean: H_p * (q + 1) = q^2 * |U_p| in N, all p (no restriction, as in the report). Re-checked at q = 2: 3 * 24 = 4 * 18."
-  },
-  {
-   "id": "D3-2",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
-   "report_location": "Section 1, D3 (p = 2 clause); paper Corollary 12",
-   "informal_statement": "p = 2: H_2(q) = q^3(q^2-1)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "aae68cec70cfb9e17627442dde7de1c8342157ff2a6d1e8d3152f20f898c51d7",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous"
-   ],
-   "notes": "Lean: ringChar K = 2 implies (H_2 : Z) = q^3 (q^2 - 1). Re-checked H_2(2) = 24 over F_4 and H_2(4) = 960 over F_16."
-  },
-  {
-   "id": "D2-3-order",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.orthogonalCount_odd",
-   "report_location": "Section 1, D2 parenthetical (classical order of O_{2l+1}(q)); Section 9 unread list; paper Corollary 15 citation of Grove",
-   "informal_statement": "classical order of O_{2l+1}(q)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "a3191f9ec5e955baa34923da64d7c12b73ac680d14dcdd1127085736395e0f22",
-   "nonvacuous_witness": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous"
-   ],
-   "notes": "The classical order the report invokes is |O_{2l+1}(q)| = 2 q^{l^2} prod_{i=1}^{l} (q^{2i} - 1) for q odd; Lean states exactly this for every l >= 0 under ringChar F != 2 (in Z, empty product at l = 0 gives |O_1| = 2). The report uses it at 2l + 1 = p; the Lean statement is the general classical formula, now proved from scratch (OddOrthogonal.lean). Re-checked |O_1(3)|, |O_3(3)| = 48, |O_3(5)|, |O_3(7)|, |O_3(9)|, |O_5(3)| = 103680 by orthonormal-frame enumeration."
-  },
-  {
-   "id": "D2-3",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
-   "report_location": "Section 1, D2 (second equality, closed polynomial); paper Corollary 15",
-   "informal_statement": "T_p(q) = q|O_p(q)|/2 = q^{l^2+1} prod_{i=1}^{l}(q^{2i}-1), l = (p-1)/2 (classical order of O_{2l+1}(q))",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "2ff471545f79ab2bf17ceead18eeb5f521e75a88a8a883882b66fe69447bef28",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous"
-   ],
-   "notes": "Lean: ringChar F = 2l + 1 implies (a) |O_p| = 2 q^{l^2} prod (q^{2i} - 1) and (b) T_p = q^{l^2+1} prod (q^{2i} - 1), both in Z. Together with D2-1 this is the full D2 chain for odd p. T_5(5) = 46800000 agrees with the report extended run."
-  },
-  {
-   "id": "D2-3-p3",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_three",
-   "report_location": "Section 1, D2 (p = 3 clause); paper Corollary 15 at p = 3",
-   "informal_statement": "p = 3: q^2(q^2-1)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "e5bfadcdb34d1b2b08e35fa725afc0956698752c05e91c1ee914132aa8d2b760",
-   "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous"
-   ],
-   "notes": "Lean: ringChar F = 3 implies (T_3 : Z) = q^2 (q^2 - 1). Re-checked T_3(3) = 72 by enumeration of all 3^9 matrices."
-  },
-  {
-   "id": "Lem-5.1",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
-   "report_location": "Section 5, Lemma 5.1 (conclusion); paper Lemma/Proposition 26",
-   "informal_statement": "nuU_m = commuting pairs in u_m(q)",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous"
-   ],
-   "notes": "Lean: for K with q^2 elements and every m >= 0, hermNormalCount K q m = skewCommutingCount K q m, where u_m(q) = {S : S^* = -S} (in characteristic 2 these are the Hermitian matrices, matching the report theta = 1 for p = 2). The decomposition steps of Lemma 5.1 (A = H + eK uniquely; AA^* - A^*A = (e^q - e)[H, K]) are proved as uncompared library lemmas in HermDecomp.lean; the bijection used, A -> (e A^* - e^q A, A - A^*), equals (theta H, theta K) with theta = e - e^q. Re-checked nuU_m = C^U_m at (q, m) = (2, 1), (2, 2), (2, 3), (3, 1), (3, 2); (2, 3) gives 6112, matching the report."
-  },
-  {
-   "id": "C'",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
-   "report_location": "Section 5, C' (substitution statement); status table: proved given cited theorem; paper Corollary 13",
-   "informal_statement": "C': substitute x = u^p in Feit-Fine sum_m C_m x^m/|GL_m| = prod_i prod_j (1 - q^{1-j} x^i)^{-1}, with the n = 0 convention",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9",
-   "nonvacuous_witness": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.weylCount_char_nonvacuous",
-    "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous"
-   ],
-   "notes": "Lean proves, with no hypothesis, IsProdExpansion (weylFactor F) (weylSeries F) <-> IsProdExpansion (feitFineFactor F) (commutingSeries F): the Theorem C' expansion holds exactly when the Feit-Fine expansion holds, the left side being the right side under x = u^p (n = 0 coefficient 1 = 1/1 on both sides). This is exact for the report's proved scope of C' (status table: proved given cited theorem) and contains the needed direction Feit-Fine => C'.",
-   "scope": "Exact against the Section 5 / status-table conditional statement. The unconditional Section 1 identity of Theorem C' is NOT proved in Lean: it additionally needs the Feit-Fine product, which stays outside Lean as the atomic hypothesis FeitFineHyp (external_literature_not_in_mathlib, BARRIERS.md section 1). Judged against the Section 1 equation alone this theorem would be weaker. Numerically calibrated: the transcribed Feit-Fine product matches C_m/|GL_m| for (q, m) in {2,3,4,5} x {1,2} and (2, 3), and the substituted product matches W_n/|GL_n| at n = 2, 3, 4 (q = 2) and n = 3 (q = 3).",
-   "external_dependency": {
-    "name": "FeitFineHyp",
-    "declaration": "WeylTransferFiniteFields.FeitFineHyp",
-    "class": "external_literature_not_in_mathlib",
-    "used_by_compared_theorem": false
-   }
-  },
-  {
-   "id": "B'",
-   "is_main": false,
-   "lean_theorem": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
-   "report_location": "Section 5, B' (substitution statement); status table: proved given cited theorem; paper Corollary 14",
-   "informal_statement": "B': Fulman-Guralnick's series for u_m(q) at u^p; GU(m,q) = U_m(q) by 3.4",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "lean_statement_sha256": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d",
-   "nonvacuous_witness": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
-   "nonvacuous_witnesses_kernel": [
-    "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
-    "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous"
-   ],
-   "notes": "Lean proves, under Fintype.card K = q^2 only, IsProdExpansion (hermFactor K q) (hermSeries K q) <-> IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q): the Theorem B' expansion holds exactly when the Fulman-Guralnick expansion for commuting pairs in u_m(q), normalized by U_m(q) = unitaryCount, holds; Lemma 5.1 (nuU_m = C^U_m) is used inside the proof. Exact for the report's proved scope of B' and contains Fulman-Guralnick => B'.",
-   "scope": "Exact against the Section 5 / status-table conditional statement. The unconditional Section 1 identity of Theorem B' (including its absolute-convergence parenthetical) is NOT proved in Lean: it additionally needs Fulman-Guralnick Theorem 3.7, which stays outside Lean as the atomic hypothesis FulmanGuralnickHyp (external_literature_not_in_mathlib, BARRIERS.md section 2). Judged against the Section 1 equation alone this theorem would be weaker. Numerically calibrated: the transcribed Fulman-Guralnick product matches C^U_m/|U_m| at (2, 1..3) and (3, 1..2), and the substituted product matches H_2(2)/|U_2(2)|.",
-   "external_dependency": {
-    "name": "FulmanGuralnickHyp",
-    "declaration": "WeylTransferFiniteFields.FulmanGuralnickHyp",
-    "class": "external_literature_not_in_mathlib",
-    "used_by_compared_theorem": false
-   }
-  }
- ],
- "external_hypotheses": [
-  {
-   "name": "FeitFineHyp",
-   "declaration": "WeylTransferFiniteFields.FeitFineHyp",
-   "class": "external_literature_not_in_mathlib",
-   "citation": "W. Feit and N. J. Fine, Pairs of commuting matrices over a finite field, Duke Math. J. 27 (1960), no. 1, 91-94, doi:10.1215/S0012-7094-60-02709-5; used in the form restated as Theorem 1.1 of J. Fulman and R. Guralnick, Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22 (2018), no. 2, 295-316, doi:10.1007/s00026-018-0390-4",
-   "atomic": true,
-   "fields": [
-    "prod : IsProdExpansion (feitFineFactor F) (commutingSeries F)"
-   ],
-   "used_by_compared_theorems": [],
-   "used_by": [
-    "WeylTransferFiniteFields.weylSeries_isProdExpansion"
-   ],
-   "barrier": "The Feit-Fine identity sum_{m>=0} C_m(q) x^m/|GL_m(q)| = prod_{i>=1} prod_{j>=0} (1 - q^{1-j} x^i)^{-1} needs the rational-canonical-form parametrization of conjugacy classes of M_m(F_q), centralizer orders over primary F_q[T]-modules, the Euler product over monic irreducible polynomials and q-series partition identities, none of which is in Mathlib. Single-field structure; no project glue bundled."
-  },
-  {
-   "name": "FulmanGuralnickHyp",
-   "declaration": "WeylTransferFiniteFields.FulmanGuralnickHyp",
-   "class": "external_literature_not_in_mathlib",
-   "citation": "J. Fulman and R. Guralnick, Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22 (2018), no. 2, 295-316, Theorem 3.7, doi:10.1007/s00026-018-0390-4 (arXiv:1611.05499)",
-   "atomic": true,
-   "fields": [
-    "prod : IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q)"
-   ],
-   "used_by_compared_theorems": [],
-   "used_by": [
-    "WeylTransferFiniteFields.hermSeries_isProdExpansion"
-   ],
-   "barrier": "Fulman-Guralnick Theorem 3.7, sum_{m>=0} C^U_m(q) x^m/|U_m(q)| = prod_{i>=1} prod_{l>=0} (1 - (-1)^l q^{1-l} x^i)^{-1}, needs the classification of adjoint classes and centralizer orders in the unitary Lie algebra u_m(q) over self-conjugate and conjugate-pair irreducible polynomials with Hermitian-form invariants, absent from Mathlib. Single-field structure; no project glue bundled."
-  }
- ],
- "footgun_signoffs": [
-  {
-   "declaration": "WeylTransferFiniteFields.commutingSeries",
-   "kind": "division_operator",
-   "file": "Challenge.lean",
-   "line": 276,
-   "sources": [
-    "static",
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Real division (HDiv at R). The denominator (Fintype.card (GL (Fin m) F) : R) is >= 1 for every m (the identity is invertible; GL_0 is trivial), proved as card_GL_pos in Basic.lean, so every coefficient is the genuine quotient C_m/|GL_m| and the r/0 = 0 convention never fires. Constant coefficient 1/1."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.feitFineFactor",
-   "kind": "division_operator",
-   "file": "Challenge",
-   "line": null,
-   "sources": [
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Inv.inv on PowerSeries R with constant coefficient of 1 - C(q^(1-j)) X^(i+1) equal to 1 since i + 1 >= 1 (constantCoeff_factor in SeriesTransfer.lean; feitFineFactor_constantCoeff in Sanity.lean): true inverse, sum_k q^(k(1-j)) x^(k(i+1))."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.feitFineFactor",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 287,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: PowerSeries R subtraction; exponent (1 : Z) - ij.2 is integer subtraction (value_typed), zpow on R."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
-   "kind": "division_operator",
-   "file": "Challenge",
-   "line": null,
-   "sources": [
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Inv.inv on PowerSeries R with constant coefficient 1 (exponent i + 1 >= 1; fulmanGuralnickFactor_constantCoeff in Sanity.lean): true inverse sum_k ((-1)^l q^(1-l))^k x^(k(i+1))."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 311,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: PowerSeries R subtraction; exponent (1 : Z) - ij.2 is integer subtraction (value_typed); (-1 : R)^l is a real power."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.hermFactor",
-   "kind": "division_operator",
-   "file": "Challenge",
-   "line": null,
-   "sources": [
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Inv.inv on PowerSeries R; constant coefficient of 1 - C((-1)^l q^(1-l)) X^(p(i+1)) is 1 because p = ringChar K >= 2 for finite K (hermFactor_constantCoeff, Sanity.lean, via hermFactor_eq_expand). The definition only needs [Field K]; the degenerate ringChar K = 0 case (X^0 = 1) cannot occur in the compared theorem, which has [Fintype K]."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.hermFactor",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 305,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: PowerSeries R subtraction; exponent (1 : Z) - ij.2 is integer subtraction (value_typed); (-1 : R)^l is a real power."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.hermSeries",
-   "kind": "division_operator",
-   "file": "Challenge.lean",
-   "line": 293,
-   "sources": [
-    "static",
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Real division by (unitaryCount K q n : R). unitaryCount_pos (Basic.lean) shows it is >= 1 whenever q >= 1 (the identity matrix is unitary since 0^q = 0, 1^q = 1), and q_pos_of_card shows Fintype.card K = q^2 forces q >= 1 (indeed q >= 2). The only compared use (hermSeries_isProdExpansion_iff) carries that hypothesis, so the denominator is |U_n(q)| >= 1; the bare-definition regime q = 0, n >= 2 (denominator 0) is never reached."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.hermWeylCount",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 95,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: A * frobStar q A - frobStar q A * A is subtraction in Matrix (Fin n) (Fin n) K (additive group)."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 203,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: statement_typed shows ((q : Z) ^ 2 - 1), integer subtraction after Nat.cast."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.orthogonalCount_odd",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 214,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: statement_typed shows ((Fintype.card F : Z) ^ (2 * i) - 1) inside the product, integer subtraction after Nat.cast."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
-   "kind": "division_operator",
-   "file": "Challenge.lean",
-   "line": 299,
-   "sources": [
-    "static",
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Real division by (unitaryCount K q m : R) >= 1 under the same argument as hermSeries (unitaryCount_pos, q_pos_of_card); used only in hermSeries_isProdExpansion_iff, which assumes Fintype.card K = q^2. Genuine quotient C^U_m/|U_m|."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.transposeWeylCount",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 68,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: A * A^T - A^T * A is subtraction in Matrix (Fin n) (Fin n) F (additive group)."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 224,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: both conjuncts use ((Fintype.card F : Z) ^ (2 * i) - 1), integer subtraction after Nat.cast (statement_typed)."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.weylCount",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 54,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: AB.1 * AB.2 - AB.2 * AB.1 is subtraction in the matrix ring Matrix (Fin n) (Fin n) F, an additive group; no natural number is subtracted."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.weylCount_char",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 128,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: statement_typed shows ((Fintype.card F : Z) - 1), the cast to Z happens before the subtraction; q - 1 >= 1 anyway."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.weylFactor",
-   "kind": "division_operator",
-   "file": "Challenge",
-   "line": null,
-   "sources": [
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Inv.inv on PowerSeries R: Mathlib returns the true inverse when the constant coefficient is nonzero and 0 otherwise. The constant coefficient of 1 - C(q^(1-j)) X^(p(i+1)) is 1 because p = ringChar F is prime (>= 2) for finite F, so p(i+1) >= 2 > 0; proved as weylFactor_constantCoeff (Sanity.lean) via weylFactor_eq_expand and constantCoeff_factor. The factor is the genuine geometric series."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.weylFactor",
-   "kind": "nat_truncating_sub",
-   "file": "Challenge.lean",
-   "line": 281,
-   "sources": [
-    "static"
-   ],
-   "verdict": "safe",
-   "justification": "False positive: 1 - C(...) * X^(...) is subtraction in the ring PowerSeries R, and the exponent (1 : Z) - ij.2 casts ij.2 to Z before subtracting (value_typed: 1 - (ij.2 : Z)), so q^(1-j) is a genuine zpow with negative exponents for j >= 2."
-  },
-  {
-   "declaration": "WeylTransferFiniteFields.weylSeries",
-   "kind": "division_operator",
-   "file": "Challenge.lean",
-   "line": 270,
-   "sources": [
-    "static",
-    "kernel"
-   ],
-   "verdict": "safe",
-   "justification": "Real division (HDiv at R) by (Fintype.card (GL (Fin n) F) : R) >= 1 (card_GL_pos, Basic.lean); genuine quotient W_n/|GL_n| for every n, constant coefficient 1/1. The zero coefficients off multiples of p come from weylCount = 0 (Theorem C), not from division by zero."
-  }
- ],
- "numeric_checks": "numeric-checks.json"
+  "scope": "20 unconditional compared Lean theorems in Challenge.lean (C01–C20, 100% of the self-contained claims in the companion paper): 6 main theorems (Theorems 1–6: ordinary, transpose and Hermitian vanishing and transfer laws), 9 small-dimension and closed-form corollaries (Corollaries 7–12, |O_{2l+1}(q)| and Corollary 15 including T_3(q)), the Proposition 26 count equality νU_m(q) = CU_m(q), the Corollaries 13–14 exact x = u^p biconditional generating-series reductions, Proposition 21 canonical p-cycle reduction and form-class transfer, and Lemma 25 explicit Hermitian decomposition and general-θ skew-Hermitian bijection; plus 2 documented external literature Euler-product barriers outside Lean (E1: Feit–Fine 1960; E2: Fulman–Guralnick 2018 Theorem 3.7).",
+  "external_hypotheses": [
+    {
+      "name": "FeitFineHyp",
+      "declaration": "WeylTransferFiniteFields.FeitFineHyp",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "fields": [
+        "prod : IsProdExpansion (feitFineFactor F) (commutingSeries F)"
+      ],
+      "citation": "W. Feit and N. J. Fine, Pairs of commuting matrices over a finite field, Duke Math. J. 27 (1960), no. 1, 91-94, doi:10.1215/S0012-7094-60-02709-5; used in the form restated as Theorem 1.1 of J. Fulman and R. Guralnick, Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22 (2018), no. 2, 295-316, doi:10.1007/s00026-018-0390-4",
+      "barrier": "Formalizing the Feit-Fine Euler product needs the rational-canonical-form parametrization of conjugacy classes of M_m(F_q), centralizer orders of primary F_q[T]-modules, the finite-field polynomial Euler product and q-Pochhammer partition identities, none of which is in Mathlib. The wrapper states only the cited product on the literature's own series sum_m C_m(q) x^m / |GL_m(q)|; the x = u^p substitution and every other project step are proved in Lean (compared theorem C17, weylSeries_isProdExpansion_iff). No compared theorem takes this hypothesis.",
+      "unformalized_claim": "E1",
+      "used_by_compared_theorems": [],
+      "used_by": [
+        "WeylTransferFiniteFields.weylSeries_isProdExpansion"
+      ],
+      "defined_in": "WeylTransferFiniteFields/Basic.lean:582-584"
+    },
+    {
+      "name": "FulmanGuralnickHyp",
+      "declaration": "WeylTransferFiniteFields.FulmanGuralnickHyp",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "fields": [
+        "prod : IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q)"
+      ],
+      "citation": "J. Fulman and R. Guralnick, Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22 (2018), no. 2, 295-316, Theorem 3.7, doi:10.1007/s00026-018-0390-4 (arXiv:1611.05499)",
+      "barrier": "Formalizing Fulman-Guralnick Theorem 3.7 needs the Wall/Springer classification of conjugacy classes and Hermitian-form centralizer orders in the finite unitary Lie algebra u_m(q) across self-conjugate and conjugate-pair irreducible polynomials, which Mathlib lacks. The wrapper states only the cited product on the literature's own series sum_m CU_m(q) x^m / |U_m(q)|; the x = u^p substitution and the Hermitian decomposition are proved in Lean (compared theorems C18, hermSeries_isProdExpansion_iff, and C16/C20). No compared theorem takes this hypothesis.",
+      "unformalized_claim": "E2",
+      "used_by_compared_theorems": [],
+      "used_by": [
+        "WeylTransferFiniteFields.hermSeries_isProdExpansion"
+      ],
+      "defined_in": "WeylTransferFiniteFields/Basic.lean:591-593"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$ and every $n \\in \\mathbb{N}$ with $p \\nmid n$, $W_n(q) = 0$.",
+      "lean_theorem": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+      "lean_statement_sha256": "11b64235459b4788abd6a71034406a8bcb49831a61e2b827a16d7adabc366efd",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: for every finite field F and n with ¬ ringChar F ∣ n, weylCount F n = 0, weylCount being Fintype.card of pairs (A, B) with A * B - B * A = 1. The blind rendering (\"no pair of n×n matrices satisfies AB − BA = I unless the characteristic divides n\") and claims.md (W_n(q) = 0 for p ∤ n) agree on every quantifier; n = 0 is correctly excluded because p ∣ 0. Spot-checked W_1(2) = W_1(3) = W_2(3) = W_3(2) = 0."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$ and every integer $m \\ge 1$, $W_{pm}(q) \\cdot |GL_m(q)| = |GL_{pm}(q)| \\cdot C_m(q)$ (cleared-denominator equivalent of $W_{pm}(q) = |GL_{pm}(q)| C_m(q) / |GL_m(q)|$).",
+      "lean_theorem": "WeylTransferFiniteFields.weylCount_transfer",
+      "lean_statement_sha256": "c89ac465b6ed7eb592ed2fa8fa936c48dda103f3d3bb93c44a25b3d7a8f5d83f",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean states the cleared-denominator form weylCount F (p*m) * |GL_m| = |GL_{pm}| * commutingCount F m in ℕ under 0 < m, exactly the claims.md equation; the blind rendering reads the same equation and notes that m = 0 is excluded by hypothesis. Clearing |GL_m| ≥ 1 is an equivalence, so no content is lost. Spot-checked at (q, m) = (2, 1), (3, 1) and (2, 2) (W_4(2) * 6 = |GL_4(2)| * C_2(2) = 1774080)."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$, $W_p(q) \\cdot (q - 1) = q^2 \\cdot |GL_p(q)|$ in $\\mathbb{Z}$ (cleared-denominator equivalent of $W_p(q) = q^2 |GL_p(q)| / (q - 1)$).",
+      "lean_theorem": "WeylTransferFiniteFields.weylCount_char",
+      "lean_statement_sha256": "102e168e468e26d02b8a8ab4e54e8b86edf767f21735b5851558e6c491eff7e5",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: (W_p : ℤ) * ((q : ℤ) - 1) = q^2 * |GL_p| with no hypothesis beyond F finite; claims.md states the same identity in ℤ for every finite field, and the blind rendering matches (q − 1 ≥ 1, so the division form is equivalent). Subtraction is in ℤ after casting. Spot-checked q = 3 (W_3(3) = 50544) and q = 4."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p = 2$, $W_2(q) = q^3 (q^2 - 1)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+      "lean_statement_sha256": "4d336df5e7e923b6866a8a6f1483cea2048ec54096ca3eb45935af8bfa8059fa",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F = 2 → (W_2 : ℤ) = q^3 * (q^2 - 1) in ℤ. Matches claims.md and the blind rendering exactly. Spot-checked W_2(2) = 24 and W_2(4) = 960."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": true,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$ and every $n \\in \\mathbb{N}$ with $p \\nmid n$, $T_n(q) = 0$.",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+      "lean_statement_sha256": "3ce4ddd7ccad3c04503e69eb6d21adfa12a394022120e37e593489969e05b8c7",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ¬ ringChar F ∣ n → transposeWeylCount F n = 0, counting A with A * Aᵀ - Aᵀ * A = 1. Identical quantifiers in claims.md and the blind rendering. Spot-checked T_1(2) = T_2(3) = 0."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": true,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$ (including $p = 2$, with $O_r(q) = \\{g : g g^T = I_r\\}$) and every integer $m \\ge 1$, $T_{pm}(q) \\cdot |O_m(q)| = |O_{pm}(q)| \\cdot \\nu_m(q)$ (cleared-denominator equivalent of $T_{pm}(q) = |O_{pm}(q)| \\nu_m(q) / |O_m(q)|$).",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_transfer",
+      "lean_statement_sha256": "d4e1d58c5b382851917001b1a8e1fc63eaa46eaf4826f1bf070622e164f9f67b",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: 0 < m → T_{pm} * orthogonalCount F m = orthogonalCount F (p*m) * transposeNormalCount F m, with orthogonalCount = #{g : g * gᵀ = 1} in every characteristic, as claims.md specifies (including p = 2). Blind rendering identical. Spot-checked q = 2 (m = 1, 2), q = 3 and q = 4 at m = 1; in characteristic 2, |O_1| = 1 and |O_2(2)| = 2."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of odd characteristic $p \\ne 2$, $2 \\cdot T_p(q) = q \\cdot |O_p(q)|$ (cleared-denominator equivalent of $T_p(q) = q |O_p(q)| / 2$).",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+      "lean_statement_sha256": "2d7acb4325fe743e61b0773d51152e495525c2e50d4bb3f1b5393210934f658c",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F ≠ 2 → T_p * 2 = q * |O_p| in ℕ; claims.md writes 2 · T_p(q) = q · |O_p(q)|, same equation. Blind rendering identical. Spot-checked q = 3: 2 * 72 = 3 * 48."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p = 2$, $T_2(q) = q^2$.",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+      "lean_statement_sha256": "111f4c694d6fe0e27713ef0d02d64a1517ec676407503a5e8b9bac7564d90a98",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F = 2 → transposeWeylCount F 2 = q^2 in ℕ. Matches claims.md and the blind rendering. Spot-checked T_2(2) = 4, T_2(4) = 16."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": true,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and characteristic $p$, and every $n \\in \\mathbb{N}$ with $p \\nmid n$, $H_n(q) = 0$.",
+      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+      "lean_statement_sha256": "c22f5d5c12fed57b65e00e23cdc35fcfa2c996f1d478f5ac51020ad37c8aeb06",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean takes q : ℕ with Fintype.card K = q^2 and ¬ ringChar K ∣ n, concluding hermWeylCount K q n = 0 with A^* = frobStar q A. Claims.md quantifies the same way (K = F_{q^2}, |K| = q^2); the blind rendering matches. Under |K| = q^2, x ↦ x^q is the order-2 Frobenius, so frobStar q is the conjugate transpose. Spot-checked H_1(2) = 0 over F_4 and H_2(3) = 0 over F_9."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and characteristic $p$, and every integer $m \\ge 1$, $H_{pm}(q) \\cdot |U_m(q)| = |U_{pm}(q)| \\cdot \\nu^U_m(q)$ (cleared-denominator equivalent of $H_{pm}(q) = |U_{pm}(q)| \\nu^U_m(q) / |U_m(q)|$).",
+      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_transfer",
+      "lean_statement_sha256": "18c79c2b85633f614c220c72297c7a71d5d6bddbeef464d00ab9bbf094d56db8",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: |K| = q^2 ∧ 0 < m → H_{pm} * unitaryCount K q m = unitaryCount K q (p*m) * hermNormalCount K q m in ℕ, the claims.md cleared-denominator equation (|U_m| ≥ 1 since 1 is unitary). Blind rendering identical. Spot-checked q = 2, m = 1: 24 * 3 = 18 * 4."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and characteristic $p$, $H_p(q) \\cdot (q + 1) = q^2 \\cdot |U_p(q)|$ (cleared-denominator equivalent of $H_p(q) = q^2 |U_p(q)| / (q + 1)$).",
+      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_char",
+      "lean_statement_sha256": "25d0b3335e1443f5200156209b3f2090ebdf68d961e5d351d796a701d61cebc8",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: |K| = q^2 → H_p * (q + 1) = q^2 * |U_p| in ℕ. Claims.md and the blind rendering read the same equation. Spot-checked q = 2 (24 * 3 = 4 * 18) and q = 4 over F_16 (960 * 5 = 16 * 300)."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and characteristic $p = 2$, $H_2(q) = q^3 (q^2 - 1)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "lean_statement_sha256": "aae68cec70cfb9e17627442dde7de1c8342157ff2a6d1e8d3152f20f898c51d7",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: |K| = q^2 ∧ ringChar K = 2 → (H_2 : ℤ) = (q : ℤ)^3 * ((q : ℤ)^2 - 1). Matches claims.md and the blind rendering; subtraction in ℤ. Spot-checked H_2(2) = 24 and H_2(4) = 960."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of odd characteristic $p \\ne 2$ and every $l \\in \\mathbb{N}$, $|O_{2l + 1}(q)| = 2 q^{l^2} \\prod_{i = 1}^{l} (q^{2i} - 1)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "lean_statement_sha256": "a3191f9ec5e955baa34923da64d7c12b73ac680d14dcdd1127085736395e0f22",
+      "nonvacuous_witness": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F ≠ 2 → ∀ l, (|O_{2l+1}| : ℤ) = 2 * q^(l^2) * ∏_{i ∈ Icc 1 l} (q^(2i) - 1). Same in claims.md (odd characteristic, every l ∈ ℕ) and the blind rendering (l = 0 gives the two matrices ±1). Spot-checked |O_1(3)| = 2, |O_3(3)| = 48, |O_3(5)| = 240."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of odd characteristic $p = 2l + 1$ ($l \\in \\mathbb{N}$), $|O_p(q)| = 2 q^{l^2} \\prod_{i = 1}^{l} (q^{2i} - 1)$ and $T_p(q) = q^{l^2 + 1} \\prod_{i = 1}^{l} (q^{2i} - 1)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "lean_statement_sha256": "2ff471545f79ab2bf17ceead18eeb5f521e75a88a8a883882b66fe69447bef28",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F = 2l + 1 → both the |O_p| closed form and (T_p : ℤ) = q^(l^2 + 1) * ∏ (q^(2i) - 1), as a conjunction, exactly the two equalities of claims.md; the blind rendering matches. Spot-checked l = 1, q = 3: |O_3| = 48 and T_3 = 72 = 3^2 * 8."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p = 3$, $T_3(q) = q^2 (q^2 - 1)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "WeylTransferFiniteFields.transposeWeylCount_three",
+      "lean_statement_sha256": "e5bfadcdb34d1b2b08e35fa725afc0956698752c05e91c1ee914132aa8d2b760",
+      "nonvacuous_witness": "WeylTransferFiniteFields.transposeWeylCount_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: ringChar F = 3 → (T_3 : ℤ) = q^2 * (q^2 - 1). Matches claims.md and the blind rendering. Spot-checked T_3(3) = 72."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ (in every characteristic including $p = 2$) and every $m \\in \\mathbb{N}$, $\\nu^U_m(q) = C^U_m(q)$, the number of commuting pairs in the skew-Hermitian Lie algebra $\\mathfrak{u}_m(q)$.",
+      "lean_theorem": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+      "lean_statement_sha256": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: |K| = q^2 → ∀ m, hermNormalCount K q m = skewCommutingCount K q m, the latter counting pairs with S1^* = -S1, S2^* = -S2 and S1 S2 = S2 S1. Claims.md states νU_m(q) = CU_m(q) for every m in every characteristic; the blind rendering matches, including m = 0. Spot-checked m = 1, 2 over F_4 and F_9 (4, 88; 9, 945) and νU_3(2) = 6112."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "For every finite field $F = \\mathbb{F}_q$ of characteristic $p$, the normalized ordinary Weyl generating series $\\sum_{n \\ge 0} W_n(q) u^n / |GL_n(q)|$ admits the substituted Feit–Fine product expansion $\\prod_{i \\ge 1} \\prod_{j \\ge 0} (1 - q^{1 - j} u^{pi})^{-1}$ if and only if the normalized commuting-pair series $\\sum_{m \\ge 0} C_m(q) x^m / |GL_m(q)|$ admits the Feit–Fine product expansion $\\prod_{i \\ge 1} \\prod_{j \\ge 0} (1 - q^{1 - j} x^i)^{-1}$.",
+      "lean_theorem": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
+      "lean_statement_sha256": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean proves the exact unconditional x = u^p biconditional IsProdExpansion (weylFactor F) (weylSeries F) ↔ IsProdExpansion (feitFineFactor F) (commutingSeries F), with factors indexed by (i, j) ∈ ℕ × ℕ as (1 - q^(1-j) u^(p(i+1)))⁻¹ and (1 - q^(1-j) x^(i+1))⁻¹, the exponent 1 - j taken in ℤ; this is the ∏_{i ≥ 1} ∏_{j ≥ 0} of claims.md. IsProdExpansion is coefficientwise convergence of finite partial products along Finset.atTop, a faithful and non-vacuous rendering of \"admits the product expansion\". The blind rendering explicitly notes that neither expansion is asserted. The external Feit–Fine product itself is tracked honestly as E1, not counted as Lean. Spot-checked the series coefficients through u^4 at q = 2 against the Feit–Fine product under x = u^2."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "For every finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and characteristic $p$, the normalized Hermitian Weyl generating series $\\sum_{n \\ge 0} H_n(q) u^n / |U_n(q)|$ admits the substituted Fulman–Guralnick product expansion $\\prod_{i \\ge 1} \\prod_{l \\ge 0} (1 - (-1)^l q^{1 - l} u^{pi})^{-1}$ if and only if the normalized skew-Hermitian commuting-pair series $\\sum_{m \\ge 0} C^U_m(q) x^m / |U_m(q)|$ admits the Fulman–Guralnick product expansion $\\prod_{i \\ge 1} \\prod_{l \\ge 0} (1 - (-1)^l q^{1 - l} x^i)^{-1}$.",
+      "lean_theorem": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
+      "lean_statement_sha256": "2a0bdef7e501b5323a5f9bf019b15d2073f131ac8ec2ca8be82526c42868185d",
+      "nonvacuous_witness": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean proves the exact unconditional x = u^p biconditional IsProdExpansion (hermFactor K q) (hermSeries K q) ↔ IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q) under |K| = q^2, factors (1 - (-1)^l q^(1-l) u^(p(i+1)))⁻¹ and (1 - (-1)^l q^(1-l) x^(i+1))⁻¹, matching claims.md; denominators are unitaryCount ≥ 1 under hq. The blind rendering reads it as a pure biconditional. The external Fulman–Guralnick product itself is tracked honestly as E2, not counted as Lean. The E2 product agrees with brute-force CU_m/|U_m| at q = 2 (m ≤ 3) and q = 3 (m ≤ 2)."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "Over any finite field $F$ of characteristic $p = \\operatorname{char}(F)$: (1) every $n \\times n$ Weyl pair $PQ - QP = I_n$ forces $p \\mid n$; (2) for every $m \\in \\mathbb{N}$, there is a canonical $GL$-intertwined operator $L(P, Q)$ satisfying $L(P, Q)^p = L(P, Q)$ such that restriction of $(P^p, Q^p)$ (and of any nondegenerate $\\sigma$-Hermitian adjoint form $H$, for any involutive $\\sigma : F \\xrightarrow{\\sim} F$ covering both symmetric bilinear $\\sigma = \\operatorname{id}$ and Hermitian $\\sigma(x) = x^q$) to any frame $\\varphi$ of $W = \\ker L(P, Q)$ induces a bijection on isomorphism classes between dimension-$pm$ Weyl objects and dimension-$m$ commuting objects and a group isomorphism $\\operatorname{Aut}(V) \\xrightarrow{\\sim} \\operatorname{Aut}(W)$ intertwining $\\varphi$; (3) under this restriction, when $|F| = q^2$ the Frobenius involution $\\sigma(x) = x^q$ exists and every nondegenerate Hermitian form is isometric to $I_r$; for symmetric forms with $p \\ne 2$, $\\delta = \\prod_{i = 0}^{p - 1} (-1)^i i! \\ne 0$ and $H$ is isometric to $I_{pm}$ if and only if $\\varphi^T H \\varphi$ is isometric to $\\delta I_m$; and for symmetric forms with $p = 2$, $H$ is isometric to $I_{pm}$ if and only if $\\varphi^T H \\varphi$ is isometric to $I_m$, and $H$ is alternating ($\\forall x,\\ x^T H x = 0$) if and only if $\\varphi^T H \\varphi$ is alternating.",
+      "lean_theorem": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "lean_statement_sha256": "c147afcc89493583eb569681efdc5c7afe612ab5555a96db58603fb3a30293b1",
+      "nonvacuous_witness": "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Clause by clause, Lean vs claims.md vs the blind rendering (B1–B10): (1) every n × n pair with P Q - Q P = 1 has p ∣ n. (2) For every m there is L : M_pm × M_pm → M_pm that is GL-equivariant for all P, Q (stronger than canonical-on-Weyl-pairs), with L^p = L on Weyl pairs; every Weyl pair has an IsKerFrame φ of ker L with P^p φ = φ C, Q^p φ = φ D and C D = D C (restriction of (P^p, Q^p)); for arbitrary frames, GL_pm-isomorphism of Weyl pairs ↔ GL_m-isomorphism of restrictions (injective on classes) plus essential surjectivity from every commuting (C, D) (a bijection on isomorphism classes); res is an Equiv of stabilizers with g φ = φ res(g) and multiplicativity (a group isomorphism Aut(V) ≃ Aut(W)). The same four statements are repeated with IsAdjointForm σ for every ring endomorphism σ with σ ∘ σ = id, covering σ = id (symmetric) and σ(x) = x^q (Hermitian). (3) If |F| = q^2, the Frobenius involution exists and every nondegenerate Hermitian H is frobStar q g * g; for p odd, weylTwistDelta F ≠ 0 and (∃ g, gᵀ g = H) ↔ (∃ h, hᵀ (δ • 1) h = φᵀ H φ); for p = 2, the dot-product isometry and alternating (x ⬝ᵥ H x = 0) equivalences. Claims.md (1)–(3) state exactly these clauses, with \"isometric to I_r\" read as ∃ g, g^* g = H. Non-vacuous: IsKerFrame forces dim ker L = m. At m = 0 every clause holds trivially on empty matrices (p ∣ 0). The seat checked the m = 1 clauses with the GL-equivariant candidate L = (P - P^q)(Q - Q^q) over F_2, F_4, F_3, F_9 and F_5, and over all 50544 Weyl pairs of F_3 (33696 nondegenerate symmetric adjoint forms). The δ-twist is forced: at p = 5 (δ = 3, a non-square) the mutant δ := 1 fails on all 20 instances."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "Over any finite field $K = \\mathbb{F}_{q^2}$ with $|K| = q^2$ and every $m \\in \\mathbb{N}$: there exist $e \\in K$ with $e^q \\ne e$ and $\\theta \\in K^\\times$ with $\\theta^q = -\\theta$ (with $\\theta = 1$ valid whenever $\\operatorname{char}(K) = 2$); for every $e$ with $e^q \\ne e$ and every $A \\in M_m(K)$, $A$ decomposes uniquely as $A = H + e K'$ with $H^* = H$ and $K'^* = K'$, explicitly $K' = (e - e^q)^{-1}(A - A^*)$ and $H = A - e K'$, satisfying $AA^* - A^* A = (e^q - e)(HK' - K'H)$; for every $\\theta \\in K^\\times$ with $\\theta^q = -\\theta$, $(H, K') \\mapsto (\\theta H, \\theta K')$ is a bijection from commuting Hermitian pairs onto commuting skew-Hermitian pairs in $\\mathfrak{u}_m(q)$; and consequently $\\nu^U_m(q) = C^U_m(q)$.",
+      "lean_theorem": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "lean_statement_sha256": "a91704881b94f04282387418fc43976f68e4d9a35cb6ff9d927ff07c3a765dfe",
+      "nonvacuous_witness": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lean: |K| = q^2 → ∀ m, (∃ e, e^q ≠ e) ∧ (∃ θ, θ ≠ 0 ∧ θ^q = -θ) ∧ (ringChar K = 2 → (1 : K) ≠ 0 ∧ 1^q = -1) ∧ [for every e with e^q ≠ e and every A: K' := (e - e^q)⁻¹ • (A - A^*), H := A - e • K' are Hermitian, A = H + e • K', the decomposition is unique among Hermitian pairs, and A A^* - A^* A = (e^q - e) • (H K' - K' H)] ∧ [for every θ ≠ 0 with θ^q = -θ, Set.BijOn (H, K) ↦ (θ • H, θ • K) from commuting Hermitian pairs onto commuting skew-Hermitian pairs] ∧ νU_m = CU_m. Claims.md lists the same clauses and the blind rendering matches; Phase 1 flag F3 (untyped literal 1) is resolved by the source, which writes (1 : K). The inverse is of a nonzero element by hypothesis. Spot-checked every e and every A for m = 1, 2 over F_4 and F_9, both θ over F_9, and θ = 1 = e - e^2 over F_4."
+    },
+    {
+      "claim_id": "E1",
+      "is_main": false,
+      "informal_statement": "The classical Feit–Fine generating function $\\sum_{m \\ge 0} C_m(q) x^m / |GL_m(q)| = \\prod_{i \\ge 1} \\prod_{j \\ge 0} (1 - q^{1 - j} x^i)^{-1}$ (W. Feit and N. J. Fine, *Duke Math. J.* 27 (1960), 91–94, restated as Theorem 1.1 of Fulman–Guralnick 2018), which combined with `C17` (`weylSeries_isProdExpansion_iff`) yields the unconditional product identity of Corollary 13.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Feit–Fine (1960), Pairs of commuting matrices over a finite field, Duke Math. J. 27, 91–94 (restated as Theorem 1.1 of Fulman–Guralnick 2018): the Euler product ∑_m C_m(q) x^m / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q^(1-j) x^i)^(-1). Formalizing it needs the rational-canonical-form parametrization of conjugacy classes of M_m(F_q), centralizer orders of primary F_q[T]-modules, the finite-field polynomial Euler product and q-Pochhammer partition identities, none of which is in Mathlib. Lean proves the exact unconditional x = u^p biconditional reduction (C17, weylSeries_isProdExpansion_iff) to this product; see WeylTransferFiniteFields/BARRIERS.md."
+    },
+    {
+      "claim_id": "E2",
+      "is_main": false,
+      "informal_statement": "The Fulman–Guralnick generating function $\\sum_{m \\ge 0} C^U_m(q) x^m / |U_m(q)| = \\prod_{i \\ge 1} \\prod_{l \\ge 0} (1 - (-1)^l q^{1 - l} x^i)^{-1}$ for commuting pairs in $\\mathfrak{u}_m(q)$ (J. Fulman and R. Guralnick, *Ann. Comb.* 22 (2018), Theorem 3.7), which combined with `C18` (`hermSeries_isProdExpansion_iff`) and `C16`/`C20` yields the unconditional product identity of Corollary 14.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Fulman–Guralnick (2018), Enumeration of commuting pairs in Lie algebras over finite fields, Ann. Comb. 22, Theorem 3.7: ∑_m CU_m(q) x^m / |U_m(q)| = ∏_{i ≥ 1} ∏_{l ≥ 0} (1 - (-1)^l q^(1-l) x^i)^(-1) for commuting pairs in u_m(q). Formalizing it needs the Wall/Springer classification of conjugacy classes and Hermitian-form centralizers in u_m(q) across self-conjugate and conjugate-pair irreducible polynomials, which Mathlib lacks. Lean proves the exact unconditional x = u^p biconditional reduction (C18, hermSeries_isProdExpansion_iff) together with νU_m = CU_m (C16/C20); see WeylTransferFiniteFields/BARRIERS.md."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.commutingSeries",
+      "justification": "Real division (commutingCount F m : ℝ) / (Fintype.card (GL (Fin m) F) : ℝ): the denominator is ≥ 1 for every m because the identity lies in GL_m(F) (Fintype.card_pos), so the x / 0 = 0 convention never fires; the coefficient is the genuine normalized count C_m / |GL_m|."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.feitFineFactor",
+      "justification": "PowerSeries ℝ inverse of 1 - C(q^(1-j)) * X^(i + 1): i + 1 ≥ 1, so the constant coefficient is 1 and the inverse is the genuine geometric series ∑_k q^(k(1-j)) x^(k(i+1)) (Sanity feitFineFactor_constantCoeff); zpow base q ≥ 2 > 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.feitFineFactor",
+      "justification": "Static flag on `1 - PowerSeries.C (...) * X^(i+1)`: subtraction in the ring PowerSeries ℝ, and the zpow exponent (1 : ℤ) - ij.2 is in ℤ (kernel prints (1 - (↑ij.2 : ℤ))), so j ≥ 2 gives a genuine negative exponent; no ℕ truncating subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "justification": "PowerSeries ℝ inverse of 1 - C((-1)^j * q^(1-j)) * X^(i + 1): i + 1 ≥ 1 gives constant coefficient 1 for every q, so ⁻¹ is the true inverse (Sanity fulmanGuralnickFactor_constantCoeff); in the only theorem using it, |K| = q^2 gives q ≥ 2 so the zpow base is positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "justification": "Static flag on `1 - PowerSeries.C ((-1 : ℝ)^j * (q : ℝ)^((1 : ℤ) - j)) * X^(i+1)`: subtraction in PowerSeries ℝ and the exponent 1 - j in ℤ; no ℕ subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.hermFactor",
+      "justification": "PowerSeries ℝ inverse of 1 - C((-1)^j * q^(1-j)) * X^(ringChar K * (i + 1)); in hermSeries_isProdExpansion_iff K is finite, so ringChar K is prime ≥ 2 and the X-exponent is ≥ 2, giving constant coefficient 1 and a genuine inverse (Sanity hermFactor_constantCoeff); q ≥ 2 from |K| = q^2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermFactor",
+      "justification": "Static flag on `1 - PowerSeries.C ((-1 : ℝ)^j * (q : ℝ)^((1 : ℤ) - j)) * X^(p(i+1))`: PowerSeries ℝ subtraction and ℤ exponent 1 - j; no ℕ subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.hermSeries",
+      "justification": "Real division (hermWeylCount K q n : ℝ) / (unitaryCount K q n : ℝ). The only compared theorem using it (hermSeries_isProdExpansion_iff) assumes Fintype.card K = q^2, which forces q = p^k ≥ 2 and makes x ↦ x^q an involutive field automorphism, so frobStar q 1 = 1 and the identity is unitary: unitaryCount ≥ 1 and no x / 0. Degenerate q (e.g. q = 0) only occurs outside every theorem."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermWeylCount",
+      "justification": "Static flag on `A * frobStar q A - frobStar q A * A = 1`: subtraction of Matrix (Fin n) (Fin n) K, an additive group; no ℕ subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "justification": "Static flag on `(q : ℤ) ^ 2 - 1`: the right side is cast to ℤ before subtracting (and q ≥ 2 under |K| = q^2 anyway); no ℕ truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "justification": "Field inverse (e - e ^ q)⁻¹ in K, used only under the explicit hypothesis e ^ q ≠ e, so e - e ^ q ≠ 0 and the inverse is genuine: K' = (e - e^q)⁻¹ • (A - A^*) is the true solution of A - A^* = (e - e^q) K', never a 0⁻¹ = 0 artifact."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "justification": "Static flag on `let K' := (e - e ^ q)⁻¹ • (A - frobStar q A)`: e - e^q and e^q - e are field subtractions in K; A - A^*, A - e • K', H * K' - K' * H and the commutator are Matrix subtractions; -θ and -S.1, -S.2 are negations in K / Matrix; no ℕ subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "justification": "Static flag on `(Fintype.card F : ℤ) ^ (2 * i) - 1` inside ∏ i ∈ Icc 1 l: subtraction in ℤ (and q^(2i) ≥ 4 > 1 anyway); no ℕ truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
+      "justification": "Real division (skewCommutingCount K q m : ℝ) / (unitaryCount K q m : ℝ); under the hypothesis Fintype.card K = q^2 of hermSeries_isProdExpansion_iff the identity is unitary (1^q = 1, frobStar q 1 = 1), so |U_m| ≥ 1 for every m and the coefficient is the genuine CU_m / |U_m|."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.transposeWeylCount",
+      "justification": "Static flag on `A * Aᵀ - Aᵀ * A = 1`: Matrix (Fin n) (Fin n) F subtraction; no ℕ subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "justification": "Static flag on `(Fintype.card F : ℤ) ^ (2 * i) - 1` in both conjuncts: ℤ subtraction after casting; no ℕ truncation."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylCount",
+      "justification": "Static flag on `AB.1 * AB.2 - AB.2 * AB.1 = 1`: Matrix (Fin n) (Fin n) F subtraction (additive group); no ℕ subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylCount_char",
+      "justification": "Static flag on `(Fintype.card F : ℤ) - 1`: subtraction in ℤ after casting; moreover |F| ≥ 2 so q - 1 ≥ 1 and the cleared-denominator form is equivalent to W_p = q^2 |GL_p| / (q - 1)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.weylFactor",
+      "justification": "PowerSeries ℝ inverse of 1 - C(q^(1-j)) * X^(ringChar F * (i + 1)). F is a finite field, so p = ringChar F is prime (≥ 2) and p(i + 1) ≥ 2; the series has constant coefficient 1 ≠ 0, so ⁻¹ is the true multiplicative (geometric-series) inverse, not the 0⁻¹ = 0 junk value (Sanity weylFactor_constantCoeff). The real zpow base q = |F| ≥ 2 > 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weylFactor",
+      "justification": "Static flag on `1 - PowerSeries.C ((card F : ℝ)^((1 : ℤ) - j)) * X^(p(i+1))`: PowerSeries ℝ subtraction and ℤ exponent 1 - j; no ℕ subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WeylTransferFiniteFields.weylSeries",
+      "justification": "Real division (weylCount F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ): |GL_n(F)| ≥ 1 for every n (identity is invertible, n = 0 included), so no division by zero; coefficient = W_n / |GL_n|."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "justification": "Static flag on `P * Q - Q * P = 1` (and every Weyl-pair hypothesis in the statement): subtraction of square matrices over F, an additive group; every other `-` in the statement is likewise matrix subtraction, so no ℕ subtraction occurs."
+    }
+  ]
 }

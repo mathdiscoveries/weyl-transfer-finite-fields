@@ -9,6 +9,9 @@ public import WeylTransferFiniteFields.Basic
 /-!
 # WeylTransferFiniteFields Root Module
 
-Re-exports `WeylTransferFiniteFields.Basic` (Theorems 1–6 and Corollaries 7–15).
+Re-exports `WeylTransferFiniteFields.Basic` (all 20 compared theorems:
+Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, Proposition 21
+canonical `p`-cycle reduction and form transfer, and Lemma 25 / Proposition 26
+Hermitian decomposition and skew-Hermitian bijection).
 Generated and checked by AI systems.
 -/

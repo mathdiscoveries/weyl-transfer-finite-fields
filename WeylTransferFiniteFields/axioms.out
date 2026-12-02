@@ -26,6 +26,8 @@
  Quot.sound]
 'WeylTransferFiniteFields.weylSeries_isProdExpansion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.hermSeries_isProdExpansion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.weyl_canonical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.herm_decomp_and_skew_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.weyl_series_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.transpose_series_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.herm_series_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]

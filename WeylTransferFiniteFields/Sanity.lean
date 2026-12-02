@@ -157,6 +157,17 @@ theorem hermSeries_isProdExpansion_iff_nonvacuous :
     by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
     trivial⟩
 
+theorem weyl_canonical_reduction_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, trivial⟩
+
+theorem herm_decomp_and_skew_bijection_nonvacuous :
+    ∃ K : Type, ∃ _ : Field K, ∃ _ : Fintype K, ∃ _ : DecidableEq K,
+      ∃ q : ℕ, ∃ _ : Fintype.card K = q ^ 2, ∃ _ : ℕ, True :=
+  ⟨GaloisField 2 2, inferInstance, Fintype.ofFinite _, Classical.decEq _, 2,
+    by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
+    1, trivial⟩
+
 /-! ## `weylCount` -/
 
 /-- Ground truth: `(E₁₂, E₂₁)` solves `AB - BA = 1` over `F_2`, so
@@ -456,5 +467,74 @@ theorem hermFactor_ne_zero (K : Type) [Field K] [Fintype K] (q : ℕ)
   have h1 := congrArg PowerSeries.constantCoeff h
   rw [hermFactor_constantCoeff, map_zero] at h1
   exact one_ne_zero h1
+
+/-! ## `IsKerFrame`, `IsAdjointForm`, and `weylTwistDelta` -/
+
+/-- Ground truth: the identity matrix is a frame of `ker 0`. -/
+theorem isKerFrame_zero_one :
+    IsKerFrame (0 : Matrix (Fin 1) (Fin 1) (ZMod 2))
+      (1 : Matrix (Fin 1) (Fin 1) (ZMod 2)) :=
+  ⟨fun _ _ h => by simpa using h,
+    fun v => ⟨fun _ => ⟨v, by simp⟩, fun _ => by simp⟩⟩
+
+/-- Rejects a mutant ignoring the kernel condition: `1` is not a frame of
+`ker 1`. -/
+theorem not_isKerFrame_one_one :
+    ¬ IsKerFrame (1 : Matrix (Fin 1) (Fin 1) (ZMod 2))
+      (1 : Matrix (Fin 1) (Fin 1) (ZMod 2)) := by
+  rintro ⟨_, h⟩
+  have h0 := (h (fun _ => 1)).2 ⟨fun _ => 1, by simp⟩
+  have h00 := congrFun h0 0
+  simp at h00
+
+/-- Ground truth: the identity matrix is a nondegenerate symmetric form with
+`1` self-adjoint. -/
+theorem isAdjointForm_id_one :
+    IsAdjointForm (RingHom.id (ZMod 2))
+      (1 : Matrix (Fin 1) (Fin 1) (ZMod 2)) 1 1 := by
+  have h1 : ((1 : Matrix (Fin 1) (Fin 1) (ZMod 2)).map (RingHom.id (ZMod 2)))ᵀ = 1 := by
+    ext i j
+    rw [Fin.eq_zero i, Fin.eq_zero j]
+    simp
+  exact ⟨h1, by simp, by rw [h1]⟩
+
+/-- Rejects a degenerate mutant: the zero matrix has determinant `0`. -/
+theorem not_isAdjointForm_zero :
+    ¬ IsAdjointForm (RingHom.id (ZMod 2))
+      (1 : Matrix (Fin 1) (Fin 1) (ZMod 2)) 1 0 := by
+  rintro ⟨_, hdet, _⟩
+  simp at hdet
+
+/-- Ground truth: at `p = 3`, `δ = 1 * (-1) * 2 = 1` in `F_3`. -/
+theorem weylTwistDelta_zmod3 : weylTwistDelta (ZMod 3) = 1 := by
+  rw [weylTwistDelta, ZMod.ringChar_zmod_n]
+  rw [show Finset.range 3 = Finset.range (0 + 1 + 1 + 1) from rfl]
+  simp only [Finset.prod_range_succ, Finset.prod_range_zero,
+    Nat.factorial_succ, Nat.factorial_zero, pow_one, pow_zero]
+  trans (-2 : ZMod 3)
+  · push_cast
+    ring
+  · decide
+
+/-- Rejects the constant-`1` mutant: at `p = 5`, `δ = 3 ≠ 1` in `F_5`. -/
+theorem weylTwistDelta_zmod5_ne_one [Fact (Nat.Prime 5)] :
+    weylTwistDelta (ZMod 5) ≠ 1 := by
+  rw [weylTwistDelta, ZMod.ringChar_zmod_n]
+  rw [show Finset.range 5 = Finset.range (0 + 1 + 1 + 1 + 1 + 1) from rfl]
+  simp only [Finset.prod_range_succ, Finset.prod_range_zero,
+    Nat.factorial_succ, Nat.factorial_zero, pow_one, pow_zero]
+  intro heq
+  have h288 : ((288 : ℕ) : ZMod 5) = 1 := by
+    rw [← heq]
+    push_cast
+    ring
+  have h287 : ((287 : ℕ) : ZMod 5) = 0 := by
+    have : ((287 : ℕ) : ZMod 5) = ((288 : ℕ) : ZMod 5) - 1 := by
+      push_cast
+      ring
+    rw [this, h288, sub_self]
+  have hdvd : ringChar (ZMod 5) ∣ 287 := (ringChar.spec (ZMod 5) 287).1 h287
+  rw [ZMod.ringChar_zmod_n] at hdvd
+  omega
 
 end WeylTransferFiniteFields

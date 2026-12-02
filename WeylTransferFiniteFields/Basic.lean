@@ -13,16 +13,18 @@ public import WeylTransferFiniteFields.FormClasses
 public import WeylTransferFiniteFields.OddOrthogonal
 public import WeylTransferFiniteFields.HermDecomp
 public import WeylTransferFiniteFields.SeriesTransfer
+public import WeylTransferFiniteFields.Reduction
 
 @[expose] public section
 
 /-!
-# Weyl transfer over finite fields: the counts and the eighteen theorems
+# Weyl transfer over finite fields: the counts and the twenty theorems
 
-The counts, generating series and eighteen compared theorems of `Challenge.lean`
-(Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, and the
-Hermitian decomposition count), with the same statements, proved from the
-library modules:
+The counts, generating series and twenty compared theorems of `Challenge.lean`
+(Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, Proposition 21
+canonical `p`-cycle reduction and form transfer, and Lemma 25 / Proposition 26
+Hermitian decomposition and skew-Hermitian bijection), with the same statements,
+proved from the library modules:
 
 * `Trace`: the trace obstruction (Theorems 1, 3, and 5).
 * `Algebra`, `Weyl`, `Blocks`, `Model`, `Structure`: every Weyl pair
@@ -38,10 +40,13 @@ library modules:
 * `OddOrthogonal`: `|O_{2l+1}(q)| = 2 q ^ (l ^ 2) ∏ (q ^ (2 i) - 1)` in odd
   characteristic, giving the closed form of `T_p(q)` and `T_3(q)` (Corollary 15).
 * `SeriesTransfer`, `HermDecomp`: the substitution `x = u ^ p` and the
-  identification of `νU_m(q)` with commuting pairs in `u_m(q)`, which reduce
-  the generating-series identities (Corollaries 13 and 14) exactly to the cited
-  Feit–Fine and Fulman–Guralnick products (`FeitFineHyp`,
-  `FulmanGuralnickHyp`).
+  explicit Hermitian decomposition and general-`θ` skew-Hermitian bijection
+  (Lemma 25 and Proposition 26), which reduce the generating-series identities
+  (Corollaries 13 and 14) exactly to the cited Feit–Fine and Fulman–Guralnick
+  products (`FeitFineHyp`, `FulmanGuralnickHyp`).
+* `Reduction`: packages the canonical `p`-cycle reduction, automorphism group
+  isomorphism, and odd/char-2/Hermitian form-class transfer into Proposition 21
+  (`weyl_canonical_reduction`).
 
 Generated and checked by AI systems.
 -/
@@ -599,5 +604,201 @@ theorem hermSeries_isProdExpansion (K : Type) [Field K] [Fintype K]
     (h : FulmanGuralnickHyp K q) :
     IsProdExpansion (hermFactor K q) (hermSeries K q) :=
   (hermSeries_isProdExpansion_iff K q hq).2 h.prod
+
+/-! ## Canonical `p`-cycle reduction (Proposition 21) and Hermitian decomposition (Lemma 25) -/
+
+/-- `φ` is a basis (frame) of `ker L`: its columns are linearly independent
+and span `{v | L *ᵥ v = 0}`. -/
+def IsKerFrame {F : Type} [Field F] {n m : ℕ}
+    (L : Matrix (Fin n) (Fin n) F) (φ : Matrix (Fin n) (Fin m) F) : Prop :=
+  Function.Injective φ.mulVec ∧
+    ∀ v : Fin n → F, L *ᵥ v = 0 ↔ ∃ w : Fin m → F, φ *ᵥ w = v
+
+/-- `H` is the Gram matrix of a nondegenerate `σ`-Hermitian form (`H^* = H`,
+`det H ≠ 0`) for which `Q` is the adjoint of `P` (`H * Q = P^* * H`). -/
+def IsAdjointForm {F : Type} [Field F] {n : ℕ} (σ : F →+* F)
+    (P Q H : Matrix (Fin n) (Fin n) F) : Prop :=
+  (H.map σ)ᵀ = H ∧ H.det ≠ 0 ∧ H * Q = (P.map σ)ᵀ * H
+
+/-- The odd-characteristic symmetric form twist
+`δ = ∏_{i = 0}^{p - 1} (-1) ^ i * i!`. -/
+noncomputable def weylTwistDelta (F : Type) [Field F] : F :=
+  ∏ i ∈ Finset.range (ringChar F), (-1 : F) ^ i * (Nat.factorial i : F)
+
+/-- Proposition 21 (Canonical `p`-cycle reduction and form transfer):
+over any finite field `F` of characteristic `p = ringChar F`:
+1. every `n × n` Weyl pair `P * Q - Q * P = 1` forces `p ∣ n`;
+2. for every `m : ℕ`, there is a canonical operator `L P Q` (intertwined by
+   every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that restriction of
+   `(P ^ p, Q ^ p)` (and the form `H` in every involutive form setting `σ`,
+   covering both symmetric bilinear `σ = id` and Hermitian `σ(x) = x ^ q`) to
+   `W = ker (L P Q)` induces a bijection on isomorphism classes from dimension
+   `p * m` Weyl objects to dimension `m` commuting objects, and restriction
+   induces a group isomorphism `Aut(V) ≃* Aut(W)`;
+3. under this restriction: in the Hermitian setting (`|F| = q ^ 2`), every
+   nondegenerate Hermitian form is isometric to the standard Hermitian dot
+   product; in the symmetric setting with `p` odd, `H` is isometric to the dot
+   product iff `H_W` is isometric to `δ • 1` (`δ = weylTwistDelta F ≠ 0`);
+   in the symmetric setting with `p = 2`, `H` is isometric to the dot product
+   iff `H_W` is isometric to the dot product, and `H` is alternating iff `H_W`
+   is alternating. -/
+theorem weyl_canonical_reduction (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    (∀ (n : ℕ) (P Q : Matrix (Fin n) (Fin n) F),
+      P * Q - Q * P = 1 → ringChar F ∣ n) ∧
+    (∀ m : ℕ,
+      ∃ L : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F →
+          Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F →
+          Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F,
+        (∀ (P Q P' Q' : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (g : GL (Fin (ringChar F * m)) F),
+          P' * g.val = g.val * P → Q' * g.val = g.val * Q →
+          L P' Q' * g.val = g.val * L P Q) ∧
+        (∀ P Q, P * Q - Q * P = 1 → L P Q ^ ringChar F = L P Q) ∧
+        (∀ P Q, P * Q - Q * P = 1 →
+          ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+            (C D : Matrix (Fin m) (Fin m) F),
+            IsKerFrame (L P Q) φ ∧ C * D = D * C ∧
+            P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧
+        (∀ (P₁ Q₁ P₂ Q₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+            (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F),
+          P₁ * Q₁ - Q₁ * P₁ = 1 → P₂ * Q₂ - Q₂ * P₂ = 1 →
+          IsKerFrame (L P₁ Q₁) φ₁ → IsKerFrame (L P₂ Q₂) φ₂ →
+          P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ →
+          P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ →
+          ((∃ g : GL (Fin (ringChar F * m)) F,
+              P₂ * g.val = g.val * P₁ ∧ Q₂ * g.val = g.val * Q₁) ↔
+            (∃ h : GL (Fin m) F,
+              C₂ * h.val = h.val * C₁ ∧ D₂ * h.val = h.val * D₁))) ∧
+        (∀ C D : Matrix (Fin m) (Fin m) F, C * D = D * C →
+          ∃ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (φ : Matrix (Fin (ringChar F * m)) (Fin m) F),
+            P * Q - Q * P = 1 ∧ IsKerFrame (L P Q) φ ∧
+            P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧
+        (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+            (C D : Matrix (Fin m) (Fin m) F),
+          P * Q - Q * P = 1 → IsKerFrame (L P Q) φ →
+          P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D →
+          ∃ res : {g : GL (Fin (ringChar F * m)) F //
+              P * g.val = g.val * P ∧ Q * g.val = g.val * Q} ≃
+            {h : GL (Fin m) F // C * h.val = h.val * C ∧ D * h.val = h.val * D},
+            (∀ g, g.1.val * φ = φ * (res g).1.val) ∧
+            (∀ g₁ g₂ g₃, g₁.1 * g₂.1 = g₃.1 → (res g₁).1 * (res g₂).1 = (res g₃).1)) ∧
+        (∀ (σ : F →+* F), (∀ x, σ (σ x) = x) →
+          (∀ P Q H, P * Q - Q * P = 1 → IsAdjointForm σ P Q H →
+            ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+              (C D : Matrix (Fin m) (Fin m) F),
+              IsKerFrame (L P Q) φ ∧ C * D = D * C ∧
+              P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧
+              IsAdjointForm σ C D ((φ.map σ)ᵀ * H * φ)) ∧
+          (∀ (P₁ Q₁ H₁ P₂ Q₂ H₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+              (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+              (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F),
+            P₁ * Q₁ - Q₁ * P₁ = 1 → IsAdjointForm σ P₁ Q₁ H₁ →
+            P₂ * Q₂ - Q₂ * P₂ = 1 → IsAdjointForm σ P₂ Q₂ H₂ →
+            IsKerFrame (L P₁ Q₁) φ₁ → IsKerFrame (L P₂ Q₂) φ₂ →
+            P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ →
+            P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ →
+            ((∃ g : GL (Fin (ringChar F * m)) F,
+                P₂ * g.val = g.val * P₁ ∧ Q₂ * g.val = g.val * Q₁ ∧
+                (g.val.map σ)ᵀ * H₂ * g.val = H₁) ↔
+              (∃ h : GL (Fin m) F,
+                C₂ * h.val = h.val * C₁ ∧ D₂ * h.val = h.val * D₁ ∧
+                (h.val.map σ)ᵀ * ((φ₂.map σ)ᵀ * H₂ * φ₂) * h.val =
+                  (φ₁.map σ)ᵀ * H₁ * φ₁))) ∧
+          (∀ (C D H_W : Matrix (Fin m) (Fin m) F),
+            C * D = D * C → IsAdjointForm σ C D H_W →
+            ∃ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+              (φ : Matrix (Fin (ringChar F * m)) (Fin m) F),
+              P * Q - Q * P = 1 ∧ IsAdjointForm σ P Q H ∧
+              IsKerFrame (L P Q) φ ∧
+              P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧
+              (φ.map σ)ᵀ * H * φ = H_W) ∧
+          (∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+              (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+              (C D : Matrix (Fin m) (Fin m) F),
+            P * Q - Q * P = 1 → IsAdjointForm σ P Q H → IsKerFrame (L P Q) φ →
+            P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D →
+            ∃ res : {g : GL (Fin (ringChar F * m)) F //
+                P * g.val = g.val * P ∧ Q * g.val = g.val * Q ∧
+                (g.val.map σ)ᵀ * H * g.val = H} ≃
+              {h : GL (Fin m) F //
+                C * h.val = h.val * C ∧ D * h.val = h.val * D ∧
+                (h.val.map σ)ᵀ * ((φ.map σ)ᵀ * H * φ) * h.val =
+                  (φ.map σ)ᵀ * H * φ},
+              (∀ g, g.1.val * φ = φ * (res g).1.val) ∧
+              (∀ g₁ g₂ g₃, g₁.1 * g₂.1 = g₃.1 →
+                (res g₁).1 * (res g₂).1 = (res g₃).1))) ∧
+        (∀ q : ℕ, Fintype.card F = q ^ 2 →
+          (∃ σ : F →+* F, (∀ x, σ x = x ^ q) ∧ (∀ x, σ (σ x) = x)) ∧
+          (∀ (r : ℕ) (H : Matrix (Fin r) (Fin r) F),
+            frobStar q H = H → H.det ≠ 0 →
+            ∃ g : GL (Fin r) F, frobStar q g.val * g.val = H)) ∧
+        (ringChar F ≠ 2 →
+          weylTwistDelta F ≠ 0 ∧
+          ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+            (C D : Matrix (Fin m) (Fin m) F),
+          P * Q - Q * P = 1 → IsAdjointForm (RingHom.id F) P Q H →
+          IsKerFrame (L P Q) φ →
+          P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D →
+          ((∃ g : GL (Fin (ringChar F * m)) F, g.valᵀ * g.val = H) ↔
+            (∃ h : GL (Fin m) F,
+              h.valᵀ * (weylTwistDelta F • (1 : Matrix (Fin m) (Fin m) F)) * h.val =
+                φᵀ * H * φ))) ∧
+        (ringChar F = 2 →
+          ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F)
+            (φ : Matrix (Fin (ringChar F * m)) (Fin m) F)
+            (C D : Matrix (Fin m) (Fin m) F),
+          P * Q - Q * P = 1 → IsAdjointForm (RingHom.id F) P Q H →
+          IsKerFrame (L P Q) φ →
+          P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D →
+          (((∃ g : GL (Fin (ringChar F * m)) F, g.valᵀ * g.val = H) ↔
+              (∃ h : GL (Fin m) F, h.valᵀ * h.val = φᵀ * H * φ)) ∧
+            ((∀ x : Fin (ringChar F * m) → F, x ⬝ᵥ (H *ᵥ x) = 0) ↔
+              (∀ y : Fin m → F, y ⬝ᵥ ((φᵀ * H * φ) *ᵥ y) = 0))))) :=
+  Proofs.weyl_canonical_reduction F
+
+/-- Lemma 25 (Hermitian decomposition and skew-Hermitian bijection): over a
+field `K` with `q ^ 2` elements, there exist `e ∈ K` with `e ^ q ≠ e` and
+`θ ∈ Kˣ` with `θ ^ q = -θ` (with `θ = 1` valid when `ringChar K = 2`); for
+every such `e` and every `A ∈ M_m(K)`, `A` decomposes uniquely as
+`A = H + e • K'` with `H^* = H` and `K'^* = K'`, explicitly
+`K' = (e - e ^ q)⁻¹ • (A - A^*)` and `H = A - e • K'`, satisfying
+`A A^* - A^* A = (e ^ q - e) • (H K' - K' H)`; for every such `θ`,
+`(H, K') ↦ (θ • H, θ • K')` bijects commuting Hermitian pairs onto commuting
+pairs in `u_m(q)`; in particular, `νU_m(q) = C^U_m(q)`. -/
+theorem herm_decomp_and_skew_bijection (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) (m : ℕ) :
+    (∃ e : K, e ^ q ≠ e) ∧
+    (∃ θ : K, θ ≠ 0 ∧ θ ^ q = -θ) ∧
+    (ringChar K = 2 → (1 : K) ≠ 0 ∧ (1 : K) ^ q = -(1 : K)) ∧
+    (∀ e : K, e ^ q ≠ e → ∀ A : Matrix (Fin m) (Fin m) K,
+      let K' := (e - e ^ q)⁻¹ • (A - frobStar q A)
+      let H := A - e • K'
+      frobStar q H = H ∧ frobStar q K' = K' ∧ A = H + e • K' ∧
+      (∀ H' K'' : Matrix (Fin m) (Fin m) K,
+        frobStar q H' = H' → frobStar q K'' = K'' → A = H' + e • K'' →
+        H' = H ∧ K'' = K') ∧
+      A * frobStar q A - frobStar q A * A = (e ^ q - e) • (H * K' - K' * H)) ∧
+    (∀ θ : K, θ ≠ 0 → θ ^ q = -θ →
+      Set.BijOn
+        (fun HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K =>
+          (θ • HK.1, θ • HK.2))
+        {HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K |
+          frobStar q HK.1 = HK.1 ∧ frobStar q HK.2 = HK.2 ∧
+          HK.1 * HK.2 = HK.2 * HK.1}
+        {S : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K |
+          frobStar q S.1 = -S.1 ∧ frobStar q S.2 = -S.2 ∧
+          S.1 * S.2 = S.2 * S.1}) ∧
+    hermNormalCount K q m = skewCommutingCount K q m :=
+  ⟨Proofs.Herm.exists_pow_ne_self hq,
+    Proofs.Herm.exists_skew_scalar hq,
+    Proofs.Herm.one_skew_of_ringChar_eq_two q,
+    fun _ he A => Proofs.Herm.herm_decomp_explicit hq he A,
+    fun _ hθ0 hθ => Proofs.Herm.smul_bijOn_skew hq hθ0 hθ,
+    hermNormalCount_eq_skewCommutingCount K q hq m⟩
 
 end WeylTransferFiniteFields

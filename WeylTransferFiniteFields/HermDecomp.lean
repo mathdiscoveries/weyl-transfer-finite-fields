@@ -265,6 +265,105 @@ def normalSkewEquiv (he : e ^ q ≠ e) :
 
 end Bijection
 
+/-! ## General-`θ` bijection and full decomposition (Lemma 25) -/
+
+section Lemma25
+
+/-- Some nonzero `θ : K` satisfies `θ ^ q = -θ`, e.g. `θ = e - e ^ q`. -/
+theorem exists_skew_scalar {K : Type} [Field K] [Fintype K] {q : ℕ}
+    (hq : Fintype.card K = q ^ 2) : ∃ θ : K, θ ≠ 0 ∧ θ ^ q = -θ := by
+  obtain ⟨e, he⟩ := exists_pow_ne_self hq
+  refine ⟨e - e ^ q, sub_ne_zero.2 (Ne.symm he), ?_⟩
+  rw [sub_pow_q' hq, pow_pow_q hq, neg_sub]
+
+/-- In characteristic `2`, `θ = 1` satisfies `θ ≠ 0` and `θ ^ q = -θ`. -/
+theorem one_skew_of_ringChar_eq_two {K : Type} [Field K] (q : ℕ)
+    (hp : ringChar K = 2) : (1 : K) ≠ 0 ∧ (1 : K) ^ q = -(1 : K) := by
+  refine ⟨one_ne_zero, ?_⟩
+  have h2 : (2 : K) = 0 := by
+    have : CharP K 2 := ringChar.of_eq hp
+    exact_mod_cast CharP.cast_eq_zero K 2
+  rw [one_pow, eq_neg_iff_add_eq_zero, one_add_one_eq_two]
+  exact h2
+
+/-- Explicit unique Hermitian decomposition `A = H + e • K'` with commutator
+formula `A A^* - A^* A = (e ^ q - e) • (H K' - K' H)`. -/
+theorem herm_decomp_explicit {K : Type} [Field K] [Fintype K] {q : ℕ}
+    (hq : Fintype.card K = q ^ 2) {m : ℕ} {e : K} (he : e ^ q ≠ e)
+    (A : Matrix (Fin m) (Fin m) K) :
+    let K' := (e - e ^ q)⁻¹ • (A - fstar q A)
+    let H := A - e • K'
+    fstar q H = H ∧ fstar q K' = K' ∧ A = H + e • K' ∧
+    (∀ H' K'' : Matrix (Fin m) (Fin m) K,
+      fstar q H' = H' → fstar q K'' = K'' → A = H' + e • K'' →
+      H' = H ∧ K'' = K') ∧
+    A * fstar q A - fstar q A * A = (e ^ q - e) • (H * K' - K' * H) := by
+  intro K' H
+  have hd : e - e ^ q ≠ 0 := sub_ne_zero.2 (Ne.symm he)
+  have hdK : (e - e ^ q) • K' = A - fstar q A := by
+    show (e - e ^ q) • ((e - e ^ q)⁻¹ • (A - fstar q A)) = A - fstar q A
+    rw [smul_smul, mul_inv_cancel₀ hd, one_smul]
+  have hKs : fstar q K' = K' := by
+    show fstar q ((e - e ^ q)⁻¹ • (A - fstar q A)) = (e - e ^ q)⁻¹ • (A - fstar q A)
+    rw [fstar_smul hq, fstar_sub hq, fstar_fstar hq,
+      inv_sub_pow_q hq, neg_smul, ← smul_neg, neg_sub]
+  have hAs : fstar q A = A - (e - e ^ q) • K' := by
+    rw [hdK, sub_sub_cancel]
+  have hHs : fstar q H = H := by
+    show fstar q (A - e • K') = A - e • K'
+    rw [fstar_sub hq, fstar_smul hq, hKs, hAs]
+    module
+  have hA : A = H + e • K' := by
+    show A = (A - e • K') + e • K'
+    abel
+  refine ⟨hHs, hKs, hA, ?_, ?_⟩
+  · intro H' K'' hH' hK'' hA'
+    exact herm_decomp_unique hq he hH' hK'' hHs hKs (hA'.symm.trans hA)
+  · have hcomm := normal_comm_herm hq e hHs hKs
+    rwa [← hA] at hcomm
+
+/-- For any nonzero `θ : K` with `θ ^ q = -θ`, `(H, K') ↦ (θ • H, θ • K')`
+bijects commuting Hermitian pairs onto commuting skew-Hermitian pairs. -/
+theorem smul_bijOn_skew {K : Type} [Field K] [Fintype K] {q : ℕ}
+    (hq : Fintype.card K = q ^ 2) {m : ℕ} {θ : K}
+    (hθ0 : θ ≠ 0) (hθ : θ ^ q = -θ) :
+    Set.BijOn
+      (fun HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K =>
+        (θ • HK.1, θ • HK.2))
+      {HK : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K |
+        fstar q HK.1 = HK.1 ∧ fstar q HK.2 = HK.2 ∧ HK.1 * HK.2 = HK.2 * HK.1}
+      {S : Matrix (Fin m) (Fin m) K × Matrix (Fin m) (Fin m) K |
+        fstar q S.1 = -S.1 ∧ fstar q S.2 = -S.2 ∧ S.1 * S.2 = S.2 * S.1} := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨H, K'⟩ ⟨hH, hK', hcomm⟩
+    refine ⟨?_, ?_, ?_⟩
+    · change fstar q (θ • H) = -(θ • H)
+      rw [fstar_smul hq, hθ, hH, neg_smul]
+    · change fstar q (θ • K') = -(θ • K')
+      rw [fstar_smul hq, hθ, hK', neg_smul]
+    · change (θ • H) * (θ • K') = (θ • K') * (θ • H)
+      rw [smul_mul_smul_comm, smul_mul_smul_comm, hcomm]
+  · rintro ⟨H₁, K₁⟩ _ ⟨H₂, K₂⟩ _ h
+    simp only [Prod.mk.injEq] at h
+    have hinj : ∀ {A B : Matrix (Fin m) (Fin m) K}, θ • A = θ • B → A = B := by
+      intro A B hAB
+      have h' := congrArg (fun M => θ⁻¹ • M) hAB
+      simpa only [smul_smul, inv_mul_cancel₀ hθ0, one_smul] using h'
+    exact Prod.ext (hinj h.1) (hinj h.2)
+  · rintro ⟨S₁, S₂⟩ ⟨hS₁, hS₂, hcomm⟩
+    have hθinv : (θ⁻¹) ^ q = -(θ⁻¹) := by rw [inv_pow, hθ, inv_neg]
+    refine ⟨(θ⁻¹ • S₁, θ⁻¹ • S₂), ⟨?_, ?_, ?_⟩, ?_⟩
+    · change fstar q (θ⁻¹ • S₁) = θ⁻¹ • S₁
+      rw [fstar_smul hq, hθinv, hS₁, neg_smul, smul_neg, neg_neg]
+    · change fstar q (θ⁻¹ • S₂) = θ⁻¹ • S₂
+      rw [fstar_smul hq, hθinv, hS₂, neg_smul, smul_neg, neg_neg]
+    · change (θ⁻¹ • S₁) * (θ⁻¹ • S₂) = (θ⁻¹ • S₂) * (θ⁻¹ • S₁)
+      rw [smul_mul_smul_comm, smul_mul_smul_comm, hcomm]
+    · change (θ • (θ⁻¹ • S₁), θ • (θ⁻¹ • S₂)) = (S₁, S₂)
+      simp only [smul_smul, mul_inv_cancel₀ hθ0, one_smul]
+
+end Lemma25
+
 /-! ## The count -/
 
 /-- Lemma (Hermitian decomposition and `u_m(q)` bijection): over a field
