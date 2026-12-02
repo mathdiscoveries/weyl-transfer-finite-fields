@@ -18,12 +18,12 @@ sources:
   - title: "Weyl Transfer Laws over Finite Fields: AB - BA = I Counts and Involution-Twisted Reductions"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+    id: "https://doi.org/10.5281/zenodo.24739395"
     type: paper
-    location: "https://mathdiscoveries.org/results/weyl-transfer-finite-fields"
+    location: "https://doi.org/10.5281/zenodo.24739395"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research preprint. All 20 compared theorems of WeylTransferFiniteFields (Theorems 1-6, Corollaries 7-12, the odd orthogonal group order |O_{2l+1}(q)| and Corollary 15 closed polynomials for T_p(q) and T_3(q), the canonical p-cycle reduction and form-class transfer Proposition 21, the explicit Hermitian decomposition and general-theta skew-Hermitian bijection Lemma 25 and Proposition 26, and the exact x = u^p biconditional generating-series reductions of Corollaries 13-14) are proved in pure-kernel Lean 4 (20 library modules plus verification and sanity modules; zero sorry in the proof library, zero native_decide, standard axioms only), covering 100% of self-contained claims. Only the two cited external Euler products (Feit-Fine 1960 and Fulman-Guralnick 2018 Theorem 3.7, not in Mathlib) remain outside Lean (documented in WeylTransferFiniteFields/BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research preprint. All 20 compared theorems of WeylTransferFiniteFields (Theorems 1-6, Corollaries 7-12, the odd orthogonal group order |O_{2l+1}(q)| and Corollary 15 closed polynomials for T_p(q) and T_3(q), the canonical p-cycle reduction and form-class transfer Proposition 21, the explicit Hermitian decomposition and general-theta skew-Hermitian bijection Lemma 25 and Proposition 26, and the exact x = u^p biconditional generating-series reductions of Corollaries 13-14) are proved in pure-kernel Lean 4 (20 library modules plus verification and sanity modules; zero sorry in the proof library, zero native_decide, standard axioms only), covering 100% of self-contained claims. Only the two cited external Euler products (Feit-Fine 1960 and Fulman-Guralnick 2018 Theorem 3.7, not in Mathlib) remain outside Lean (documented in WeylTransferFiniteFields/BARRIERS.md). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/weyl-transfer-finite-fields."
   - title: "Matrices satisfying AB - BA = I"
     authors:
       - "Henry Heatherly"
