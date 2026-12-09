@@ -13,6 +13,7 @@ public import Mathlib
 
 Statements of Theorems 1–6, Corollaries 7–15, the odd orthogonal group order,
 the canonical `p`-cycle reduction and form-class transfer (Proposition 21),
+the coefficient transfer for the three normalized series (Proposition 23),
 and the Hermitian decomposition and skew-Hermitian bijection (Lemma 25 and
 Proposition 26) of the companion paper *Weyl Transfer Laws over Finite Fields:
 AB - BA = I Counts and Involution-Twisted Reductions*, stated over an arbitrary
@@ -36,7 +37,9 @@ Conventions.
   products `∏_{i ∈ s} f i` converges to the coefficient of `S` along the
   finite index sets `s`. Corollaries 13–14 are stated as the exact biconditional
   reduction `x = u ^ p` to the cited Feit–Fine and Fulman–Guralnick products;
-  those two external products are not formalized.
+  those two external products are not formalized. Proposition 23 is stated
+  both coefficientwise and as `S = PowerSeries.expand p T` (substitution
+  `x = u ^ p`) for the ordinary, transpose and Hermitian series.
 
 Generated and checked by AI systems.
 -/
@@ -311,6 +314,77 @@ noncomputable def fulmanGuralnickFactor (q : ℕ) (ij : ℕ × ℕ) :
     PowerSeries ℝ :=
   (1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *
     PowerSeries.X ^ (ij.1 + 1))⁻¹
+
+/-- `∑_n T_n(q) uⁿ / |O_n(q)|`. -/
+noncomputable def transposeSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun n =>
+    (transposeWeylCount F n : ℝ) / (orthogonalCount F n : ℝ)
+
+/-- `∑_m ν_m(q) xᵐ / |O_m(q)|`. -/
+noncomputable def transposeNormalSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun m =>
+    (transposeNormalCount F m : ℝ) / (orthogonalCount F m : ℝ)
+
+/-! ## Proposition 23 (Coefficient transfer for the normalized series) -/
+
+/-- Proposition 23 (Ordinary coefficients):
+`W_n / |GL_n| = [p ∣ n] · C_{n/p} / |GL_{n/p}|`. -/
+theorem weyl_series_coeff (F : Type) [Field F] [Fintype F] [DecidableEq F]
+    (n : ℕ) :
+    (weylCount F n : ℝ) / Fintype.card (GL (Fin n) F) =
+      if ringChar F ∣ n then
+        (commutingCount F (n / ringChar F) : ℝ) /
+          Fintype.card (GL (Fin (n / ringChar F)) F)
+      else 0 := by
+  sorry
+
+/-- Proposition 23 (Transpose coefficients):
+`T_n / |O_n| = [p ∣ n] · ν_{n/p} / |O_{n/p}|`. -/
+theorem transpose_series_coeff (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] (n : ℕ) :
+    (transposeWeylCount F n : ℝ) / orthogonalCount F n =
+      if ringChar F ∣ n then
+        (transposeNormalCount F (n / ringChar F) : ℝ) /
+          orthogonalCount F (n / ringChar F)
+      else 0 := by
+  sorry
+
+/-- Proposition 23 (Hermitian coefficients): over a field with `q ^ 2`
+elements, `H_n / |U_n| = [p ∣ n] · νU_{n/p} / |U_{n/p}|`. -/
+theorem herm_series_coeff (K : Type) [Field K] [Fintype K] [DecidableEq K]
+    (q : ℕ) (hq : Fintype.card K = q ^ 2) (n : ℕ) :
+    (hermWeylCount K q n : ℝ) / unitaryCount K q n =
+      if ringChar K ∣ n then
+        (hermNormalCount K q (n / ringChar K) : ℝ) /
+          unitaryCount K q (n / ringChar K)
+      else 0 := by
+  sorry
+
+/-- Proposition 23 (Ordinary series): `∑ W_n uⁿ / |GL_n|` is
+`∑ C_m xᵐ / |GL_m|` at `x = u ^ p`. -/
+theorem weylSeries_eq_expand (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    weylSeries F = PowerSeries.expand (ringChar F)
+      (CharP.ringChar_ne_zero_of_finite F) (commutingSeries F) := by
+  sorry
+
+/-- Proposition 23 (Transpose series): `∑ T_n uⁿ / |O_n|` is
+`∑ ν_m xᵐ / |O_m|` at `x = u ^ p`. -/
+theorem transposeSeries_eq_expand (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    transposeSeries F = PowerSeries.expand (ringChar F)
+      (CharP.ringChar_ne_zero_of_finite F) (transposeNormalSeries F) := by
+  sorry
+
+/-- Proposition 23 (Hermitian series): over a field with `q ^ 2` elements,
+`∑ H_n uⁿ / |U_n|` is `∑ C^U_m xᵐ / |U_m|` at `x = u ^ p`. -/
+theorem hermSeries_eq_expand (K : Type) [Field K] [Fintype K]
+    [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) :
+    hermSeries K q = PowerSeries.expand (ringChar K)
+      (CharP.ringChar_ne_zero_of_finite K) (skewCommutingSeries K q) := by
+  sorry
 
 /-- Corollary 13 (Ordinary series transfer): the product expansion
 `∑_n W_n(q) uⁿ / |GL_n(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) u ^ (p i))⁻¹`

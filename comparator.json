@@ -21,7 +21,13 @@
     "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
     "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
     "WeylTransferFiniteFields.weyl_canonical_reduction",
-    "WeylTransferFiniteFields.herm_decomp_and_skew_bijection"
+    "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+    "WeylTransferFiniteFields.weyl_series_coeff",
+    "WeylTransferFiniteFields.transpose_series_coeff",
+    "WeylTransferFiniteFields.herm_series_coeff",
+    "WeylTransferFiniteFields.weylSeries_eq_expand",
+    "WeylTransferFiniteFields.transposeSeries_eq_expand",
+    "WeylTransferFiniteFields.hermSeries_eq_expand"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -18,11 +18,12 @@ public import WeylTransferFiniteFields.Reduction
 @[expose] public section
 
 /-!
-# Weyl transfer over finite fields: the counts and the twenty theorems
+# Weyl transfer over finite fields: the counts and the compared theorems
 
-The counts, generating series and twenty compared theorems of `Challenge.lean`
+The counts, generating series and 26 compared theorems of `Challenge.lean`
 (Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, Proposition 21
-canonical `p`-cycle reduction and form transfer, and Lemma 25 / Proposition 26
+canonical `p`-cycle reduction and form transfer, Proposition 23 coefficient
+transfer for the three normalized series, and Lemma 25 / Proposition 26
 Hermitian decomposition and skew-Hermitian bijection), with the same statements,
 proved from the library modules:
 
@@ -499,10 +500,26 @@ noncomputable def fulmanGuralnickFactor (q : ℕ) (ij : ℕ × ℕ) :
   (1 - PowerSeries.C ((-1 : ℝ) ^ ij.2 * (q : ℝ) ^ ((1 : ℤ) - ij.2)) *
     PowerSeries.X ^ (ij.1 + 1))⁻¹
 
+/-- `∑_n T_n(q) uⁿ / |O_n(q)|`. -/
+noncomputable def transposeSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun n =>
+    (transposeWeylCount F n : ℝ) / (orthogonalCount F n : ℝ)
+
+/-- `∑_m ν_m(q) xᵐ / |O_m(q)|`. -/
+noncomputable def transposeNormalSeries (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries ℝ :=
+  PowerSeries.mk fun m =>
+    (transposeNormalCount F m : ℝ) / (orthogonalCount F m : ℝ)
+
+/-! ## Proposition 23 as power series: substitution `x = u ^ p` -/
+
+/-- Proposition 23 (ordinary series): `∑ W_n uⁿ / |GL_n|` is
+`∑ C_m xᵐ / |GL_m|` at `x = u ^ p`. -/
 theorem weylSeries_eq_expand (F : Type) [Field F] [Fintype F]
     [DecidableEq F] :
     weylSeries F = PowerSeries.expand (ringChar F)
-      (ringChar_ne_zero_of_fintype F) (commutingSeries F) := by
+      (CharP.ringChar_ne_zero_of_finite F) (commutingSeries F) := by
   ext n
   simp only [weylSeries, commutingSeries, PowerSeries.coeff_mk,
     PowerSeries.coeff_expand]
@@ -510,14 +527,16 @@ theorem weylSeries_eq_expand (F : Type) [Field F] [Fintype F]
 
 theorem weylFactor_eq_expand (F : Type) [Field F] [Fintype F] (ij : ℕ × ℕ) :
     weylFactor F ij = PowerSeries.expand (ringChar F)
-      (ringChar_ne_zero_of_fintype F) (feitFineFactor F ij) := by
+      (CharP.ringChar_ne_zero_of_finite F) (feitFineFactor F ij) := by
   unfold weylFactor feitFineFactor
   rw [Proofs.Series.expand_factor]
 
+/-- Proposition 23 (Hermitian series): over a field with `q ^ 2` elements,
+`∑ H_n uⁿ / |U_n|` is `∑ C^U_m xᵐ / |U_m|` at `x = u ^ p`. -/
 theorem hermSeries_eq_expand (K : Type) [Field K] [Fintype K]
     [DecidableEq K] (q : ℕ) (hq : Fintype.card K = q ^ 2) :
     hermSeries K q = PowerSeries.expand (ringChar K)
-      (ringChar_ne_zero_of_fintype K) (skewCommutingSeries K q) := by
+      (CharP.ringChar_ne_zero_of_finite K) (skewCommutingSeries K q) := by
   ext n
   simp only [hermSeries, skewCommutingSeries, PowerSeries.coeff_mk,
     PowerSeries.coeff_expand]
@@ -527,9 +546,20 @@ theorem hermSeries_eq_expand (K : Type) [Field K] [Fintype K]
 theorem hermFactor_eq_expand (K : Type) [Field K] [Fintype K] (q : ℕ)
     (ij : ℕ × ℕ) :
     hermFactor K q ij = PowerSeries.expand (ringChar K)
-      (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q ij) := by
+      (CharP.ringChar_ne_zero_of_finite K) (fulmanGuralnickFactor q ij) := by
   unfold hermFactor fulmanGuralnickFactor
   rw [Proofs.Series.expand_factor]
+
+/-- Proposition 23 (transpose series): `∑ T_n uⁿ / |O_n|` is
+`∑ ν_m xᵐ / |O_m|` at `x = u ^ p`. -/
+theorem transposeSeries_eq_expand (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    transposeSeries F = PowerSeries.expand (ringChar F)
+      (CharP.ringChar_ne_zero_of_finite F) (transposeNormalSeries F) := by
+  ext n
+  simp only [transposeSeries, transposeNormalSeries, PowerSeries.coeff_mk,
+    PowerSeries.coeff_expand]
+  exact transpose_series_coeff F n
 
 /-! ## Corollaries 13–14 (generating series under `x = u ^ p`) -/
 
@@ -543,12 +573,13 @@ theorem weylSeries_isProdExpansion_iff (F : Type) [Field F] [Fintype F]
     IsProdExpansion (weylFactor F) (weylSeries F) ↔
       IsProdExpansion (feitFineFactor F) (commutingSeries F) := by
   have hf : weylFactor F = fun ij => PowerSeries.expand (ringChar F)
-      (ringChar_ne_zero_of_fintype F) (feitFineFactor F ij) :=
+      (CharP.ringChar_ne_zero_of_finite F) (feitFineFactor F ij) :=
     funext (weylFactor_eq_expand F)
   rw [hf, weylSeries_eq_expand F]
   unfold IsProdExpansion
   exact Proofs.Series.tendsto_expand_iff (ringChar F)
-    (ringChar_ne_zero_of_fintype F) (feitFineFactor F) (commutingSeries F)
+    (CharP.ringChar_ne_zero_of_finite F) (feitFineFactor F)
+    (commutingSeries F)
 
 /-- Corollary 14 (Hermitian series transfer): over a field with `q ^ 2`
 elements, the product expansion
@@ -562,12 +593,12 @@ theorem hermSeries_isProdExpansion_iff (K : Type) [Field K] [Fintype K]
     IsProdExpansion (hermFactor K q) (hermSeries K q) ↔
       IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q) := by
   have hf : hermFactor K q = fun ij => PowerSeries.expand (ringChar K)
-      (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q ij) :=
+      (CharP.ringChar_ne_zero_of_finite K) (fulmanGuralnickFactor q ij) :=
     funext (hermFactor_eq_expand K q)
   rw [hf, hermSeries_eq_expand K q hq]
   unfold IsProdExpansion
   exact Proofs.Series.tendsto_expand_iff (ringChar K)
-    (ringChar_ne_zero_of_fintype K) (fulmanGuralnickFactor q)
+    (CharP.ringChar_ne_zero_of_finite K) (fulmanGuralnickFactor q)
     (skewCommutingSeries K q)
 
 /-! ## The two cited products, as atomic external hypotheses -/

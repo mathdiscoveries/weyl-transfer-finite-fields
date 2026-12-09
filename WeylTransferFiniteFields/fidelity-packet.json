@@ -126,6 +126,26 @@
       "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] (m : ℕ) =>\n  Fintype.card { X : Matrix (Fin m) (Fin m) F // X * X.transpose = X.transpose * X }"
     },
     {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.transposeNormalSeries",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (m : ℕ) =>\n    ↑(WeylTransferFiniteFields.transposeNormalCount F m) / ↑(WeylTransferFiniteFields.orthogonalCount F m)",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (m : ℕ) =>\n    (↑(WeylTransferFiniteFields.transposeNormalCount F m) : ℝ) / (↑(WeylTransferFiniteFields.orthogonalCount F m) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "WeylTransferFiniteFields.transposeSeries",
+      "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → PowerSeries ℝ",
+      "value": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (n : ℕ) =>\n    ↑(WeylTransferFiniteFields.transposeWeylCount F n) / ↑(WeylTransferFiniteFields.orthogonalCount F n)",
+      "value_typed": "fun (F : Type) [Field F] [Fintype F] [DecidableEq F] =>\n  PowerSeries.mk fun (n : ℕ) =>\n    (↑(WeylTransferFiniteFields.transposeWeylCount F n) : ℝ) / (↑(WeylTransferFiniteFields.orthogonalCount F n) : ℝ)"
+    },
+    {
       "kind": "def",
       "name": "WeylTransferFiniteFields.transposeWeylCount",
       "type": "(F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → ℕ → ℕ",
@@ -224,9 +244,43 @@
       "kind": "division_operator"
     },
     {
+      "declaration": "WeylTransferFiniteFields.herm_series_coeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "WeylTransferFiniteFields.skewCommutingSeries",
       "details": [
         "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.transposeNormalSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.transposeSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.transpose_series_coeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
         "HDiv.hDiv at Real"
       ],
       "kind": "division_operator"
@@ -246,9 +300,18 @@
         "HDiv.hDiv at Real"
       ],
       "kind": "division_operator"
+    },
+    {
+      "declaration": "WeylTransferFiniteFields.weyl_series_coeff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
@@ -256,6 +319,12 @@
       "name": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
       "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m",
       "statement_sha256": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c"
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermSeries_eq_expand",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → WeylTransferFiniteFields.hermSeries K q = (PowerSeries.expand (ringChar K) ⋯) (WeylTransferFiniteFields.skewCommutingSeries K q)",
+      "statement_sha256": "acee31015850bcd7037ea1d1cf2f8dcedc83c8529f25d45ffe4773c09209fa03",
+      "statement_typed": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → WeylTransferFiniteFields.hermSeries K q = (PowerSeries.expand (ringChar K) ⋯ : PowerSeries ℝ → PowerSeries ℝ) (WeylTransferFiniteFields.skewCommutingSeries K q)"
     },
     {
       "name": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
@@ -293,12 +362,27 @@
     },
     {
       "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "WeylTransferFiniteFields.herm_series_coeff",
+      "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (n : ℕ), ↑(WeylTransferFiniteFields.hermWeylCount K q n) / ↑(WeylTransferFiniteFields.unitaryCount K q n) = if ringChar K ∣ n then ↑(WeylTransferFiniteFields.hermNormalCount K q (n / ringChar K)) / ↑(WeylTransferFiniteFields.unitaryCount K q (n / ringChar K)) else 0",
+      "statement_sha256": "2773a8212684e93ba2f5ca785fee5d93e92aa2b8b37de3d4100934e465b055ce",
+      "statement_typed": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (n : ℕ), (↑(WeylTransferFiniteFields.hermWeylCount K q n) : ℝ) / (↑(WeylTransferFiniteFields.unitaryCount K q n) : ℝ) = if ringChar K ∣ n then (↑(WeylTransferFiniteFields.hermNormalCount K q (n / ringChar K)) : ℝ) / (↑(WeylTransferFiniteFields.unitaryCount K q (n / ringChar K)) : ℝ) else 0"
+    },
+    {
+      "cast_targets": [
         "Nat.cast : ℕ → ℤ"
       ],
       "name": "WeylTransferFiniteFields.orthogonalCount_odd",
       "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → ∀ (l : ℕ), ↑(WeylTransferFiniteFields.orthogonalCount F (2 * l + 1)) = 2 * ↑(Fintype.card F) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, (↑(Fintype.card F) ^ (2 * i) - 1)",
       "statement_sha256": "a3191f9ec5e955baa34923da64d7c12b73ac680d14dcdd1127085736395e0f22",
       "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F ≠ 2 → ∀ (l : ℕ), (↑(WeylTransferFiniteFields.orthogonalCount F (2 * l + 1)) : ℤ) = 2 * (↑(Fintype.card F) : ℤ) ^ l ^ 2 * ∏ i ∈ Finset.Icc 1 l, ((↑(Fintype.card F) : ℤ) ^ (2 * i) - 1)"
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeSeries_eq_expand",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.transposeSeries F = (PowerSeries.expand (ringChar F) ⋯) (WeylTransferFiniteFields.transposeNormalSeries F)",
+      "statement_sha256": "f0999e8370931c039747ceb4a1939825495a8a33501938bd369e5717c520cd83",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.transposeSeries F = (PowerSeries.expand (ringChar F) ⋯ : PowerSeries ℝ → PowerSeries ℝ) (WeylTransferFiniteFields.transposeNormalSeries F)"
     },
     {
       "cast_targets": [
@@ -340,6 +424,15 @@
     },
     {
       "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "WeylTransferFiniteFields.transpose_series_coeff",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ↑(WeylTransferFiniteFields.transposeWeylCount F n) / ↑(WeylTransferFiniteFields.orthogonalCount F n) = if ringChar F ∣ n then ↑(WeylTransferFiniteFields.transposeNormalCount F (n / ringChar F)) / ↑(WeylTransferFiniteFields.orthogonalCount F (n / ringChar F)) else 0",
+      "statement_sha256": "addba49ca7cca6f6e12671e45b0ead4481b3c0a466e24c244f24c9c8bd65ce3d",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), (↑(WeylTransferFiniteFields.transposeWeylCount F n) : ℝ) / (↑(WeylTransferFiniteFields.orthogonalCount F n) : ℝ) = if ringChar F ∣ n then (↑(WeylTransferFiniteFields.transposeNormalCount F (n / ringChar F)) : ℝ) / (↑(WeylTransferFiniteFields.orthogonalCount F (n / ringChar F)) : ℝ) else 0"
+    },
+    {
+      "cast_targets": [
         "Nat.cast : ℕ → ℤ"
       ],
       "name": "WeylTransferFiniteFields.weylCount_char",
@@ -367,6 +460,12 @@
       "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], ringChar F = 2 → (↑(WeylTransferFiniteFields.weylCount F 2) : ℤ) = (↑(Fintype.card F) : ℤ) ^ 3 * ((↑(Fintype.card F) : ℤ) ^ 2 - 1)"
     },
     {
+      "name": "WeylTransferFiniteFields.weylSeries_eq_expand",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.weylSeries F = (PowerSeries.expand (ringChar F) ⋯) (WeylTransferFiniteFields.commutingSeries F)",
+      "statement_sha256": "84b70c0db7c926364d25a35424126caada4fa7d19752ca9f155cd2fc66885ac3",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.weylSeries F = (PowerSeries.expand (ringChar F) ⋯ : PowerSeries ℝ → PowerSeries ℝ) (WeylTransferFiniteFields.commutingSeries F)"
+    },
+    {
       "name": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
       "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
       "statement_sha256": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9"
@@ -376,6 +475,15 @@
       "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [DecidableEq F], (∀ (n : ℕ) (P Q : Matrix (Fin n) (Fin n) F), P * Q - Q * P = 1 → ringChar F ∣ n) ∧ ∀ (m : ℕ), ∃ (L : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), (∀ (P Q P' Q' : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (g : GL (Fin (ringChar F * m)) F), P' * ↑g = ↑g * P → Q' * ↑g = ↑g * Q → L P' Q' * ↑g = ↑g * L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → L P Q ^ ringChar F = L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P₁ Q₁ P₂ Q₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * ↑g = ↑g * P₁ ∧ Q₂ * ↑g = ↑g * Q₁) ↔ ∃ (h : GL (Fin m) F), C₂ * ↑h = ↑h * C₁ ∧ D₂ * ↑h = ↑h * D₁)) ∧ (∀ (C D : Matrix (Fin m) (Fin m) F), C * D = D * C → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q } ≃ { h : GL (Fin m) F // C * ↑h = ↑h * C ∧ D * ↑h = ↑h * D }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q }), ↑↑g * φ = φ * ↑↑(res g)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q }), ↑g₁ * ↑g₂ = ↑g₃ → ↑(res g₁) * ↑(res g₂) = ↑(res g₃)) ∧ (∀ (σ : F →+* F), (∀ (x : F), σ (σ x) = x) → (∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ WeylTransferFiniteFields.IsAdjointForm σ C D ((φ.map ⇑σ).transpose * H * φ)) ∧ (∀ (P₁ Q₁ H₁ P₂ Q₂ H₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₁ Q₁ H₁ → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₂ Q₂ H₂ → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * ↑g = ↑g * P₁ ∧ Q₂ * ↑g = ↑g * Q₁ ∧ ((↑g).map ⇑σ).transpose * H₂ * ↑g = H₁) ↔ ∃ (h : GL (Fin m) F), C₂ * ↑h = ↑h * C₁ ∧ D₂ * ↑h = ↑h * D₁ ∧ ((↑h).map ⇑σ).transpose * ((φ₂.map ⇑σ).transpose * H₂ * φ₂) * ↑h = (φ₁.map ⇑σ).transpose * H₁ * φ₁)) ∧ (∀ (C D H_W : Matrix (Fin m) (Fin m) F), C * D = D * C → WeylTransferFiniteFields.IsAdjointForm σ C D H_W → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsAdjointForm σ P Q H ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ (φ.map ⇑σ).transpose * H * φ = H_W) ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H } ≃ { h : GL (Fin m) F // C * ↑h = ↑h * C ∧ D * ↑h = ↑h * D ∧ ((↑h).map ⇑σ).transpose * ((φ.map ⇑σ).transpose * H * φ) * ↑h = (φ.map ⇑σ).transpose * H * φ }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H }), ↑↑g * φ = φ * ↑↑(res g)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * ↑g = ↑g * P ∧ Q * ↑g = ↑g * Q ∧ ((↑g).map ⇑σ).transpose * H * ↑g = H }), ↑g₁ * ↑g₂ = ↑g₃ → ↑(res g₁) * ↑(res g₂) = ↑(res g₃)) ∧ (∀ (q : ℕ), Fintype.card F = q ^ 2 → (∃ (σ : F →+* F), (∀ (x : F), σ x = x ^ q) ∧ ∀ (x : F), σ (σ x) = x) ∧ ∀ (r : ℕ) (H : Matrix (Fin r) (Fin r) F), WeylTransferFiniteFields.frobStar q H = H → H.det ≠ 0 → ∃ (g : GL (Fin r) F), WeylTransferFiniteFields.frobStar q ↑g * ↑g = H) ∧ (ringChar F ≠ 2 → WeylTransferFiniteFields.weylTwistDelta F ≠ 0 ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g).transpose * ↑g = H) ↔ ∃ (h : GL (Fin m) F), (↑h).transpose * WeylTransferFiniteFields.weylTwistDelta F • 1 * ↑h = φ.transpose * H * φ)) ∧ (ringChar F = 2 → ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g).transpose * ↑g = H) ↔ ∃ (h : GL (Fin m) F), (↑h).transpose * ↑h = φ.transpose * H * φ) ∧ ((∀ (x : Fin (ringChar F * m) → F), x ⬝ᵥ H.mulVec x = 0) ↔ ∀ (y : Fin m → F), y ⬝ᵥ (φ.transpose * H * φ).mulVec y = 0))",
       "statement_sha256": "c147afcc89493583eb569681efdc5c7afe612ab5555a96db58603fb3a30293b1",
       "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [DecidableEq F], (∀ (n : ℕ) (P Q : Matrix (Fin n) (Fin n) F), P * Q - Q * P = 1 → ringChar F ∣ n) ∧ ∀ (m : ℕ), ∃ (L : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F → Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), (∀ (P Q P' Q' : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (g : GL (Fin (ringChar F * m)) F), P' * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P → Q' * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q → L P' Q' * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → L P Q ^ ringChar F = L P Q) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P₁ Q₁ P₂ Q₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P₁ ∧ Q₂ * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q₁) ↔ ∃ (h : GL (Fin m) F), C₂ * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C₁ ∧ D₂ * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D₁)) ∧ (∀ (C D : Matrix (Fin m) (Fin m) F), C * D = D * C → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D) ∧ (∀ (P Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q } ≃ { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q }), (↑(↑g : GL (Fin (ringChar F * m)) F) : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * φ = φ * (↑(↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D }) g) : GL (Fin m) F) : Matrix (Fin m) (Fin m) F)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q }), (↑g₁ : GL (Fin (ringChar F * m)) F) * (↑g₂ : GL (Fin (ringChar F * m)) F) = (↑g₃ : GL (Fin (ringChar F * m)) F) → (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D }) g₁) : GL (Fin m) F) * (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D }) g₂) : GL (Fin m) F) = (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D }) g₃) : GL (Fin m) F)) ∧ (∀ (σ : F →+* F), (∀ (x : F), (σ : F → F) ((σ : F → F) x) = x) → (∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → ∃ (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C : Matrix (Fin m) (Fin m) F) (D : Matrix (Fin m) (Fin m) F), WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ C * D = D * C ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ WeylTransferFiniteFields.IsAdjointForm σ C D ((φ.map (⇑σ : F → F)).transpose * H * φ)) ∧ (∀ (P₁ Q₁ H₁ P₂ Q₂ H₂ : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ₁ φ₂ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C₁ D₁ C₂ D₂ : Matrix (Fin m) (Fin m) F), P₁ * Q₁ - Q₁ * P₁ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₁ Q₁ H₁ → P₂ * Q₂ - Q₂ * P₂ = 1 → WeylTransferFiniteFields.IsAdjointForm σ P₂ Q₂ H₂ → WeylTransferFiniteFields.IsKerFrame (L P₁ Q₁) φ₁ → WeylTransferFiniteFields.IsKerFrame (L P₂ Q₂) φ₂ → P₁ ^ ringChar F * φ₁ = φ₁ * C₁ → Q₁ ^ ringChar F * φ₁ = φ₁ * D₁ → P₂ ^ ringChar F * φ₂ = φ₂ * C₂ → Q₂ ^ ringChar F * φ₂ = φ₂ * D₂ → ((∃ (g : GL (Fin (ringChar F * m)) F), P₂ * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P₁ ∧ Q₂ * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q₁ ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H₂ * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H₁) ↔ ∃ (h : GL (Fin m) F), C₂ * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C₁ ∧ D₂ * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D₁ ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ₂.map (⇑σ : F → F)).transpose * H₂ * φ₂) * (↑h : Matrix (Fin m) (Fin m) F) = (φ₁.map (⇑σ : F → F)).transpose * H₁ * φ₁)) ∧ (∀ (C D H_W : Matrix (Fin m) (Fin m) F), C * D = D * C → WeylTransferFiniteFields.IsAdjointForm σ C D H_W → ∃ (P : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (Q : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F), P * Q - Q * P = 1 ∧ WeylTransferFiniteFields.IsAdjointForm σ P Q H ∧ WeylTransferFiniteFields.IsKerFrame (L P Q) φ ∧ P ^ ringChar F * φ = φ * C ∧ Q ^ ringChar F * φ = φ * D ∧ (φ.map (⇑σ : F → F)).transpose * H * φ = H_W) ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm σ P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ∃ (res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H } ≃ { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ.map (⇑σ : F → F)).transpose * H * φ) * (↑h : Matrix (Fin m) (Fin m) F) = (φ.map (⇑σ : F → F)).transpose * H * φ }), (∀ (g : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H }), (↑(↑g : GL (Fin (ringChar F * m)) F) : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * φ = φ * (↑(↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ.map (⇑σ : F → F)).transpose * H * φ) * (↑h : Matrix (Fin m) (Fin m) F) = (φ.map (⇑σ : F → F)).transpose * H * φ }) g) : GL (Fin m) F) : Matrix (Fin m) (Fin m) F)) ∧ ∀ (g₁ g₂ g₃ : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H }), (↑g₁ : GL (Fin (ringChar F * m)) F) * (↑g₂ : GL (Fin (ringChar F * m)) F) = (↑g₃ : GL (Fin (ringChar F * m)) F) → (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ.map (⇑σ : F → F)).transpose * H * φ) * (↑h : Matrix (Fin m) (Fin m) F) = (φ.map (⇑σ : F → F)).transpose * H * φ }) g₁) : GL (Fin m) F) * (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ.map (⇑σ : F → F)).transpose * H * φ) * (↑h : Matrix (Fin m) (Fin m) F) = (φ.map (⇑σ : F → F)).transpose * H * φ }) g₂) : GL (Fin m) F) = (↑((res : { g : GL (Fin (ringChar F * m)) F // P * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * P ∧ Q * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) * Q ∧ ((↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).map (⇑σ : F → F)).transpose * H * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H } → { h : GL (Fin m) F // C * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * C ∧ D * (↑h : Matrix (Fin m) (Fin m) F) = (↑h : Matrix (Fin m) (Fin m) F) * D ∧ ((↑h : Matrix (Fin m) (Fin m) F).map (⇑σ : F → F)).transpose * ((φ.map (⇑σ : F → F)).transpose * H * φ) * (↑h : Matrix (Fin m) (Fin m) F) = (φ.map (⇑σ : F → F)).transpose * H * φ }) g₃) : GL (Fin m) F)) ∧ (∀ (q : ℕ), Fintype.card F = q ^ 2 → (∃ (σ : F →+* F), (∀ (x : F), (σ : F → F) x = x ^ q) ∧ ∀ (x : F), (σ : F → F) ((σ : F → F) x) = x) ∧ ∀ (r : ℕ) (H : Matrix (Fin r) (Fin r) F), WeylTransferFiniteFields.frobStar q H = H → H.det ≠ 0 → ∃ (g : GL (Fin r) F), WeylTransferFiniteFields.frobStar q (↑g : Matrix (Fin r) (Fin r) F) * (↑g : Matrix (Fin r) (Fin r) F) = H) ∧ (ringChar F ≠ 2 → WeylTransferFiniteFields.weylTwistDelta F ≠ 0 ∧ ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).transpose * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H) ↔ ∃ (h : GL (Fin m) F), (↑h : Matrix (Fin m) (Fin m) F).transpose * WeylTransferFiniteFields.weylTwistDelta F • 1 * (↑h : Matrix (Fin m) (Fin m) F) = φ.transpose * H * φ)) ∧ (ringChar F = 2 → ∀ (P Q H : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) (φ : Matrix (Fin (ringChar F * m)) (Fin m) F) (C D : Matrix (Fin m) (Fin m) F), P * Q - Q * P = 1 → WeylTransferFiniteFields.IsAdjointForm (RingHom.id F) P Q H → WeylTransferFiniteFields.IsKerFrame (L P Q) φ → P ^ ringChar F * φ = φ * C → Q ^ ringChar F * φ = φ * D → ((∃ (g : GL (Fin (ringChar F * m)) F), (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F).transpose * (↑g : Matrix (Fin (ringChar F * m)) (Fin (ringChar F * m)) F) = H) ↔ ∃ (h : GL (Fin m) F), (↑h : Matrix (Fin m) (Fin m) F).transpose * (↑h : Matrix (Fin m) (Fin m) F) = φ.transpose * H * φ) ∧ ((∀ (x : Fin (ringChar F * m) → F), x ⬝ᵥ H.mulVec x = 0) ↔ ∀ (y : Fin m → F), y ⬝ᵥ (φ.transpose * H * φ).mulVec y = 0))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "WeylTransferFiniteFields.weyl_series_coeff",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), ↑(WeylTransferFiniteFields.weylCount F n) / ↑(Fintype.card (GL (Fin n) F)) = if ringChar F ∣ n then ↑(WeylTransferFiniteFields.commutingCount F (n / ringChar F)) / ↑(Fintype.card (GL (Fin (n / ringChar F)) F)) else 0",
+      "statement_sha256": "b3f8b6a12e533e7674d49031d81c5092dd67081748f1fa58c4cb77bc41b5bd73",
+      "statement_typed": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] (n : ℕ), (↑(WeylTransferFiniteFields.weylCount F n) : ℝ) / (↑(Fintype.card (GL (Fin n) F)) : ℝ) = if ringChar F ∣ n then (↑(WeylTransferFiniteFields.commutingCount F (n / ringChar F)) : ℝ) / (↑(Fintype.card (GL (Fin (n / ringChar F)) F)) : ℝ) else 0"
     }
   ]
 }

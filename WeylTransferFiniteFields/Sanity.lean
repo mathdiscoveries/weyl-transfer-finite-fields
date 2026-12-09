@@ -168,6 +168,38 @@ theorem herm_decomp_and_skew_bijection_nonvacuous :
     by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
     1, trivial⟩
 
+theorem weyl_series_coeff_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F,
+      ∃ _ : ℕ, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, 2, trivial⟩
+
+theorem transpose_series_coeff_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F,
+      ∃ _ : ℕ, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, 2, trivial⟩
+
+theorem herm_series_coeff_nonvacuous :
+    ∃ K : Type, ∃ _ : Field K, ∃ _ : Fintype K, ∃ _ : DecidableEq K,
+      ∃ q : ℕ, ∃ _ : Fintype.card K = q ^ 2, ∃ _ : ℕ, True :=
+  ⟨GaloisField 2 2, inferInstance, Fintype.ofFinite _, Classical.decEq _, 2,
+    by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
+    2, trivial⟩
+
+theorem weylSeries_eq_expand_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, trivial⟩
+
+theorem transposeSeries_eq_expand_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, trivial⟩
+
+theorem hermSeries_eq_expand_nonvacuous :
+    ∃ K : Type, ∃ _ : Field K, ∃ _ : Fintype K, ∃ _ : DecidableEq K,
+      ∃ q : ℕ, ∃ _ : Fintype.card K = q ^ 2, True :=
+  ⟨GaloisField 2 2, inferInstance, Fintype.ofFinite _, Classical.decEq _, 2,
+    by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
+    trivial⟩
+
 /-! ## `weylCount` -/
 
 /-- Ground truth: `(E₁₂, E₂₁)` solves `AB - BA = 1` over `F_2`, so
@@ -370,6 +402,42 @@ theorem commutingSeries_ne_zero (F : Type) [Field F] [Fintype F]
   rw [map_zero] at h1
   linarith [commutingSeries_coeff_one_pos F]
 
+/-! ## `transposeSeries` and `transposeNormalSeries` -/
+
+/-- Ground truth: every `1 × 1` matrix is normal, so the `u¹` coefficient
+of `∑ T_n uⁿ / |O_n|` is `0`. -/
+theorem transposeSeries_coeff_one (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : PowerSeries.coeff 1 (transposeSeries F) = 0 := by
+  have h0 : transposeWeylCount F 1 = 0 :=
+    Nat.eq_zero_of_not_pos (transposeWeylCount_one_not_pos F)
+  simp only [transposeSeries, PowerSeries.coeff_mk]
+  rw [h0]
+  simp
+
+/-- Ground truth: `ν_1 / |O_1| > 0`. -/
+theorem transposeNormalSeries_coeff_one_pos (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : 0 < PowerSeries.coeff 1 (transposeNormalSeries F) := by
+  simp only [transposeNormalSeries, PowerSeries.coeff_mk]
+  exact div_pos (Nat.cast_pos.mpr (transposeNormalCount_pos F 1))
+    (Nat.cast_pos.mpr (orthogonalCount_pos F 1))
+
+/-- Rejects the mutant that forgets the relation `AAᵀ - AᵀA = 1`: the two
+series differ at `u¹`. -/
+theorem transposeSeries_ne_transposeNormalSeries (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] : transposeSeries F ≠ transposeNormalSeries F := by
+  intro h
+  have h1 := congrArg (PowerSeries.coeff 1) h
+  rw [transposeSeries_coeff_one] at h1
+  linarith [transposeNormalSeries_coeff_one_pos F]
+
+/-- Rejects the zero mutant. -/
+theorem transposeNormalSeries_ne_zero (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : transposeNormalSeries F ≠ 0 := by
+  intro h
+  have h1 := congrArg (PowerSeries.coeff 1) h
+  rw [map_zero] at h1
+  linarith [transposeNormalSeries_coeff_one_pos F]
+
 /-! ## `hermSeries` and `skewCommutingSeries` -/
 
 /-- Ground truth: no `1 × 1` matrix has `AA^* - A^*A = 1`, so the `u¹`
@@ -536,5 +604,44 @@ theorem weylTwistDelta_zmod5_ne_one [Fact (Nat.Prime 5)] :
   have hdvd : ringChar (ZMod 5) ∣ 287 := (ringChar.spec (ZMod 5) 287).1 h287
   rw [ZMod.ringChar_zmod_n] at hdvd
   omega
+
+/-! ## Proposition 23 witness -/
+
+/-- Named non-vacuity witness for Proposition 23: at `n = p` (the divisible
+branch) each coefficient identity equates two positive reals, over `F_2` for
+the ordinary and transpose series and over `F_4` with `q = 2` for the
+Hermitian series, so none of the three holds only as `0 = 0`. -/
+theorem prop23_series_coeff_witness :
+    0 < (weylCount (ZMod 2) (ringChar (ZMod 2)) : ℝ) /
+        Fintype.card (GL (Fin (ringChar (ZMod 2))) (ZMod 2)) ∧
+      0 < (transposeWeylCount (ZMod 2) (ringChar (ZMod 2)) : ℝ) /
+        orthogonalCount (ZMod 2) (ringChar (ZMod 2)) ∧
+      ∃ K : Type, ∃ _ : Field K, ∃ _ : Fintype K, ∃ _ : DecidableEq K,
+        ∃ q : ℕ, Fintype.card K = q ^ 2 ∧
+          0 < (hermWeylCount K q (ringChar K) : ℝ) /
+            unitaryCount K q (ringChar K) := by
+  have herm : ∀ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K)
+      (q : ℕ), Fintype.card K = q ^ 2 →
+        Fintype.card K = q ^ 2 ∧
+          0 < (hermWeylCount K q (ringChar K) : ℝ) /
+            unitaryCount K q (ringChar K) := by
+    intro K _ _ _ q hq
+    refine ⟨hq, ?_⟩
+    rw [herm_series_coeff K q hq]
+    rw [if_pos (dvd_refl _)]
+    exact div_pos (Nat.cast_pos.mpr (hermNormalCount_pos K q _))
+      (Nat.cast_pos.mpr (unitaryCount_pos K q (q_pos_of_card K q hq) _))
+  refine ⟨?_, ?_, GaloisField 2 2, inferInstance, Fintype.ofFinite _,
+    Classical.decEq _, 2, ?_⟩
+  · rw [weyl_series_coeff]
+    rw [if_pos (dvd_refl _)]
+    exact div_pos (Nat.cast_pos.mpr (commutingCount_pos _ _))
+      (Nat.cast_pos.mpr (card_GL_pos _ _))
+  · rw [transpose_series_coeff]
+    rw [if_pos (dvd_refl _)]
+    exact div_pos (Nat.cast_pos.mpr (transposeNormalCount_pos _ _))
+      (Nat.cast_pos.mpr (orthogonalCount_pos _ _))
+  · exact herm _ _ _ _ 2
+      (by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num))
 
 end WeylTransferFiniteFields

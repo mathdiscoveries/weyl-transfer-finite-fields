@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "weyl_transfer_finite_fields",
+  "name": "WeylTransferFiniteFields",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

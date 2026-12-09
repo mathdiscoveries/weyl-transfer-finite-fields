@@ -1,12 +1,16 @@
 # Claims outside the Lean kernel, with their barriers
 
-Every compared theorem in `Challenge.lean` (all 20 theorems in `comparator.json`) is proved
+Every compared theorem in `Challenge.lean` (all 26 theorems in `comparator.json`) is proved
 in pure-kernel Lean 4 (`WeylTransferFiniteFields`, zero `sorry`, zero `native_decide`,
 standard axioms `{propext, Classical.choice, Quot.sound}` only), covering 100% of the
-self-contained claims in the companion paper. No compared theorem takes an unproved
+self-contained claims in the companion paper: 13 of its 15 main results and 15 of its 17
+abstract claims, with `439` declarations checked in `Verify.lean`. No compared theorem takes an unproved
 hypothesis. Two generating-series identities from the companion finding rest on external
 published Euler products that are not in Mathlib; each is reduced in Lean to an exact
-biconditional with its cited product and documented below.
+biconditional with its cited product and documented below; these two external Euler
+products (E1, E2 in the claims list of the companion archive,
+https://mathdiscoveries.org/results/weyl-transfer-finite-fields) are what the remaining 2 main results (the
+unconditional product identities of Corollaries 13 and 14) depend on.
 
 ## 1. Corollary 13 (`C'`): Feit–Fine generating-series product
 
@@ -73,12 +77,14 @@ biconditional with its cited product and documented below.
   and Proposition 26 (`hermNormalCount_eq_skewCommutingCount`):**
   Previously held in external certificate-tier supplement files outside the audited library.
   Now integrated directly into `WeylTransferFiniteFields` (`SeriesTransfer.lean`,
-  `HermDecomp.lean`, `Basic.lean`) and verified in `Verify.lean` with standard axioms only
-  (`hermNormalCount_eq_skewCommutingCount` is also compared in `Challenge.lean`).
+  `HermDecomp.lean`, `Basic.lean`) and verified in `Verify.lean` with standard axioms only.
+  All are compared in `Challenge.lean`: Proposition 23 coefficientwise for the ordinary,
+  transpose and Hermitian series and as `S = PowerSeries.expand p T`
+  (`weylSeries_eq_expand`, `transposeSeries_eq_expand`, `hermSeries_eq_expand`).
 - **Proposition 21 (`weyl_canonical_reduction`) and Lemma 25 (`herm_decomp_and_skew_bijection`):**
   Previously left as written proofs wrapping internal matrix-level helpers. Now exposed and
   proved unconditionally in `Challenge.lean`, `Basic.lean`, `Reduction.lean`, and
-  `HermDecomp.lean` (`20` compared theorems in `comparator.json`, `25` declarations in
+  `HermDecomp.lean` (`26` compared theorems in `comparator.json`, `439` declarations in
   `Verify.lean`), achieving 100% pure-kernel Lean 4 coverage of all self-contained claims
   (ordinary/symmetric/Hermitian canonical `p`-cycle reduction, automorphism group isomorphism,
   odd-`p` `δ`-twist and char-2 alternating form-class transfer, explicit unique Hermitian

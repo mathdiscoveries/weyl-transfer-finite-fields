@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "0c980904401cf7d8b9c2afcc9d6f42f67856603f5880b70528a14929dd845b66",
+      "source_lines": 47,
+      "reader_sha256": "ad0d195841237ffad54d56b3ade1e2ad68a6a87c5d06445787a33fff03d3ea9b",
+      "reader_lines": 48,
+      "summary": "standalone reader metadata export; reader checksum note added"
+    },
+    {
+      "path": "WeylTransferFiniteFields/fidelity.json",
+      "source_sha256": "c36345ca256d0204772b204542a85384704805622bf450b1a7558d715c6ddd0d",
+      "source_lines": 615,
+      "reader_sha256": "a68f552615dc91d8eee05cae801bfb0e7d2846876b311e414e503a546ee2c239",
+      "reader_lines": 545,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "WeylTransferFiniteFields/receipt.json",
+      "source_sha256": "12ed10f6ad929dac2f6b2e78d872b5d045f5b7b7f9abbe5e24c69ca72d8417da",
+      "source_lines": 4742,
+      "reader_sha256": "af9d8db6701c1c593aae8c814f176cd8f309b09d16e63e19f5f51d2d07db51a3",
+      "reader_lines": 4626,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "d0f0f8546c35135b71e41e0e63d7d46a6471aa13c25636c63e64f3975c1ef2be",
+      "source_lines": 117,
+      "reader_sha256": "6b9ed44fc5735170d00c9eb8c5ad6c088f9bbd655b931f77c1433381817c674a",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
