@@ -10,21 +10,23 @@ public import WeylTransferFiniteFields.FormClasses
 @[expose] public section
 
 /-!
-# Canonical `p`-cycle reduction and form-class transfer (Proposition 21)
+# `GL`-equivariant `p`-cycle kernel reduction and form-class transfer (Proposition 21)
 
 Packages the internal matrix-level structure, model-fibre, and form-class
 theorems (`Trace`, `Structure`, `Model`, `Star`, `SigmaTransfer`, `Forms`,
-`FormClasses`) into the complete statement of Proposition 21:
+`FormClasses`) into the compared statement of Proposition 21 (`weyl_canonical_reduction`),
+instantiating the existentially quantified operator `L` in positive dimension via the
+explicit operator `LP p M` defined in `Algebra.lean`:
 
 1. Every `n × n` Weyl pair `P * Q - Q * P = 1` over a finite field `F` of
    characteristic `p = ringChar F` forces `p ∣ n`.
-2. For every `m : ℕ`, there is a canonical operator `L P Q` (intertwined by
-   every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that restriction of
-   `(P ^ p, Q ^ p)` (and the form `H` in every involutive form setting `σ`,
-   covering both symmetric bilinear `σ = id` and Hermitian `σ(x) = x ^ q`) to
-   `W = ker (L P Q)` induces a bijection on isomorphism classes from dimension
-   `p * m` Weyl objects to dimension `m` commuting objects, and restriction
-   induces a group isomorphism `Aut(V) ≃* Aut(W)`.
+2. For every `m : ℕ`, there exists a `GL`-equivariant operator `L P Q`
+   (intertwined by every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that
+   restriction of `(P ^ p, Q ^ p)` (and the form `H` in every involutive form
+   setting `σ`, covering both symmetric bilinear `σ = id` and Hermitian
+   `σ(x) = x ^ q`) to `W = ker (L P Q)` induces a bijection on isomorphism
+   classes from dimension `p * m` Weyl objects to dimension `m` commuting
+   objects, and restriction induces a group isomorphism `Aut(V) ≃* Aut(W)`.
 3. Under this restriction:
    * in the Hermitian setting (`|F| = q ^ 2`), every nondegenerate Hermitian
      form is isometric to the standard Hermitian dot product;
@@ -1519,7 +1521,9 @@ end ReductionPos
 
 /-- Matrix-level Proposition 21 over any finite field `F` of characteristic
 `p = ringChar F`, for all `m : ℕ` (including `m = 0`) and all three settings
-(`ord`, `sym` odd `p` and `p = 2`, `herm`). -/
+(`ord`, `sym` odd `p` and `p = 2`, `herm`); the compared signature proves
+existence of a `GL`-equivariant operator `L` with `L^p = L` and the stated
+kernel-reduction properties, instantiated in the proof for `m > 0` by `LP p M`. -/
 theorem weyl_canonical_reduction (F : Type) [Field F] [Fintype F]
     [DecidableEq F] :
     (∀ (n : ℕ) (P Q : Matrix (Fin n) (Fin n) F),

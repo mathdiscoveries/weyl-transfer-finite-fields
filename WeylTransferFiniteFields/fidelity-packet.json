@@ -316,6 +316,11 @@
   "spec_module": "Challenge",
   "theorems": [
     {
+      "name": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
+      "statement_sha256": "6e22a062e0aa4895a61f0a0ec0450a42e5e5fa6ece8c6eba7d421329e18a6f6d"
+    },
+    {
       "name": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
       "statement": "∀ (K : Type) [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (q : ℕ), Fintype.card K = q ^ 2 → ∀ (m : ℕ), WeylTransferFiniteFields.hermNormalCount K q m = WeylTransferFiniteFields.skewCommutingCount K q m",
       "statement_sha256": "cf400b67d21767c94ce54594d080b884eca53b845637615af5425a406782f66c"
@@ -469,6 +474,11 @@
       "name": "WeylTransferFiniteFields.weylSeries_isProdExpansion_iff",
       "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F) ↔ WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.feitFineFactor F) (WeylTransferFiniteFields.commutingSeries F)",
       "statement_sha256": "9a2083b857a4bd1ec5a8f4b7f93a61282f21b25a78c43911e69058af885df8e9"
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional",
+      "statement": "∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F], WeylTransferFiniteFields.IsProdExpansion (WeylTransferFiniteFields.weylFactor F) (WeylTransferFiniteFields.weylSeries F)",
+      "statement_sha256": "1d2729829612cf0b4dd29eb2527f7a686c59e12634ff220ca8d4e3705349852f"
     },
     {
       "name": "WeylTransferFiniteFields.weyl_canonical_reduction",

@@ -35,11 +35,15 @@ Conventions.
 * Generating series (Corollaries 13–14) are formal power series over `ℝ`;
   `IsProdExpansion f S` says that every coefficient of the finite partial
   products `∏_{i ∈ s} f i` converges to the coefficient of `S` along the
-  finite index sets `s`. Corollaries 13–14 are stated as the exact biconditional
-  reduction `x = u ^ p` to the cited Feit–Fine and Fulman–Guralnick products;
-  those two external products are not formalized. Proposition 23 is stated
-  both coefficientwise and as `S = PowerSeries.expand p T` (substitution
-  `x = u ^ p`) for the ordinary, transpose and Hermitian series.
+  finite index sets `s`. Both Corollaries 13–14 retain their exact
+  biconditional `x = u ^ p` reductions (`weylSeries_isProdExpansion_iff`,
+  `hermSeries_isProdExpansion_iff`); additionally, the classical Feit–Fine
+  (1960) product (`feitFineHyp_all_finite_fields`) and Corollary 13
+  (`weylSeries_isProdExpansion_unconditional`) are stated unconditionally,
+  while the external Fulman–Guralnick (2018, Theorem 3.7) product remains
+  outside Lean. Proposition 23 is stated both coefficientwise and as
+  `S = PowerSeries.expand p T` (substitution `x = u ^ p`) for the ordinary,
+  transpose and Hermitian series.
 
 Generated and checked by AI systems.
 -/
@@ -430,16 +434,19 @@ def IsAdjointForm {F : Type} [Field F] {n : ℕ} (σ : F →+* F)
 noncomputable def weylTwistDelta (F : Type) [Field F] : F :=
   ∏ i ∈ Finset.range (ringChar F), (-1 : F) ^ i * (Nat.factorial i : F)
 
-/-- Proposition 21 (Canonical `p`-cycle reduction and form transfer):
+/-- Proposition 21 (`GL`-equivariant `p`-cycle kernel reduction and form transfer):
 over any finite field `F` of characteristic `p = ringChar F`:
 1. every `n × n` Weyl pair `P * Q - Q * P = 1` forces `p ∣ n`;
-2. for every `m : ℕ`, there is a canonical operator `L P Q` (intertwined by
-   every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that restriction of
-   `(P ^ p, Q ^ p)` (and the form `H` in every involutive form setting `σ`,
-   covering both symmetric bilinear `σ = id` and Hermitian `σ(x) = x ^ q`) to
-   `W = ker (L P Q)` induces a bijection on isomorphism classes from dimension
-   `p * m` Weyl objects to dimension `m` commuting objects, and restriction
-   induces a group isomorphism `Aut(V) ≃* Aut(W)`;
+2. for every `m : ℕ`, there exists a `GL`-equivariant operator `L P Q`
+   (intertwined by every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that
+   restriction of `(P ^ p, Q ^ p)` (and the form `H` in every involutive form
+   setting `σ`, covering both symmetric bilinear `σ = id` and Hermitian
+   `σ(x) = x ^ q`) to `W = ker (L P Q)` induces a bijection on isomorphism
+   classes from dimension `p * m` Weyl objects to dimension `m` commuting
+   objects, and restriction induces a group isomorphism `Aut(V) ≃* Aut(W)`
+   (note: the compared signature existentially quantifies `L` rather than
+   exposing an explicit operator formula; the library proof in `Reduction.lean`
+   constructs `L` via `LP p M` from `Algebra.lean`);
 3. under this restriction: in the Hermitian setting (`|F| = q ^ 2`), every
    nondegenerate Hermitian form is isometric to the standard Hermitian dot
    product; in the symmetric setting with `p` odd, `H` is isometric to the dot
@@ -599,6 +606,24 @@ theorem herm_decomp_and_skew_bijection (K : Type) [Field K] [Fintype K]
           frobStar q S.1 = -S.1 ∧ frobStar q S.2 = -S.2 ∧
           S.1 * S.2 = S.2 * S.1}) ∧
     hermNormalCount K q m = skewCommutingCount K q m := by
+  sorry
+
+/-! ## Unconditional Feit–Fine product and Corollary 13 -/
+
+/-- Classical Feit–Fine (1960) commuting-pair product formula: over every
+finite field `F`,
+`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`. -/
+theorem feitFineHyp_all_finite_fields (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    IsProdExpansion (feitFineFactor F) (commutingSeries F) := by
+  sorry
+
+/-- Corollary 13 (Unconditional ordinary Weyl generating-series product): over
+every finite field `F`,
+`∑_n W_n(q) uⁿ / |GL_n(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) u ^ (p i))⁻¹`. -/
+theorem weylSeries_isProdExpansion_unconditional (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] :
+    IsProdExpansion (weylFactor F) (weylSeries F) := by
   sorry
 
 end WeylTransferFiniteFields

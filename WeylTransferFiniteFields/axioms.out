@@ -34,9 +34,229 @@
 'WeylTransferFiniteFields.weylSeries_eq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.transposeSeries_eq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.hermSeries_eq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.feitFineHyp_all_finite_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.feitFineHyp_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.weylSeries_isProdExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.hermSeries_isProdExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.Proofs.E_pow_sub_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.aeval_intw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_of_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_zero_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_zero_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_add' depends on axioms: [propext, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_injective' depends on axioms: [propext, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_one' depends on axioms: [propext, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_zero' depends on axioms: [propext, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_GL_field_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_GL_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_adjoinRoot_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_eq_pow_finrank_fintype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_fiber_comp_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_lifts_over_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_monic_natDegree_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_nilpCommEnd_of_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_subspaces_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.card_surjective_linearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.charpoly_blkMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.charpoly_eq_pow_of_aeval_pow_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor_eq_zero_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_le_coeff_mul_of_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_localNilpSeries_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_eq_left_of_const_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_eq_of_eq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_eq_of_eq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_of_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_filter_eq_of_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_geomFactor_irrLe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_localNilpSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_of_supported_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.commutingCard_div_card_GL_eq_sum_primary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_geomFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_one_sub_C_mul_X_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_prod_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coprime_ker_directSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.coprime_ker_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.eq_of_associated_of_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.exists_exp_of_monic_natDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.exists_hensel_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.exp_inj_of_prod_pow_irr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.expand_geomFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.feitFineRect_coeff_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.feitFine_isProdExpansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.fintype_card_GL_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.geomFactor_eq_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_card_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_aeval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_eq_of_intw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.gl_intw_of_conj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.inv_card_F_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.inv_card_F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.isCoprime_irrLe_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.isCoprime_monic_irr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.isNilpotent_matrix_iff_pow_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.localNilpSeries_eq_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.monic_prod_pow_irr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.natDegree_prod_pow_irr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_div_card_GL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_eq_zero_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_zero_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.one_lt_card_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.poly_taylor_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.pow_sq_div_card_GL_eq_qPochInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.primCommCount_mul_card_GL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.qExpPartial_functional_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.rescale_geomFactor_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_finset_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_nilp_double_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_qExpPartial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_qExpPartial_expand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'WeylTransferFiniteFields.Proofs.Forms.add_pow_of_card_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.Proofs.Forms.congr_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WeylTransferFiniteFields.Proofs.Forms.conj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

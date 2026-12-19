@@ -10,8 +10,8 @@ public import WeylTransferFiniteFields.Basic
 # WeylTransferFiniteFields Verification Entrypoint
 
 Every public theorem in the transitive import closure of
-`WeylTransferFiniteFields` (all 26 compared theorems of `Challenge.lean` plus
-all 413 supporting library theorems; 439 declarations in total) has its axiom
+`WeylTransferFiniteFields` (all 28 compared theorems of `Challenge.lean` plus
+all 511 supporting library theorems; 539 declarations in total) has its axiom
 footprint printed below, restricted to `{propext, Classical.choice, Quot.sound}`
 (`allow_native_decide: false`).
 Generated and checked by AI systems.
@@ -43,11 +43,111 @@ Generated and checked by AI systems.
 #print axioms WeylTransferFiniteFields.weylSeries_eq_expand
 #print axioms WeylTransferFiniteFields.transposeSeries_eq_expand
 #print axioms WeylTransferFiniteFields.hermSeries_eq_expand
+#print axioms WeylTransferFiniteFields.feitFineHyp_all_finite_fields
+#print axioms WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional
 
+#print axioms WeylTransferFiniteFields.feitFineHyp_of_finite
 #print axioms WeylTransferFiniteFields.weylSeries_isProdExpansion
 #print axioms WeylTransferFiniteFields.hermSeries_isProdExpansion
 
 #print axioms WeylTransferFiniteFields.Proofs.E_pow_sub_E
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_mk
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_of
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.adjoinRootLiftNC_root
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.aeval_intw
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_of_recurrence
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_zero_of_lt
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_zero_of_pos
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_zero_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_add
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_aeval
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_injective
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_mul
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.blkMatrix_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_F_pos
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_GL_field_pos
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_GL_split
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_adjoinRoot_monic
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_eq_pow_finrank_fintype
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_fiber_comp_left
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_lifts_over_image
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_monic_natDegree_eq
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_nilpCommEnd_of_finrank
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_subspaces_finrank
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.card_surjective_linearMap
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.charpoly_blkMatrix
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.charpoly_eq_pow_of_aeval_pow_eq_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor_eq_zero_of_lt
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor_nonneg
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_le_coeff_mul_of_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_localNilpSeries_mul
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_eq_left_of_const_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_eq_of_eq_le
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_mul_nonneg
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_eq_of_eq_le
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_of_ge
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_sum
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_shift
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_filter_eq_of_gt
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_geomFactor_irrLe
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_localNilpSeries
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_mono
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_nonneg
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_of_supported_mul
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial_succ
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.commutingCard_div_card_GL_eq_sum_primary
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_geomFactor
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_one_sub_C_mul_X_pow
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.constantCoeff_prod_eq_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coprime_ker_directSum
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.coprime_ker_exists
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.eq_of_associated_of_monic
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.exists_exp_of_monic_natDegree_le
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.exists_hensel_root
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.exp_inj_of_prod_pow_irr
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.expand_geomFactor
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.feitFineRect_coeff_tendsto
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.feitFine_isProdExpansion
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.fintype_card_GL_field
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.geomFactor_eq_mk
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_card_congr
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_aeval
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_eq_of_intw
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_injective
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_mul_conj
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_conj_pow
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.gl_intw_of_conj_eq
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.inv_card_F_lt_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.inv_card_F_pos
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.isCoprime_irrLe_pow
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.isCoprime_monic_irr
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.isNilpotent_matrix_iff_pow_eq_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.localNilpSeries_eq_expand
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.monic_prod_pow_irr
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.natDegree_prod_pow_irr
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_div_card_GL
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_eq_sum
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_eq_zero_of_lt
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_recurrence
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_zero_of_pos
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_zero_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.one_lt_card_F
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.poly_taylor_mod
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.pow_sq_div_card_GL_eq_qPochInv
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.primCommCount_mul_card_GL
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.qExpPartial_functional_eq
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_nonneg
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_succ
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.qPochInv_zero
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.rescale_geomFactor_one
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_finset_prod
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_nilp_double_prod
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_qExpPartial
+#print axioms WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_qExpPartial_expand
 #print axioms WeylTransferFiniteFields.Proofs.Forms.add_pow_of_card_eq_sq
 #print axioms WeylTransferFiniteFields.Proofs.Forms.congr_apply
 #print axioms WeylTransferFiniteFields.Proofs.Forms.conj_apply

@@ -27,7 +27,9 @@
     "WeylTransferFiniteFields.herm_series_coeff",
     "WeylTransferFiniteFields.weylSeries_eq_expand",
     "WeylTransferFiniteFields.transposeSeries_eq_expand",
-    "WeylTransferFiniteFields.hermSeries_eq_expand"
+    "WeylTransferFiniteFields.hermSeries_eq_expand",
+    "WeylTransferFiniteFields.feitFineHyp_all_finite_fields",
+    "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional"
   ],
   "definition_names": [],
   "permitted_axioms": [

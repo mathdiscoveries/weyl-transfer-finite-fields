@@ -14,15 +14,17 @@ public import WeylTransferFiniteFields.OddOrthogonal
 public import WeylTransferFiniteFields.HermDecomp
 public import WeylTransferFiniteFields.SeriesTransfer
 public import WeylTransferFiniteFields.Reduction
+public import WeylTransferFiniteFields.FeitFine
 
 @[expose] public section
 
 /-!
 # Weyl transfer over finite fields: the counts and the compared theorems
 
-The counts, generating series and 26 compared theorems of `Challenge.lean`
-(Theorems 1–6, Corollaries 7–15, the odd orthogonal group order, Proposition 21
-canonical `p`-cycle reduction and form transfer, Proposition 23 coefficient
+The counts, generating series and 28 compared theorems of `Challenge.lean`
+(Theorems 1–6, Corollaries 7–15 including the unconditional Feit–Fine product
+and Corollary 13, the odd orthogonal group order, Proposition 21
+`GL`-equivariant `p`-cycle kernel reduction and form transfer, Proposition 23 coefficient
 transfer for the three normalized series, and Lemma 25 / Proposition 26
 Hermitian decomposition and skew-Hermitian bijection), with the same statements,
 proved from the library modules:
@@ -45,8 +47,9 @@ proved from the library modules:
   (Lemma 25 and Proposition 26), which reduce the generating-series identities
   (Corollaries 13 and 14) exactly to the cited Feit–Fine and Fulman–Guralnick
   products (`FeitFineHyp`, `FulmanGuralnickHyp`).
-* `Reduction`: packages the canonical `p`-cycle reduction, automorphism group
-  isomorphism, and odd/char-2/Hermitian form-class transfer into Proposition 21
+* `Reduction`: packages existence of a `GL`-equivariant `p`-cycle kernel-reduction
+  operator (instantiated by `LP p M`), automorphism group isomorphism, and
+  odd/char-2/Hermitian form-class transfer into Proposition 21
   (`weyl_canonical_reduction`).
 
 Generated and checked by AI systems.
@@ -601,18 +604,37 @@ theorem hermSeries_isProdExpansion_iff (K : Type) [Field K] [Fintype K]
     (CharP.ringChar_ne_zero_of_finite K) (fulmanGuralnickFactor q)
     (skewCommutingSeries K q)
 
-/-! ## The two cited products, as atomic external hypotheses -/
+/-! ## Generating-series products: unconditional Feit–Fine and external Fulman–Guralnick -/
 
-/-- The Feit–Fine product formula, cited and not formalized:
+/-- The Feit–Fine (1960) commuting-pair product formula:
 W. Feit and N. J. Fine, *Pairs of commuting matrices over a finite field*,
 Duke Math. J. 27 (1960), no. 1, 91–94 (doi:10.1215/S0012-7094-60-02709-5),
 in the form restated as Theorem 1.1 of J. Fulman and R. Guralnick,
 *Enumeration of commuting pairs in Lie algebras over finite fields*,
 Ann. Comb. 22 (2018), no. 2, 295–316:
-`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`. -/
+`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`.
+Now proved unconditionally in pure-kernel Lean 4 (`feitFineHyp_all_finite_fields` /
+`feitFineHyp_of_finite`); this structure wrapper is retained for backward
+compatibility. -/
 structure FeitFineHyp (F : Type) [Field F] [Fintype F] [DecidableEq F] :
     Prop where
   prod : IsProdExpansion (feitFineFactor F) (commutingSeries F)
+
+/-- Classical Feit–Fine (1960) product identity, proved unconditionally in
+pure-kernel Lean 4 for every finite field `F`:
+`∑_m C_m(q) xᵐ / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) xⁱ)⁻¹`. -/
+theorem feitFineHyp_all_finite_fields (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] :
+    IsProdExpansion (feitFineFactor F) (commutingSeries F) := by
+  intro n
+  rw [commutingSeries, PowerSeries.coeff_mk]
+  unfold feitFineFactor commutingCount
+  exact Proofs.FeitFine.feitFine_isProdExpansion F n
+
+/-- Discharges `FeitFineHyp F` unconditionally for every finite field `F`. -/
+theorem feitFineHyp_of_finite (F : Type) [Field F] [Fintype F]
+    [DecidableEq F] : FeitFineHyp F :=
+  ⟨feitFineHyp_all_finite_fields F⟩
 
 /-- The Fulman–Guralnick product for commuting pairs in `u_m(q)`, cited and
 not formalized: J. Fulman and R. Guralnick, *Enumeration of commuting pairs
@@ -623,7 +645,16 @@ structure FulmanGuralnickHyp (K : Type) [Field K] [Fintype K] [DecidableEq K]
     (q : ℕ) : Prop where
   prod : IsProdExpansion (fulmanGuralnickFactor q) (skewCommutingSeries K q)
 
-/-- Corollary 13, given the cited Feit–Fine product. -/
+/-- Corollary 13 (unconditional): over every finite field `F`, the normalized
+ordinary Weyl generating series satisfies the substituted Feit–Fine product
+`∑_n W_n(q) uⁿ / |GL_n(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q ^ (1 - j) u ^ (p i))⁻¹`. -/
+theorem weylSeries_isProdExpansion_unconditional (F : Type) [Field F]
+    [Fintype F] [DecidableEq F] :
+    IsProdExpansion (weylFactor F) (weylSeries F) :=
+  (weylSeries_isProdExpansion_iff F).2 (feitFineHyp_all_finite_fields F)
+
+/-- Corollary 13, given `FeitFineHyp F` (retained for backward compatibility;
+discharged unconditionally by `weylSeries_isProdExpansion_unconditional`). -/
 theorem weylSeries_isProdExpansion (F : Type) [Field F] [Fintype F]
     [DecidableEq F] (h : FeitFineHyp F) :
     IsProdExpansion (weylFactor F) (weylSeries F) :=
@@ -636,7 +667,7 @@ theorem hermSeries_isProdExpansion (K : Type) [Field K] [Fintype K]
     IsProdExpansion (hermFactor K q) (hermSeries K q) :=
   (hermSeries_isProdExpansion_iff K q hq).2 h.prod
 
-/-! ## Canonical `p`-cycle reduction (Proposition 21) and Hermitian decomposition (Lemma 25) -/
+/-! ## `GL`-equivariant `p`-cycle kernel reduction (Proposition 21) and Hermitian decomposition (Lemma 25) -/
 
 /-- `φ` is a basis (frame) of `ker L`: its columns are linearly independent
 and span `{v | L *ᵥ v = 0}`. -/
@@ -656,16 +687,19 @@ def IsAdjointForm {F : Type} [Field F] {n : ℕ} (σ : F →+* F)
 noncomputable def weylTwistDelta (F : Type) [Field F] : F :=
   ∏ i ∈ Finset.range (ringChar F), (-1 : F) ^ i * (Nat.factorial i : F)
 
-/-- Proposition 21 (Canonical `p`-cycle reduction and form transfer):
+/-- Proposition 21 (`GL`-equivariant `p`-cycle kernel reduction and form transfer):
 over any finite field `F` of characteristic `p = ringChar F`:
 1. every `n × n` Weyl pair `P * Q - Q * P = 1` forces `p ∣ n`;
-2. for every `m : ℕ`, there is a canonical operator `L P Q` (intertwined by
-   every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that restriction of
-   `(P ^ p, Q ^ p)` (and the form `H` in every involutive form setting `σ`,
-   covering both symmetric bilinear `σ = id` and Hermitian `σ(x) = x ^ q`) to
-   `W = ker (L P Q)` induces a bijection on isomorphism classes from dimension
-   `p * m` Weyl objects to dimension `m` commuting objects, and restriction
-   induces a group isomorphism `Aut(V) ≃* Aut(W)`;
+2. for every `m : ℕ`, there exists a `GL`-equivariant operator `L P Q`
+   (intertwined by every `GL`-isomorphism) with `L P Q ^ p = L P Q` such that
+   restriction of `(P ^ p, Q ^ p)` (and the form `H` in every involutive form
+   setting `σ`, covering both symmetric bilinear `σ = id` and Hermitian
+   `σ(x) = x ^ q`) to `W = ker (L P Q)` induces a bijection on isomorphism
+   classes from dimension `p * m` Weyl objects to dimension `m` commuting
+   objects, and restriction induces a group isomorphism `Aut(V) ≃* Aut(W)`
+   (note: the compared signature existentially quantifies `L` rather than
+   exposing an explicit operator formula; the library proof in `Reduction.lean`
+   constructs `L` via `LP p M` from `Algebra.lean`);
 3. under this restriction: in the Hermitian setting (`|F| = q ^ 2`), every
    nondegenerate Hermitian form is isometric to the standard Hermitian dot
    product; in the symmetric setting with `p` odd, `H` is isometric to the dot

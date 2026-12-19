@@ -1,44 +1,17 @@
 # Claims outside the Lean kernel, with their barriers
 
-Every compared theorem in `Challenge.lean` (all 26 theorems in `comparator.json`) is proved
+Every compared theorem in `Challenge.lean` (all 28 theorems in `comparator.json`) is proved
 in pure-kernel Lean 4 (`WeylTransferFiniteFields`, zero `sorry`, zero `native_decide`,
-standard axioms `{propext, Classical.choice, Quot.sound}` only), covering 100% of the
-self-contained claims in the companion paper: 13 of its 15 main results and 15 of its 17
-abstract claims, with `439` declarations checked in `Verify.lean`. No compared theorem takes an unproved
-hypothesis. Two generating-series identities from the companion finding rest on external
-published Euler products that are not in Mathlib; each is reduced in Lean to an exact
-biconditional with its cited product and documented below; these two external Euler
-products (E1, E2 in the claims list of the companion archive,
-https://mathdiscoveries.org/results/weyl-transfer-finite-fields) are what the remaining 2 main results (the
-unconditional product identities of Corollaries 13 and 14) depend on.
+standard axioms `{propext, Classical.choice, Quot.sound}` only), covering 14 of the companion
+paper's 15 main results and 16 of its 17 abstract claims, with `539` declarations checked in
+`Verify.lean`. No compared theorem takes an unproved hypothesis. One generating-series identity
+from the companion finding (Corollary 14) rests on an external published Euler product that is
+not in Mathlib; it is reduced in Lean to an exact biconditional with its cited product and
+documented below; this single external Euler product (E2 in the claims list of the companion
+archive, https://mathdiscoveries.org/results/weyl-transfer-finite-fields) is what the remaining
+1 main result (the unconditional product identity of Corollary 14) depends on.
 
-## 1. Corollary 13 (`C'`): Feit–Fine generating-series product
-
-- **Lean theorem:** `weylSeries_isProdExpansion_iff` (compared in `Challenge.lean`,
-  unconditional biconditional):
-  `IsProdExpansion (weylFactor F) (weylSeries F) ↔ IsProdExpansion (feitFineFactor F) (commutingSeries F)`.
-  The library also provides the single-field atomic wrapper `FeitFineHyp F` and
-  `weylSeries_isProdExpansion : FeitFineHyp F → IsProdExpansion (weylFactor F) (weylSeries F)`,
-  plus the exact rational/real coefficient transfer `weyl_series_coeff`.
-- **Outside-Lean input:** The classical Feit–Fine (1960) commuting-pair generating function,
-  `∑_{m ≥ 0} C_m(q) x^m / |GL_m(q)| = ∏_{i ≥ 1} ∏_{j ≥ 0} (1 - q^{1 - j} x^i)^{-1}`,
-  W. Feit and N. J. Fine, *Pairs of commuting matrices over a finite field*, Duke Math. J.
-  27 (1960), no. 1, 91–94 (`doi:10.1215/S0012-7094-60-02709-5`), restated as Theorem 1.1 of
-  J. Fulman and R. Guralnick, *Enumeration of commuting pairs in Lie algebras over finite
-  fields*, Ann. Comb. 22 (2018), no. 2, 295–316 (`doi:10.1007/s00026-018-0390-4`).
-- **Barrier class:** `external_literature_not_in_mathlib`.
-- **Barrier:** Formalizing Feit–Fine's infinite-product identity from scratch requires the
-  finite-field rational canonical form conjugacy-class parametrization of `M_m(F_q)`,
-  centralizer orders over primary `F_q[T]`-modules, the finite-field polynomial Euler
-  product, and `q`-Pochhammer partition identities, none of which is available in Mathlib.
-- **What IS proved in the Lean kernel:** The vanishing theorem `weylCount_eq_zero_of_not_dvd`,
-  the finite-dimensional transfer law `weylCount_transfer`, degree-zero counts, positivity
-  of `|GL_n(q)|`, the coefficient identity `weyl_series_coeff`, power-series expansion
-  `expand p` commuting with inverses (`expand_inv`, `expand_factor`), and coefficientwise
-  product-expansion preservation (`tendsto_expand_iff`), giving the exact biconditional
-  `weylSeries_isProdExpansion_iff`.
-
-## 2. Corollary 14 (`B'`): Fulman–Guralnick unitary Lie algebra generating-series product
+## 1. Corollary 14 (`B'`): Fulman–Guralnick unitary Lie algebra generating-series product
 
 - **Lean theorem:** `hermSeries_isProdExpansion_iff` (compared in `Challenge.lean`,
   unconditional biconditional):
@@ -67,6 +40,19 @@ unconditional product identities of Corollaries 13 and 14) depend on.
 
 ## Formerly outside Lean, now proved unconditionally in pure-kernel Lean 4
 
+- **Corollary 13 (`C'`) and classical Feit–Fine (1960) commuting-pair Euler product (`E1`):**
+  Previously left as an external literature barrier (`FeitFineHyp`, Feit–Fine 1960
+  `doi:10.1215/S0012-7094-60-02709-5`, restated as Theorem 1.1 of Fulman–Guralnick 2018).
+  Now proved completely from scratch in pure-kernel Lean 4 across five self-contained library
+  modules (`QSeries.lean`, `NilpotentPairs.lean`, `HenselTransfer.lean`, `PrimaryDecomp.lean`,
+  `FeitFine.lean`) via Euler's `q`-exponential product, an image-filtration recurrence for
+  nilpotent commuting pairs, Hensel lifting `K[T]/(T^e) ≃ₐ[F] F[X]/(P^e)`, Cayley–Hamilton +
+  Chinese Remainder primary decomposition, and the finite-field polynomial zeta identity.
+  Exposed unconditionally as compared theorems `feitFineHyp_all_finite_fields` (discharging
+  `FeitFineHyp F` via `feitFineHyp_of_finite`) and `weylSeries_isProdExpansion_unconditional`
+  (unconditional Corollary 13), while preserving all 26 legacy `Challenge.lean` signatures
+  byte-identically (`28` compared theorems in `comparator.json`, `539` declarations in
+  `Verify.lean`).
 - **Corollary 15 (`D2-3`) and classical odd orthogonal group order `|O_{2l+1}(q)|`:**
   Previously left as a written proof resting on Grove (2002) for `|O_{2l+1}(q)|`. Now
   proved completely from scratch in `WeylTransferFiniteFields/OddOrthogonal.lean` via
@@ -82,12 +68,14 @@ unconditional product identities of Corollaries 13 and 14) depend on.
   transpose and Hermitian series and as `S = PowerSeries.expand p T`
   (`weylSeries_eq_expand`, `transposeSeries_eq_expand`, `hermSeries_eq_expand`).
 - **Proposition 21 (`weyl_canonical_reduction`) and Lemma 25 (`herm_decomp_and_skew_bijection`):**
-  Previously left as written proofs wrapping internal matrix-level helpers. Now exposed and
-  proved unconditionally in `Challenge.lean`, `Basic.lean`, `Reduction.lean`, and
-  `HermDecomp.lean` (`26` compared theorems in `comparator.json`, `439` declarations in
-  `Verify.lean`), achieving 100% pure-kernel Lean 4 coverage of all self-contained claims
-  (ordinary/symmetric/Hermitian canonical `p`-cycle reduction, automorphism group isomorphism,
-  odd-`p` `δ`-twist and char-2 alternating form-class transfer, explicit unique Hermitian
-  decomposition, and general-`θ` skew-Hermitian bijection).
+  Previously left as written proofs wrapping internal matrix-level helpers. Their compared
+  statements are now presented in `Challenge.lean` (with Palomar Comparator `sorry`
+  placeholders), and their unconditional library proofs in `Basic.lean`, `Reduction.lean`,
+  and `HermDecomp.lean` are re-exported by `Solution.lean`. For Proposition 21, the compared
+  statement proves existence of a `GL`-equivariant operator `L` satisfying `L^p = L` and the
+  stated kernel-reduction, automorphism-group isomorphism, and symmetric/Hermitian form-class
+  transfer properties (while `Reduction.lean` instantiates `L` via the explicit operator
+  `LP p M` from `Algebra.lean` without exposing `LP` in the compared signature); Lemma 25
+  proves the explicit unique Hermitian decomposition and general-`θ` skew-Hermitian bijection.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.

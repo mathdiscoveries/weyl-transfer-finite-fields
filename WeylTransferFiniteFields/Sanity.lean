@@ -15,7 +15,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 # Sanity theorems for the frozen specification
 
 Named theorems only, with no `sorry`:
-* one non-vacuity theorem per `Challenge.lean` theorem, whose type is
+* one hypothesis-satisfiability theorem per `Challenge.lean` theorem, whose type is
   `∃ b₁, …, ∃ bₙ, True` over every binder, hypotheses included;
 * for each custom definition, an affirmative theorem (ground truth) and a
   negative theorem (a planted mutant it rejects).
@@ -41,7 +41,7 @@ abbrev jordan2 : Matrix (Fin 2) (Fin 2) (ZMod 2) := !![1, 1; 0, 1]
 /-- `[[1, 1], [0, 0]]`, a matrix that is not normal for the transpose. -/
 abbrev rowOnes : Matrix (Fin 2) (Fin 2) (ZMod 2) := !![1, 1; 0, 0]
 
-/-! ## Non-vacuity of every `Challenge.lean` theorem
+/-! ## Hypothesis-satisfiability of every `Challenge.lean` theorem
 
 Witnesses: `ZMod 2` (characteristic 2; `n = 1`, so `2 ∤ n`), `ZMod 3`
 (characteristic 3) and `GaloisField 2 2` (4 elements, `q = 2`). -/
@@ -199,6 +199,14 @@ theorem hermSeries_eq_expand_nonvacuous :
   ⟨GaloisField 2 2, inferInstance, Fintype.ofFinite _, Classical.decEq _, 2,
     by rw [Fintype.card_eq_nat_card]; exact GaloisField.card 2 2 (by norm_num),
     trivial⟩
+
+theorem feitFineHyp_all_finite_fields_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, trivial⟩
+
+theorem weylSeries_isProdExpansion_unconditional_nonvacuous :
+    ∃ F : Type, ∃ _ : Field F, ∃ _ : Fintype F, ∃ _ : DecidableEq F, True :=
+  ⟨ZMod 2, inferInstance, inferInstance, inferInstance, trivial⟩
 
 /-! ## `weylCount` -/
 
@@ -607,7 +615,7 @@ theorem weylTwistDelta_zmod5_ne_one [Fact (Nat.Prime 5)] :
 
 /-! ## Proposition 23 witness -/
 
-/-- Named non-vacuity witness for Proposition 23: at `n = p` (the divisible
+/-- Named hypothesis-satisfiability witness for Proposition 23: at `n = p` (the divisible
 branch) each coefficient identity equates two positive reals, over `F_2` for
 the ordinary and transpose series and over `F_4` with `q = 2` for the
 Hermitian series, so none of the three holds only as `0 = 0`. -/
