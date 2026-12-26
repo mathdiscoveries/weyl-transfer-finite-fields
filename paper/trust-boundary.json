@@ -1,0 +1,3919 @@
+{
+  "schema_version": 2,
+  "paper_title": "Weyl Transfer Laws over Finite Fields: $AB - BA = I$ Counts and Involution-Twisted Reductions",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "WeylTransferFiniteFields",
+    "root_module": "WeylTransferFiniteFields",
+    "verify_file": "WeylTransferFiniteFields/Verify.lean",
+    "axioms_out": "WeylTransferFiniteFields/axioms.out",
+    "receipt_json": "WeylTransferFiniteFields/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": false,
+    "closure_hashes": {
+      "WeylTransferFiniteFields.lean": "9d61ae20fb8611b8e587f6ac53577f6047bc247942a8678a3572a9fae6ab09d6",
+      "WeylTransferFiniteFields/Algebra.lean": "b6d8ad149391201f5e63f8dd17b2f5d7db0b7360bd9c1f76edf96abb49fb84c8",
+      "WeylTransferFiniteFields/Basic.lean": "c3cf39c16dd32880eeecb10ecc52f6e7f8717c435c17ca30c97fc4d7c2818002",
+      "WeylTransferFiniteFields/Blocks.lean": "bfd5ff6d38ee0a787263f202ce5d8832ddc1de099607db1fc0aa00518e33c5af",
+      "WeylTransferFiniteFields/FeitFine.lean": "5e637b936d6d7f0d16ec372011aeaf1ac5b5e130f64465dd404ce53c529024ba",
+      "WeylTransferFiniteFields/FormClasses.lean": "5b911f68013dac66b0c1cd54087c2c3705385e7a5464a7004b62cfddd16d6390",
+      "WeylTransferFiniteFields/Forms.lean": "411ceb147b345178cdabd797ce9e3a533ec7a1a60e9605acb575dc02f4be9e90",
+      "WeylTransferFiniteFields/HenselTransfer.lean": "20b8cc60c46ce6363453c312c26eb6923200dadd1d54326ac9c055d6f243515b",
+      "WeylTransferFiniteFields/HermDecomp.lean": "da413e5b1b32755c2a1fed540a420f613f057901b67219cae0f6294d02b2ff70",
+      "WeylTransferFiniteFields/Hermitian.lean": "ad1ff4eda9339470178f5747efb3e351bb19f45ef0bed201ab28616ee8012c58",
+      "WeylTransferFiniteFields/Model.lean": "c819284cf831bc1a368cd29d857d91e9c31702ff6ec552576a8c3757f06e8f9c",
+      "WeylTransferFiniteFields/NilpotentPairs.lean": "5a7aa633bfff03c0d894e198982b9c12fbf7b7fab1b7376c87fd4248a54fc69e",
+      "WeylTransferFiniteFields/OddOrthogonal.lean": "02bdacce0560c038d6a2e59baaa6e32e30946d5c2140b6d15e6b6b7a520a0391",
+      "WeylTransferFiniteFields/PrimaryDecomp.lean": "7dc99857f22dbe91d29a5286a76cd4cc49e156e5a16a376fb304dda1322b8924",
+      "WeylTransferFiniteFields/QSeries.lean": "82316e77f5e41be16792d634f151a8815d477112dfed9252accecef32b1f0127",
+      "WeylTransferFiniteFields/Reduction.lean": "f7ad8b0031c6168c6aa1ca82af3b5fbe43e58f33d271203e449083f2e8d8d4e8",
+      "WeylTransferFiniteFields/SeriesTransfer.lean": "074d1e2b71a85a5162d43d327d5aa597663f32463e11c2cde5d8570fbbe09709",
+      "WeylTransferFiniteFields/SigmaTransfer.lean": "9019ec346e4657c40552d860455650cd34307000dead089ad339adb2076b2a98",
+      "WeylTransferFiniteFields/Small.lean": "ecaff22443d0f000de50be0d0d038ede9c53bdf10a204232c92554bcf2f89583",
+      "WeylTransferFiniteFields/Star.lean": "b4b5d80f112ec88b42dbfe3ccbb0cb99377f29806da6ad817b06cc4a864711f3",
+      "WeylTransferFiniteFields/Structure.lean": "3a624576e9235a4f2c7c74e4e0008a3042535bc7e450a58776093f6662093bab",
+      "WeylTransferFiniteFields/Trace.lean": "a4732701cf6ec889b2268f3612abccfa623144b06150687c4f92be0caf5495cd",
+      "WeylTransferFiniteFields/TransferGL.lean": "4caca8cf074133afa4bc6c88fe0fe57c51d584f1ac0c7c8263e0f61f888144a6",
+      "WeylTransferFiniteFields/TwoByTwo.lean": "161afe562907ade96f21cd8b1acff6a54bc7a2f89104ffb1eac5e710165dc139",
+      "WeylTransferFiniteFields/Weyl.lean": "10fd3a07af35c24766495696145d581b036d5dc7bfbff0c66c1ea11e9060ec62"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "d0f0f8546c35135b71e41e0e63d7d46a6471aa13c25636c63e64f3975c1ef2be",
+      "lakefile_stanzas": "753255cc49ba896a834ee6af5db28dba5223225e688ffe8e71957a0e6bfa549a"
+    },
+    "closure_code_signatures": {
+      "WeylTransferFiniteFields.lean": {
+        "code_sha256": "273cddc64b94f899f3a47992e3816fd2a33a7828a9028a8abda5b21ce2437b3b",
+        "code_lines": 2,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Algebra.lean": {
+        "code_sha256": "0a2baff6d68aba106d787d15e69cb246e1a14e0cd46879cb9ede9092ecf527b8",
+        "code_lines": 340,
+        "doc_slots": [
+          [
+            14,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "mod_doc"
+          ],
+          [
+            73,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            88,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            148,
+            false,
+            "decl_doc"
+          ],
+          [
+            157,
+            false,
+            "decl_doc"
+          ],
+          [
+            166,
+            false,
+            "decl_doc"
+          ],
+          [
+            194,
+            false,
+            "mod_doc"
+          ],
+          [
+            196,
+            false,
+            "decl_doc"
+          ],
+          [
+            197,
+            false,
+            "decl_doc"
+          ],
+          [
+            198,
+            false,
+            "decl_doc"
+          ],
+          [
+            199,
+            false,
+            "decl_doc"
+          ],
+          [
+            201,
+            false,
+            "decl_doc"
+          ],
+          [
+            202,
+            false,
+            "decl_doc"
+          ],
+          [
+            311,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Basic.lean": {
+        "code_sha256": "9adf0e63e0d78812ba771a09e08ff3499b2e949dc8733a730199f04f4b4ce443",
+        "code_lines": 578,
+        "doc_slots": [
+          [
+            13,
+            false,
+            "mod_doc"
+          ],
+          [
+            15,
+            false,
+            "mod_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "mod_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            74,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "mod_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            91,
+            false,
+            "decl_doc"
+          ],
+          [
+            101,
+            false,
+            "decl_doc"
+          ],
+          [
+            106,
+            false,
+            "mod_doc"
+          ],
+          [
+            106,
+            false,
+            "decl_doc"
+          ],
+          [
+            113,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            130,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "mod_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ],
+          [
+            143,
+            false,
+            "decl_doc"
+          ],
+          [
+            165,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "mod_doc"
+          ],
+          [
+            209,
+            false,
+            "decl_doc"
+          ],
+          [
+            220,
+            false,
+            "decl_doc"
+          ],
+          [
+            230,
+            false,
+            "mod_doc"
+          ],
+          [
+            230,
+            false,
+            "decl_doc"
+          ],
+          [
+            246,
+            false,
+            "decl_doc"
+          ],
+          [
+            261,
+            false,
+            "decl_doc"
+          ],
+          [
+            277,
+            false,
+            "mod_doc"
+          ],
+          [
+            277,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            287,
+            false,
+            "mod_doc"
+          ],
+          [
+            287,
+            false,
+            "decl_doc"
+          ],
+          [
+            292,
+            false,
+            "decl_doc"
+          ],
+          [
+            296,
+            false,
+            "decl_doc"
+          ],
+          [
+            300,
+            false,
+            "decl_doc"
+          ],
+          [
+            304,
+            false,
+            "decl_doc"
+          ],
+          [
+            308,
+            false,
+            "decl_doc"
+          ],
+          [
+            311,
+            false,
+            "decl_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "decl_doc"
+          ],
+          [
+            323,
+            false,
+            "decl_doc"
+          ],
+          [
+            327,
+            false,
+            "decl_doc"
+          ],
+          [
+            331,
+            false,
+            "mod_doc"
+          ],
+          [
+            331,
+            false,
+            "decl_doc"
+          ],
+          [
+            344,
+            false,
+            "decl_doc"
+          ],
+          [
+            359,
+            false,
+            "decl_doc"
+          ],
+          [
+            367,
+            false,
+            "mod_doc"
+          ],
+          [
+            367,
+            false,
+            "decl_doc"
+          ],
+          [
+            379,
+            false,
+            "decl_doc"
+          ],
+          [
+            391,
+            false,
+            "mod_doc"
+          ],
+          [
+            391,
+            false,
+            "decl_doc"
+          ],
+          [
+            394,
+            false,
+            "decl_doc"
+          ],
+          [
+            401,
+            false,
+            "decl_doc"
+          ],
+          [
+            404,
+            false,
+            "decl_doc"
+          ],
+          [
+            407,
+            false,
+            "decl_doc"
+          ],
+          [
+            411,
+            false,
+            "decl_doc"
+          ],
+          [
+            415,
+            false,
+            "decl_doc"
+          ],
+          [
+            420,
+            false,
+            "mod_doc"
+          ],
+          [
+            420,
+            false,
+            "decl_doc"
+          ],
+          [
+            424,
+            false,
+            "decl_doc"
+          ],
+          [
+            427,
+            false,
+            "decl_doc"
+          ],
+          [
+            429,
+            false,
+            "decl_doc"
+          ],
+          [
+            547,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Blocks.lean": {
+        "code_sha256": "4ad5688d0377dc75e2b141983efc83f91b0fda5a1ef35b394be907badbf93c90",
+        "code_lines": 161,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            92,
+            false,
+            "mod_doc"
+          ],
+          [
+            95,
+            false,
+            "decl_doc"
+          ],
+          [
+            148,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/FeitFine.lean": {
+        "code_sha256": "a0e010708865e9d88a403e9b44263e59da647f1ca7f34264a21fc31105e9474a",
+        "code_lines": 275,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            76,
+            false,
+            "decl_doc"
+          ],
+          [
+            105,
+            false,
+            "decl_doc"
+          ],
+          [
+            154,
+            false,
+            "decl_doc"
+          ],
+          [
+            216,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/FormClasses.lean": {
+        "code_sha256": "489273d448ada2e2187243c89d4e6cece75245c752eecdc69d286bc4033991bd",
+        "code_lines": 321,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            142,
+            false,
+            "decl_doc"
+          ],
+          [
+            153,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            230,
+            false,
+            "decl_doc"
+          ],
+          [
+            248,
+            false,
+            "decl_doc"
+          ],
+          [
+            283,
+            false,
+            "decl_doc"
+          ],
+          [
+            304,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Forms.lean": {
+        "code_sha256": "ee4e72128155210b88d9500a61ddaf74fe6f294c050a6cb6cc056a9ec486a0a8",
+        "code_lines": 489,
+        "doc_slots": [
+          [
+            11,
+            false,
+            "mod_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            54,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            180,
+            false,
+            "decl_doc"
+          ],
+          [
+            192,
+            false,
+            "decl_doc"
+          ],
+          [
+            212,
+            false,
+            "decl_doc"
+          ],
+          [
+            233,
+            false,
+            "decl_doc"
+          ],
+          [
+            250,
+            false,
+            "decl_doc"
+          ],
+          [
+            273,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            293,
+            false,
+            "decl_doc"
+          ],
+          [
+            312,
+            false,
+            "decl_doc"
+          ],
+          [
+            346,
+            false,
+            "decl_doc"
+          ],
+          [
+            396,
+            false,
+            "decl_doc"
+          ],
+          [
+            467,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/HenselTransfer.lean": {
+        "code_sha256": "a0fe1f5b5d0d14065cb415ad93ac4f3d8bf6defc9d37ec3db9382ed7a72892a9",
+        "code_lines": 885,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            78,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            113,
+            false,
+            "decl_doc"
+          ],
+          [
+            197,
+            false,
+            "decl_doc"
+          ],
+          [
+            202,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            307,
+            false,
+            "decl_doc"
+          ],
+          [
+            389,
+            false,
+            "decl_doc"
+          ],
+          [
+            393,
+            false,
+            "decl_doc"
+          ],
+          [
+            397,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/HermDecomp.lean": {
+        "code_sha256": "54438eba45813dad36d8ae0ed45fb7dc81c6fee2f6042b1025a9c1f7e2916c61",
+        "code_lines": 270,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "mod_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            62,
+            false,
+            "decl_doc"
+          ],
+          [
+            66,
+            false,
+            "mod_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            93,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "mod_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            130,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            175,
+            false,
+            "mod_doc"
+          ],
+          [
+            176,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            189,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            260,
+            false,
+            "mod_doc"
+          ],
+          [
+            260,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Hermitian.lean": {
+        "code_sha256": "fdbdce8942e7c9d662ec3f2921445d1a0a2c665f2847a88afd25bfea15ebdfde",
+        "code_lines": 215,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            66,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            153,
+            false,
+            "decl_doc"
+          ],
+          [
+            204,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Model.lean": {
+        "code_sha256": "d9e9e1011917719a356c7596e5308dcaa9358ef2a844750cddd385beb808fdb6",
+        "code_lines": 356,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            95,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            210,
+            false,
+            "mod_doc"
+          ],
+          [
+            210,
+            false,
+            "decl_doc"
+          ],
+          [
+            212,
+            false,
+            "decl_doc"
+          ],
+          [
+            263,
+            false,
+            "decl_doc"
+          ],
+          [
+            279,
+            false,
+            "decl_doc"
+          ],
+          [
+            305,
+            false,
+            "decl_doc"
+          ],
+          [
+            344,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/NilpotentPairs.lean": {
+        "code_sha256": "f82e23fce48e4236058a7e047c6629d1104674b24e4a0b2995e5dae4ee9df140",
+        "code_lines": 970,
+        "doc_slots": [
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            114,
+            false,
+            "decl_doc"
+          ],
+          [
+            167,
+            false,
+            "decl_doc"
+          ],
+          [
+            231,
+            false,
+            "decl_doc"
+          ],
+          [
+            279,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            285,
+            false,
+            "decl_doc"
+          ],
+          [
+            291,
+            false,
+            "decl_doc"
+          ],
+          [
+            309,
+            false,
+            "decl_doc"
+          ],
+          [
+            467,
+            false,
+            "decl_doc"
+          ],
+          [
+            706,
+            false,
+            "decl_doc"
+          ],
+          [
+            955,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/OddOrthogonal.lean": {
+        "code_sha256": "034483879d324184f93f593e17c3fe8eeccc984dab230c6754d1b13ccf379a1f",
+        "code_lines": 534,
+        "doc_slots": [
+          [
+            11,
+            false,
+            "mod_doc"
+          ],
+          [
+            14,
+            false,
+            "mod_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "mod_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ],
+          [
+            123,
+            false,
+            "decl_doc"
+          ],
+          [
+            162,
+            false,
+            "decl_doc"
+          ],
+          [
+            186,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            247,
+            false,
+            "decl_doc"
+          ],
+          [
+            257,
+            false,
+            "decl_doc"
+          ],
+          [
+            304,
+            false,
+            "mod_doc"
+          ],
+          [
+            317,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "decl_doc"
+          ],
+          [
+            330,
+            false,
+            "decl_doc"
+          ],
+          [
+            354,
+            false,
+            "decl_doc"
+          ],
+          [
+            400,
+            false,
+            "decl_doc"
+          ],
+          [
+            413,
+            false,
+            "decl_doc"
+          ],
+          [
+            472,
+            false,
+            "decl_doc"
+          ],
+          [
+            483,
+            false,
+            "decl_doc"
+          ],
+          [
+            501,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/PrimaryDecomp.lean": {
+        "code_sha256": "34ad252b772923b0b9968552e7f4e2d9a5531fa86c8db44627e6c81b06fb48ce",
+        "code_lines": 1448,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            82,
+            false,
+            "decl_doc"
+          ],
+          [
+            92,
+            false,
+            "decl_doc"
+          ],
+          [
+            152,
+            false,
+            "decl_doc"
+          ],
+          [
+            243,
+            false,
+            "decl_doc"
+          ],
+          [
+            257,
+            false,
+            "decl_doc"
+          ],
+          [
+            386,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "decl_doc"
+          ],
+          [
+            579,
+            false,
+            "decl_doc"
+          ],
+          [
+            657,
+            false,
+            "decl_doc"
+          ],
+          [
+            734,
+            false,
+            "decl_doc"
+          ],
+          [
+            788,
+            false,
+            "decl_doc"
+          ],
+          [
+            1372,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/QSeries.lean": {
+        "code_sha256": "91fda9235750fc141a7cc08c706e06201c1f0f51d1a2dae76cde85787a48c247",
+        "code_lines": 564,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            79,
+            false,
+            "mod_doc"
+          ],
+          [
+            179,
+            false,
+            "mod_doc"
+          ],
+          [
+            179,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "decl_doc"
+          ],
+          [
+            288,
+            false,
+            "mod_doc"
+          ],
+          [
+            288,
+            false,
+            "decl_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            341,
+            false,
+            "decl_doc"
+          ],
+          [
+            521,
+            false,
+            "decl_doc"
+          ],
+          [
+            535,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Reduction.lean": {
+        "code_sha256": "f66dd5dec5c167411c6cff3c83c6663c3e9e56b74a257733374a8f063bbb93a1",
+        "code_lines": 1703,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            58,
+            false,
+            "mod_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            162,
+            false,
+            "mod_doc"
+          ],
+          [
+            189,
+            false,
+            "decl_doc"
+          ],
+          [
+            417,
+            false,
+            "decl_doc"
+          ],
+          [
+            498,
+            false,
+            "decl_doc"
+          ],
+          [
+            546,
+            false,
+            "mod_doc"
+          ],
+          [
+            1416,
+            false,
+            "mod_doc"
+          ],
+          [
+            1416,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/SeriesTransfer.lean": {
+        "code_sha256": "0b30d9f7a18131cc8fd5d34fa5eb63c027d764da8d6ea6dc965ac6edd996bc4d",
+        "code_lines": 69,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/SigmaTransfer.lean": {
+        "code_sha256": "b74e5f381b4e7676d88df4f422a45832a8ece00a6d51782fb3e10a309e9b22cc",
+        "code_lines": 389,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            54,
+            false,
+            "decl_doc"
+          ],
+          [
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            80,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ],
+          [
+            156,
+            false,
+            "decl_doc"
+          ],
+          [
+            240,
+            false,
+            "decl_doc"
+          ],
+          [
+            359,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Small.lean": {
+        "code_sha256": "3f6f6adfcdbb454abdcc20339f0dba3a9f3411af2b452a4765f27f08cd9b85c7",
+        "code_lines": 83,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Star.lean": {
+        "code_sha256": "2a3eced87fa53a10f1eebfd706c35524b3a45ca1ac84a7c1c5715d3a17e1ce18",
+        "code_lines": 287,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "mod_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            104,
+            false,
+            "mod_doc"
+          ],
+          [
+            106,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "mod_doc"
+          ],
+          [
+            215,
+            false,
+            "mod_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            262,
+            false,
+            "decl_doc"
+          ],
+          [
+            272,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Structure.lean": {
+        "code_sha256": "a15500100a1c7699d86ae14bb65ef6aa8c0080db77974aaa5a2560ed73fcd986",
+        "code_lines": 541,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ],
+          [
+            121,
+            false,
+            "decl_doc"
+          ],
+          [
+            128,
+            false,
+            "decl_doc"
+          ],
+          [
+            163,
+            false,
+            "decl_doc"
+          ],
+          [
+            172,
+            false,
+            "decl_doc"
+          ],
+          [
+            228,
+            false,
+            "decl_doc"
+          ],
+          [
+            334,
+            false,
+            "mod_doc"
+          ],
+          [
+            352,
+            false,
+            "decl_doc"
+          ],
+          [
+            435,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Trace.lean": {
+        "code_sha256": "aa70b000799797e099cf63f415429f3f1737d8296875e6afbf32094f3b45834a",
+        "code_lines": 22,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/TransferGL.lean": {
+        "code_sha256": "1fb199d0b1dd91bbeffd1320d09c8af57379bafa7d71521ae7cf510724f859aa",
+        "code_lines": 193,
+        "doc_slots": [
+          [
+            9,
+            false,
+            "mod_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            62,
+            false,
+            "decl_doc"
+          ],
+          [
+            64,
+            false,
+            "decl_doc"
+          ],
+          [
+            72,
+            false,
+            "decl_doc"
+          ],
+          [
+            167,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/TwoByTwo.lean": {
+        "code_sha256": "c6edaecccb64bd0670811ec64f92c64283bbf6baabade13308f4bed3879dd17d",
+        "code_lines": 140,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            54,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "mod_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            85,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            128,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "WeylTransferFiniteFields/Weyl.lean": {
+        "code_sha256": "16635e53889afbee10157a6f7c643421c51fdead7906a4057f42a5393d67f1f0",
+        "code_lines": 84,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "WeylTransferFiniteFields.weylCount",
+      "role": "core",
+      "prose_ref": "Section 2 (ordinary Weyl count W_n(q))",
+      "note": "Exact cardinality of {(A, B) in M_n(F)^2 : AB - BA = I_n}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.commutingCount",
+      "role": "core",
+      "prose_ref": "Section 2 (commuting pair count C_m(q))",
+      "note": "Exact cardinality of {(C, D) in M_m(F)^2 : CD = DC}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeWeylCount",
+      "role": "core",
+      "prose_ref": "Section 2 (transpose Weyl count T_n(q))",
+      "note": "Exact cardinality of {A in M_n(F) : A A^T - A^T A = I_n}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeNormalCount",
+      "role": "core",
+      "prose_ref": "Section 2 (transpose normal count nu_m(q))",
+      "note": "Exact cardinality of {X in M_m(F) : X X^T = X^T X}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.orthogonalCount",
+      "role": "core",
+      "prose_ref": "Section 2 (dot-product isometry order |O_m(q)|)",
+      "note": "Exact cardinality of {g in M_m(F) : g g^T = I_m} in every characteristic."
+    },
+    {
+      "name": "WeylTransferFiniteFields.frobStar",
+      "role": "core",
+      "prose_ref": "Section 2 (Frobenius conjugate transpose A^*)",
+      "note": "Entrywise q-th power followed by transpose: (A^*)_{ij} = (A_{ji})^q."
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermWeylCount",
+      "role": "core",
+      "prose_ref": "Section 2 (Hermitian Weyl count H_n(q))",
+      "note": "Exact cardinality of {A in M_n(K) : A A^* - A^* A = I_n}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermNormalCount",
+      "role": "core",
+      "prose_ref": "Section 2 (Hermitian normal count nu^U_m(q))",
+      "note": "Exact cardinality of {X in M_m(K) : X X^* = X^* X}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.unitaryCount",
+      "role": "core",
+      "prose_ref": "Section 2 (unitary group order |U_m(q)|)",
+      "note": "Exact cardinality of {g in M_m(K) : g g^* = I_m}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.skewCommutingCount",
+      "role": "core",
+      "prose_ref": "Section 2 (skew-Hermitian commuting pairs in u_m(q))",
+      "note": "Exact cardinality of {(S1, S2) in M_m(K)^2 : S1^* = -S1, S2^* = -S2, S1 S2 = S2 S1}."
+    },
+    {
+      "name": "WeylTransferFiniteFields.IsProdExpansion",
+      "role": "core",
+      "prose_ref": "Section 1 (coefficientwise finite-subset limit of formal Euler products)",
+      "note": "For every degree n, coeff_n(prod_{i in s} f i) tends to coeff_n S along finite subsets s."
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Corollary 13 normalized ordinary series)",
+      "note": "PowerSeries over R with n-th coefficient W_n(q) / |GL_n(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.commutingSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Feit-Fine normalized commuting-pair series)",
+      "note": "PowerSeries over R with m-th coefficient C_m(q) / |GL_m(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylFactor",
+      "role": "core",
+      "prose_ref": "Section 1 (Corollary 13 substituted Euler factor)",
+      "note": "Formal inverse (1 - q^(1-j) u^(p(i+1)))^(-1) in PowerSeries R."
+    },
+    {
+      "name": "WeylTransferFiniteFields.feitFineFactor",
+      "role": "core",
+      "prose_ref": "Section 1 (Feit-Fine Euler factor)",
+      "note": "Formal inverse (1 - q^(1-j) x^(i+1))^(-1) in PowerSeries R."
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Corollary 14 normalized Hermitian series)",
+      "note": "PowerSeries over R with n-th coefficient H_n(q) / |U_n(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.skewCommutingSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Fulman-Guralnick normalized u_m(q) commuting series)",
+      "note": "PowerSeries over R with m-th coefficient C^U_m(q) / |U_m(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Proposition 23 normalized transpose series)",
+      "note": "PowerSeries over R with n-th coefficient T_n(q) / |O_n(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.transposeNormalSeries",
+      "role": "core",
+      "prose_ref": "Section 1 (Proposition 23 normalized transpose-normal series)",
+      "note": "PowerSeries over R with m-th coefficient nu_m(q) / |O_m(q)|."
+    },
+    {
+      "name": "WeylTransferFiniteFields.hermFactor",
+      "role": "core",
+      "prose_ref": "Section 1 (Corollary 14 substituted Euler factor)",
+      "note": "Formal inverse (1 - (-1)^l q^(1-l) u^(p(i+1)))^(-1) in PowerSeries R."
+    },
+    {
+      "name": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "role": "core",
+      "prose_ref": "Section 1 (Fulman-Guralnick Theorem 3.7 Euler factor)",
+      "note": "Formal inverse (1 - (-1)^l q^(1-l) x^(i+1))^(-1) in PowerSeries R."
+    },
+    {
+      "name": "WeylTransferFiniteFields.IsKerFrame",
+      "role": "core",
+      "prose_ref": "Section 3 (Proposition 21 frame phi of ker L)",
+      "note": "Linearly independent columns of phi : M_{n x m}(F) spanning ker(L)."
+    },
+    {
+      "name": "WeylTransferFiniteFields.IsAdjointForm",
+      "role": "core",
+      "prose_ref": "Sections 2-3 (nondegenerate sigma-Hermitian adjoint form H)",
+      "note": "Gram matrix H satisfying H^* = H, det(H) != 0, and H Q = P^* H for involution sigma."
+    },
+    {
+      "name": "WeylTransferFiniteFields.weylTwistDelta",
+      "role": "core",
+      "prose_ref": "Section 3 (Proposition 21(3) odd-p symmetric twist delta)",
+      "note": "Scalar twist prod_{i=0}^{p-1} (-1)^i i! in F for odd characteristic p."
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_transpose_vanish",
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality and natural number n not divisible by char(F).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_transpose_transfer",
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_transfer",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality and positive integer m >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_herm_vanish",
+      "decl": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2 and natural number n not divisible by char(K).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_herm_transfer",
+      "decl": "WeylTransferFiniteFields.hermWeylCount_transfer",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2 and positive integer m >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_weyl_vanish",
+      "decl": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality and natural number n not divisible by char(F).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_weyl_transfer",
+      "decl": "WeylTransferFiniteFields.weylCount_transfer",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality and positive integer m >= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_weyl_char",
+      "decl": "WeylTransferFiniteFields.weylCount_char",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality; cleared-denominator identity cast to Z.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weylCount_char_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_weyl_two",
+      "decl": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with char(F) = 2; closed polynomial cast to Z.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_transpose_char_odd",
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with char(F) != 2 (odd characteristic).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_transpose_two",
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with char(F) = 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_herm_char",
+      "decl": "WeylTransferFiniteFields.hermWeylCount_char",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_herm_two",
+      "decl": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2 and char(K) = 2; closed polynomial cast to Z.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_transpose_odd_poly",
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with char(F) = 2l + 1 (odd prime characteristic); cast to Z.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_orth_odd",
+      "decl": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with char(F) != 2 and integer l >= 0; cast to Z.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_series_coeff",
+      "decl": "WeylTransferFiniteFields.weyl_series_coeff",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality and dimension n >= 0 (paired with transpose_series_coeff and herm_series_coeff in Basic.lean).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weyl_series_coeff_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_unormal_count",
+      "decl": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2 and dimension m >= 0.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_reduction",
+      "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F of characteristic p and dimension m >= 0; coordinate matrix form.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_herm_decomp",
+      "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field K with |K| = q^2 and dimension m >= 0; arbitrary nonzero theta^q = -theta (theta = 1 when p = 2).",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_weyl_series",
+      "decl": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality; unconditional coefficientwise convergence of the substituted Feit-Fine Euler product in PowerSeries R.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_feit_fine",
+      "decl": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields",
+      "applicability": "instantiable",
+      "assumptions_plain": "Finite field F with decidable equality; unconditional coefficientwise convergence of the Feit-Fine commuting-pair Euler product in PowerSeries R.",
+      "witness_status": "pending_replay",
+      "witness_decl": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "WeylTransferFiniteFields.commutingCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {CD // P}; zero Nat.div in elaborated kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.commutingCount",
+      "trap": "nat_div",
+      "operand_key": "/ CD.1",
+      "guarded_obligation": "Subtype predicate delimiter // before CD.1 (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before CD.1; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermNormalCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {X // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermNormalCount",
+      "trap": "nat_div",
+      "operand_key": "/ X",
+      "guarded_obligation": "Subtype predicate delimiter // before X (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before X; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermWeylCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {A // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermWeylCount",
+      "trap": "nat_div",
+      "operand_key": "/ A",
+      "guarded_obligation": "Subtype predicate delimiter // before A (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before A; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermWeylCount",
+      "trap": "nat_sub",
+      "operand_key": "- frobStar",
+      "guarded_obligation": "Matrix ring subtraction over field K (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin n) (Fin n) K over Field K (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.orthogonalCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {g // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.orthogonalCount",
+      "trap": "nat_div",
+      "operand_key": "/ g",
+      "guarded_obligation": "Subtype predicate delimiter // before g (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before g; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeNormalCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {X // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeNormalCount",
+      "trap": "nat_div",
+      "operand_key": "/ X",
+      "guarded_obligation": "Subtype predicate delimiter // before X (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before X; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {A // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount",
+      "trap": "nat_div",
+      "operand_key": "/ A",
+      "guarded_obligation": "Subtype predicate delimiter // before A (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before A; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount",
+      "trap": "nat_sub",
+      "operand_key": "- Aᵀ",
+      "guarded_obligation": "Matrix ring subtraction over field F (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin n) (Fin n) F over Field F (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.unitaryCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {g // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.unitaryCount",
+      "trap": "nat_div",
+      "operand_key": "/ g",
+      "guarded_obligation": "Subtype predicate delimiter // before g (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before g; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Subtype predicate delimiter // (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Source-level lexer artifact on Lean Subtype syntax {AB // P}; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylCount",
+      "trap": "nat_div",
+      "operand_key": "/ AB.1",
+      "guarded_obligation": "Subtype predicate delimiter // before AB.1 (not division)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexer artifact, not division: second slash of Lean Subtype delimiter // before AB.1; zero Nat.div in kernel Expr."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylCount",
+      "trap": "nat_sub",
+      "operand_key": "- AB.2",
+      "guarded_obligation": "Matrix ring subtraction over field F (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin n) (Fin n) F over Field F (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.neZero_of_fact_prime",
+      "trap": "local_instance_or_notation",
+      "operand_key": "neZero_of_fact_prime",
+      "guarded_obligation": "Internal NeZero p instance from Fact p.Prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Internal helper instance in Blocks.lean deriving NeZero p from Fact p.Prime; absent from all exported theorem signatures."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.nonempty_fin_of_fact_prime",
+      "trap": "local_instance_or_notation",
+      "operand_key": "nonempty_fin_of_fact_prime",
+      "guarded_obligation": "Internal Nonempty (Fin p) instance from Fact p.Prime",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Internal helper instance in Blocks.lean deriving Nonempty (Fin p) from Fact p.Prime; absent from all exported theorem signatures."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.commutingSeries",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin m) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_m(F)| >= 1 for every dimension m and finite field F (card_GL_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by (Fintype.card (GL (Fin m) F) : R), strictly positive since 1 is invertible (card_GL_pos in Basic.lean); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylSeries",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| >= 1 for every dimension n and finite field F (card_GL_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by (Fintype.card (GL (Fin n) F) : R), strictly positive since 1 is invertible (card_GL_pos in Basic.lean); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermSeries",
+      "trap": "real_div",
+      "operand_key": "(unitaryCount K q n : ℝ)",
+      "guarded_obligation": "Denominator |U_n(q)| >= 1 when Fintype.card K = q^2 (q_pos_of_card and unitaryCount_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by unitaryCount K q n; theorem hermSeries_isProdExpansion_iff enforces Fintype.card K = q^2, giving q >= 2 (q_pos_of_card) and |U_n(q)| >= 1 (unitaryCount_pos in Basic.lean)."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.skewCommutingSeries",
+      "trap": "real_div",
+      "operand_key": "(unitaryCount K q m : ℝ)",
+      "guarded_obligation": "Denominator |U_m(q)| >= 1 when Fintype.card K = q^2 (q_pos_of_card and unitaryCount_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by unitaryCount K q m; theorem hermSeries_isProdExpansion_iff enforces Fintype.card K = q^2, giving q >= 2 (q_pos_of_card) and |U_m(q)| >= 1 (unitaryCount_pos in Basic.lean)."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeSeries",
+      "trap": "real_div",
+      "operand_key": "(orthogonalCount F n : ℝ)",
+      "guarded_obligation": "Denominator |O_n(F)| >= 1 for every dimension n and finite field F (orthogonalCount_pos' in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by orthogonalCount F n, strictly positive since the identity matrix satisfies g g^T = 1 (orthogonalCount_pos' in Basic.lean); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeNormalSeries",
+      "trap": "real_div",
+      "operand_key": "(orthogonalCount F m : ℝ)",
+      "guarded_obligation": "Denominator |O_m(F)| >= 1 for every dimension m and finite field F (orthogonalCount_pos' in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by orthogonalCount F m, strictly positive since the identity matrix satisfies g g^T = 1 (orthogonalCount_pos' in Basic.lean); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_series_coeff",
+      "trap": "real_div",
+      "operand_key": "Fintype.card",
+      "guarded_obligation": "Denominator |GL_r(F)| >= 1 in both sides of coeff_transfer (card_GL_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Real division by (Fintype.card (GL (Fin k) F) : R), strictly positive for every k >= 0 (card_GL_pos in Basic.lean); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_series_coeff",
+      "trap": "real_div",
+      "operand_key": "ringChar",
+      "guarded_obligation": "Natural quotient n / ringChar F inside Fin index under `if ringChar F | n` (ringChar_ne_zero_of_fintype)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "False positive for real_div: token ringChar follows `/` in (n / ringChar F) inside Fin index, guarded by `if ringChar F | n` and ringChar F prime; real denominator is |GL_{n/p}(F)| >= 1."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_series_coeff",
+      "trap": "nat_div",
+      "operand_key": "/ ringChar",
+      "guarded_obligation": "Natural division `n / ringChar F` restricted to branch `if ringChar F | n` with prime ringChar F",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural division occurs only inside the `if ringChar F | n` branch, where ringChar F >= 2 (CharP.char_is_prime) evenly divides n without remainder."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.feitFineFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℤ) - ij.2)",
+      "guarded_obligation": "Integer zpow on positive integer-cast real cardinality (Fintype.card F : R)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Int power (zpow) on (Fintype.card F : R) >= 2 and PowerSeries.X, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℤ) - ij.2)",
+      "guarded_obligation": "Integer zpow on positive integer-cast real cardinality (Fintype.card F : R)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Int power (zpow) on (Fintype.card F : R) >= 2 and PowerSeries.X, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ij.2",
+      "guarded_obligation": "Natural npow (-1 : R)^ij.2 and PowerSeries.X^nat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power of (-1 : R) and PowerSeries.X, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.hermFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℤ) - ij.2)",
+      "guarded_obligation": "Integer zpow (q : R)^z for integer z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Int power (zpow) on (q : R) with q >= 2, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ij.2",
+      "guarded_obligation": "Natural npow (-1 : R)^ij.2 and PowerSeries.X^nat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power of (-1 : R) and PowerSeries.X, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.fulmanGuralnickFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℤ) - ij.2)",
+      "guarded_obligation": "Integer zpow (q : R)^z for integer z",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Int power (zpow) on (q : R) with q >= 2, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (l ^ 2)",
+      "guarded_obligation": "Natural exponentiation on Z (`(Fintype.card F : Z) ^ (l ^ 2)`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power in integer ring Z, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (2 * i)",
+      "guarded_obligation": "Natural exponentiation on Z (`(Fintype.card F : Z) ^ (2 * i)`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power in integer ring Z, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Integer subtraction after Nat.cast (`(Fintype.card F : Z)^(2*i) - 1`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact int subtraction after Nat.cast, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (l ^ 2)",
+      "guarded_obligation": "Natural exponentiation on Z (`(Fintype.card F : Z) ^ (l ^ 2)`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power in integer ring Z, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (2 * i)",
+      "guarded_obligation": "Natural exponentiation on Z (`(Fintype.card F : Z) ^ (2 * i)`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power in integer ring Z, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (l ^ 2 + 1)",
+      "guarded_obligation": "Natural exponentiation on Z (`(Fintype.card F : Z) ^ (l ^ 2 + 1)`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact Nat power in integer ring Z, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Integer subtraction after Nat.cast (`(Fintype.card F : Z)^(2*i) - 1`)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical false positive: exact int subtraction after Nat.cast, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weylTwistDelta",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Upper index bound p = ringChar F matches Paper Prop. 21(3) product i = 0, ..., p - 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Finset.range (ringChar F) enumerates integers 0, ..., p - 1, matching prod_{i=0}^{p-1} (-1)^i i! in Prop. 21(3) without off-by-one shift."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "trap": "nat_sub",
+      "operand_key": "- Q",
+      "guarded_obligation": "Matrix commutator subtraction P * Q - Q * P over field F (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin n) (Fin n) F over Field F (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "trap": "nat_sub",
+      "operand_key": "- Q₁",
+      "guarded_obligation": "Matrix commutator subtraction P_1 * Q_1 - Q_1 * P_1 over field F (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin (p*m)) (Fin (p*m)) F over Field F (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "trap": "nat_sub",
+      "operand_key": "- Q₂",
+      "guarded_obligation": "Matrix commutator subtraction P_2 * Q_2 - Q_2 * P_2 over field F (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin (p*m)) (Fin (p*m)) F over Field F (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "trap": "nat_sub",
+      "operand_key": "- e",
+      "guarded_obligation": "Matrix subtraction A - e * K' and field subtraction e^q - e over field K (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtractions A - e * K' and e^q - e occur in Matrix / Field K (additive groups), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "trap": "nat_sub",
+      "operand_key": "- frobStar",
+      "guarded_obligation": "Matrix subtraction A - A* and A A* - A* A over field K (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtractions A - frobStar q A and A * frobStar q A - frobStar q A * A occur in Matrix (Fin m) (Fin m) K over Field K, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "trap": "nat_sub",
+      "operand_key": "- K'",
+      "guarded_obligation": "Matrix commutator subtraction H * K' - K' * H over field K (non-truncating)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin m) (Fin m) K over Field K (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_of_recurrence",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Summation range Finset.range (r + 1) covers 0 ≤ t ≤ r in nilpotent recurrence",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Finset.range (r + 1) iterates exactly t = 0, ..., r in QSeries.lean without off-by-one truncation."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_of_recurrence",
+      "trap": "nat_sub",
+      "operand_key": "- t",
+      "guarded_obligation": "Index difference r - t guarded by t ∈ Finset.range (r + 1) (t ≤ r)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "For every t ∈ Finset.range (r + 1), t ≤ r holds, so r - t is exact non-truncating subtraction."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.bivarQ_eq_of_recurrence",
+      "trap": "nat_sub",
+      "operand_key": "- r",
+      "guarded_obligation": "Index difference n - r guarded by explicit hypothesis r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hrn : r ≤ n ensures n - r never truncates."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_GL_split",
+      "trap": "nat_sub",
+      "operand_key": "- Fintype.card",
+      "guarded_obligation": "Factor q^n - q^i guarded by i : Fin k with k ≤ n and q ≥ 2",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since i.val < k ≤ n and Fintype.card F ≥ 2, q^i < q^n so q^n - q^i is strictly positive without truncation."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_GL_split",
+      "trap": "nat_sub",
+      "operand_key": "- k",
+      "guarded_obligation": "Codimension n - k guarded by explicit hypothesis hk : k ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hk : k ≤ n guarantees n - k is exact."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_lifts_over_image",
+      "trap": "nat_sub",
+      "operand_key": "- r",
+      "guarded_obligation": "Image dimension k = n - r guarded by explicit hypothesis hrn : r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hrn : r ≤ n guarantees n - r is exact in NilpotentPairs.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_lifts_over_image",
+      "trap": "nat_sub",
+      "operand_key": "- t",
+      "guarded_obligation": "Exponent k - t guarded by t = dim ker(f_W) ≤ dim W = k",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since fgW : NilpCommEnd F W t has ker dimension t ≤ finrank W = k, k - t is non-truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_lifts_over_image",
+      "trap": "nat_sub",
+      "operand_key": "- Fintype.card",
+      "guarded_obligation": "Surjective-map factor q^r - q^i guarded by i < t ≤ r and q ≥ 2",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Each factor q^r - q^i has i < t ≤ r and q ≥ 2 (zero when t > r via empty/zero product), never falsely truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_subspaces_finrank",
+      "trap": "nat_sub",
+      "operand_key": "- k",
+      "guarded_obligation": "Codimension n - k guarded by explicit hypothesis hk : k ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hk : k ≤ n guarantees n - k is exact in NilpotentPairs.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.card_surjective_linearMap",
+      "trap": "nat_sub",
+      "operand_key": "- Fintype.card",
+      "guarded_obligation": "Factor q^r - q^i in surjection count over finite field F",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "When t ≤ r each i < t gives q^i < q^r (positive); when t > r the i = r factor gives q^r - q^r = 0, matching the empty surjection set."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (n / d)",
+      "guarded_obligation": "Natural-exponent power a ^ (n / d) on ℝ (not Real.rpow)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Uses exact natural-number exponentiation Pow.pow on ℝ inside the d ∣ n branch, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_geomFactor",
+      "trap": "nat_div",
+      "operand_key": "/ d",
+      "guarded_obligation": "Exact quotient n / d guarded by if d ∣ n and hd : 0 < d",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Division n / d occurs strictly inside the if d ∣ n branch with explicit hypothesis hd : 0 < d."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_localNilpSeries_mul",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin (P.1.natDegree * e)) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_{deg(P)*e}(F)| ≥ 1 in local nilpotent series",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The identity matrix lies in GL, so Fintype.card (GL ...) ≥ 1 (card_GL_field_pos); division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_of_ge",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product ranges Finset.range M and Finset.range e cover indices k = 0, ..., M - 1 and 0, ..., e - 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches shifted degrees k + 1 from 1 to M and 1 to e under explicit hypothesis hM : e ≤ M."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_sum",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Summation range Finset.range (r + 1) covers 0 ≤ t ≤ r and product range Finset.range n covers 0 ≤ k < n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches exact recurrence summation 0 ≤ t ≤ r and degree factors k + 1 ≤ n in QSeries.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_sum",
+      "trap": "nat_sub",
+      "operand_key": "- t",
+      "guarded_obligation": "Index difference r - t guarded by t ∈ Finset.range (r + 1)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every summand satisfies t ≤ r, so r - t is non-truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_eq_sum",
+      "trap": "nat_sub",
+      "operand_key": "- r",
+      "guarded_obligation": "Index difference n - r guarded by explicit hypothesis r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis r ≤ n in harec guarantees n - r is non-truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_shift",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range M and sum range Finset.range (n + 1)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Enumerates k = 0, ..., M - 1 (degrees c + k + 1) and r = 0, ..., n in QSeries.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_expand_qExpSeries_shift",
+      "trap": "nat_sub",
+      "operand_key": "- c * r",
+      "guarded_obligation": "Index difference n - c * r guarded by if c * r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Appears strictly inside the explicit if c * r ≤ n branch."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_geomFactor_irrLe",
+      "trap": "real_log_rpow",
+      "operand_key": "^ P.1",
+      "guarded_obligation": "Natural-exponent power a ^ P.1.natDegree on ℝ (not Real.rpow)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Uses exact natural-number exponentiation on ℝ by polynomial degree P.1.natDegree, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_localNilpSeries",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| ≥ 1 in local-to-global Euler product",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin n) F) ≥ 1 for every n and finite field F; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_of_supported_mul",
+      "trap": "real_div",
+      "operand_key": "d",
+      "guarded_obligation": "Natural quotient u / d i inside if d i ∣ u with explicit hd : ∀ i ∈ s, 0 < d i",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical real_div hit on natural division u / d i guarded by d i ∣ u and 0 < d i in PrimaryDecomp.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_prod_of_supported_mul",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Finite index range for product coefficient expansion in PrimaryDecomp.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches exact finite product expansion bounds with no off-by-one shift."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range m covers r = 0, ..., m - 1 for m-th q-Pochhammer coefficient",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches ∏_{r=0}^{m-1} (1 - u^{N+r}) / (1 - u^{r+1}) in QSeries.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial",
+      "trap": "real_div",
+      "operand_key": "(1 - u ^ (r + 1))",
+      "guarded_obligation": "Denominator 1 - u^(r + 1) > 0 under explicit hypotheses 0 ≤ u and u < 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since 0 ≤ u < 1 and r + 1 ≥ 1, u^(r + 1) < 1 so 1 - u^(r + 1) > 0."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.coeff_qExpPartial_succ",
+      "trap": "real_div",
+      "operand_key": "(1 - u ^ (m + 1))",
+      "guarded_obligation": "Denominator 1 - u^(m + 1) > 0 under explicit hypotheses 0 ≤ u and u < 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since 0 ≤ u < 1 and m + 1 ≥ 1, u^(m + 1) < 1 so 1 - u^(m + 1) > 0."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.commutingCard_div_card_GL_eq_sum_primary",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| ≥ 1 on left-hand side of primary decomposition",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin n) F) ≥ 1 for every finite field F and n; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.commutingCard_div_card_GL_eq_sum_primary",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin (P.1.natDegree * e.1 P)) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_{deg(P)*e(P)}(F)| ≥ 1 in each primary factor",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every primary-block general linear group contains 1 and has positive order; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.feitFineRect_coeff_tendsto",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| ≥ 1 in rectangular partial-product limit",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin n) F) ≥ 1 for every finite field F and n; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.feitFine_isProdExpansion",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((1 : ℤ) - ij.2)",
+      "guarded_obligation": "Integer power zpow on (Fintype.card F : ℝ) ≥ 2 (not Real.rpow)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Uses exact integer power zpow on positive real cardinality (Fintype.card F : ℝ) ≥ 2, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.feitFine_isProdExpansion",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| ≥ 1 in Feit-Fine limit theorem",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin n) F) ≥ 1 for every finite field F and n; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.fintype_card_GL_field",
+      "trap": "nat_sub",
+      "operand_key": "- Fintype.card",
+      "guarded_obligation": "Factor q^n - q^i guarded by i : Fin n and q = Fintype.card F ≥ 2",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since i.val < n and q ≥ 2, q^i < q^n so subtraction in ℕ never truncates."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.geomFactor_eq_mk",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (n / d)",
+      "guarded_obligation": "Natural-exponent power a ^ (n / d) on ℝ inside if d ∣ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Uses exact natural-number exponentiation on ℝ, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.geomFactor_eq_mk",
+      "trap": "real_div",
+      "operand_key": "d",
+      "guarded_obligation": "Natural quotient n / d inside if d ∣ n with explicit hd : 0 < d",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical real_div hit on exact natural division n / d guarded by d ∣ n and 0 < d."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.localNilpSeries_eq_expand",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range n covers shifted indices k + 1 = 1, ..., n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Truncates local nilpotent product at degree n in FeitFine.lean with exact index alignment."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.localNilpSeries_eq_expand",
+      "trap": "real_log_rpow",
+      "operand_key": "^ P.1",
+      "guarded_obligation": "Natural-exponent power (Fintype.card F : ℝ) ^ P.1.natDegree (not Real.rpow)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Uses exact natural-number exponentiation on ℝ by irreducible degree P.1.natDegree, never Real.rpow."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_div_card_GL",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin n) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_n(F)| ≥ 1 in nilpotent commuting-pair theorem",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin n) F) ≥ 1 for every finite field F and n; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_div_card_GL",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range n covers degree shifts k + 1 = 1, ..., n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches truncated Euler product up to degree n in NilpotentPairs.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpCommTotal_eq_sum",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Summation range Finset.range (n + 1) partitions nilpotent pairs by kernel dimension 0 ≤ r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Covers every possible kernel dimension r = 0, ..., n of an n × n nilpotent matrix."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_recurrence",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Summation range Finset.range (r + 1) covers 0 ≤ t ≤ r in nilpotent image-filtration recurrence",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Covers every kernel dimension t ∈ {0, ..., r} of the restriction to im(f)."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_recurrence",
+      "trap": "nat_sub",
+      "operand_key": "- t",
+      "guarded_obligation": "Index difference r - t guarded by t ∈ Finset.range (r + 1)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every summand satisfies t ≤ r, so r - t is non-truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.nilpNorm_recurrence",
+      "trap": "nat_sub",
+      "operand_key": "- r",
+      "guarded_obligation": "Index difference n - r guarded by explicit hypothesis hrn : r ≤ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hrn : r ≤ n guarantees n - r is non-truncating."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.pow_sq_div_card_GL_eq_qPochInv",
+      "trap": "real_div",
+      "operand_key": "(Fintype.card (GL (Fin m) F) : ℝ)",
+      "guarded_obligation": "Denominator |GL_m(F)| ≥ 1 in q-Pochhammer identity",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card (GL (Fin m) F) ≥ 1 for every finite field F and m; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.qExpPartial_functional_eq",
+      "trap": "nat_sub",
+      "operand_key": "- X",
+      "guarded_obligation": "Power-series ring subtraction 1 - X in PowerSeries ℝ (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in the commutative ring PowerSeries ℝ, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_nilp_double_prod",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Nested product ranges Finset.range M and Finset.range J in double Euler product limit",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Enumerates outer index k = 0, ..., M - 1 and inner truncation j = 0, ..., J - 1 as J → ∞."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.tendsto_coeff_qExpPartial_expand",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Partial-product range Finset.range N as N → ∞ in Euler q-exponential limit",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Enumerates j = 0, ..., N - 1 in QSeries.lean with exact limit to qExpSeries u."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Herm.herm_decomp_explicit",
+      "trap": "nat_sub",
+      "operand_key": "- K' * H",
+      "guarded_obligation": "Matrix commutator subtraction H * K' - K' * H over field K (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in the matrix ring Matrix (Fin m) (Fin m) K over Field K, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Series.coeff_transfer",
+      "trap": "real_div",
+      "operand_key": "g",
+      "guarded_obligation": "Denominator (g n : ℝ) > 0 guarded by explicit hypothesis hg : ∀ n, 0 < g n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit positivity hypothesis hg guarantees g n ≠ 0 in SeriesTransfer.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Series.coeff_transfer",
+      "trap": "real_div",
+      "operand_key": "g'",
+      "guarded_obligation": "Denominator (g' (n / p) : ℝ) > 0 guarded by explicit hypothesis hg' : ∀ m, 0 < g' m",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit positivity hypothesis hg' guarantees g' m ≠ 0 in SeriesTransfer.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Series.coeff_transfer",
+      "trap": "real_div",
+      "operand_key": "p",
+      "guarded_obligation": "Natural quotient n / p inside if p ∣ n with explicit hp : 0 < p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical real_div hit on natural index division n / p inside the if p ∣ n branch."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Series.coeff_transfer",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "Exact natural division n / p guarded by if p ∣ n and hp : 0 < p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Occurs strictly inside the if p ∣ n branch with explicit positivity hypothesis hp : 0 < p."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.WData.L_mul_pow",
+      "trap": "nat_sub",
+      "operand_key": "- (k : F)",
+      "guarded_obligation": "Matrix ring subtraction (X * Y - t) - (k : F) • 1 over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix α α F over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.WData.natCast_pred_eq",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Natural predecessor p - 1 guarded by [Fact p.Prime] (p ≥ 2)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fact p.Prime implies 1 < p, so p - 1 is exact in Structure.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Yt_pow_ins",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Index p - 1 guarded by [Fact p.Prime] and hn : n < p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Since n < p and p is prime, p ≥ 1 and p - 1 ≥ n in Model.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.Yt_pow_ins",
+      "trap": "nat_sub",
+      "operand_key": "- n",
+      "guarded_obligation": "Index p - 1 - n guarded by explicit hypothesis hn : n < p",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Explicit hypothesis hn : n < p ensures p - 1 - n < p without truncation."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.card_GL_one",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Order Fintype.card F - 1 guarded by finite-field cardinality ≥ 2",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every finite field has Fintype.card F ≥ 2, so Fintype.card F - 1 ≥ 1 is exact."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.card_fixedUnits_le",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Bound q - 1 guarded by Fintype.card K = q^2 (forcing q ≥ 2)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card K = q^2 on a field forces q ≥ 2 (two_le_of_card_eq_sq), so q - 1 ≥ 1 is exact."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.card_norm_diff_eq_one",
+      "trap": "nat_sub",
+      "operand_key": "- bc.2 * bc.2 ^ q",
+      "guarded_obligation": "Field subtraction bc.1 * bc.1^q - bc.2 * bc.2^q in Field K (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Field K (an additive group), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.card_weyl_congr",
+      "trap": "nat_sub",
+      "operand_key": "- AB.2 * AB.1",
+      "guarded_obligation": "Ring commutator subtraction AB.1 * AB.2 - AB.2 * AB.1 in Ring R/S (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in associative rings R and S (additive groups), never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.gP_pred",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Exponent p - 1 and matrix ring subtraction s^(p - 1) - 1 under [Fact p.Prime]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fact p.Prime implies p ≥ 2 (so p - 1 is exact in ℕ), and s^(p - 1) - 1 is matrix ring subtraction."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.gP_succ",
+      "trap": "nat_sub",
+      "operand_key": "- ((k + 1 : ℕ) : F)",
+      "guarded_obligation": "Matrix ring subtraction s - ((k + 1 : ℕ) : F) • 1 over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix β β F over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.gP_succ'",
+      "trap": "nat_sub",
+      "operand_key": "- ((k + 1 : ℕ) : F)",
+      "guarded_obligation": "Matrix ring subtraction s - ((k + 1 : ℕ) : F) • 1 over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix β β F over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.herm_transfer",
+      "trap": "nat_sub",
+      "operand_key": "- (A.map (fun x => x ^ q))",
+      "guarded_obligation": "Matrix commutator subtraction A * A^* - A^* * A over field K (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin (p*m)) (Fin (p*m)) K over Field K, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.model_surj_core",
+      "trap": "nat_sub",
+      "operand_key": "- Q * P",
+      "guarded_obligation": "Matrix commutator subtraction P * Q - Q * P over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin (p*m)) (Fin (p*m)) F over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.prod_X_add_succ",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Bound p - 1 and polynomial subtraction X^(p - 1) - 1 under [Fact p.Prime]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fact p.Prime ensures p ≥ 2 (exact p - 1 in ℕ) and X^(p - 1) - 1 is ring subtraction in Polynomial F."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.prod_X_sub_succ",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Bound p - 1 and polynomial subtraction X^(p - 1) - 1 under [Fact p.Prime]",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fact p.Prime ensures p ≥ 2 (exact p - 1 in ℕ) and X^(p - 1) - 1 is ring subtraction in Polynomial F."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.prod_X_sub_succ",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "guarded_obligation": "Polynomial subtraction X - C ((j + 1 : ℕ) : F) in Polynomial F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in the ring Polynomial F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.prod_neg_one_pow_factorial_eq_deltaT",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range p matches i = 0, ..., p - 1 in odd-p symmetric twist δ",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Enumerates exactly i = 0, ..., p - 1 matching δ = ∏_{i=0}^{p-1} (-1)^i i! in Reduction.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.prod_neg_succ_eq_factorial",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range n covers i = 0, ..., n - 1 for ∏_{i=0}^{n-1} (-(i + 1)) = (-1)^n n!",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact range alignment with no off-by-one shift in Reduction.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.sub_pow_sub_one",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "Field subtraction (j : F) - i in Field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Field F after Nat.cast, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.sub_pow_sub_one",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Exponent p - 1 guarded by [Fact p.Prime] (p ≥ 2)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fact p.Prime implies p ≥ 2, so p - 1 is exact in Algebra.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.sum_normFibre",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Unit count q^2 - 1 guarded by Fintype.card K = q^2 (forcing q ≥ 2)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype.card K = q^2 forces q^2 ≥ 4, so q^2 - 1 is exact in Hermitian.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.weyl_canonical_reduction",
+      "trap": "nat_sub",
+      "operand_key": "- Q * P",
+      "guarded_obligation": "Matrix commutator subtraction P * Q - Q * P over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.weyl_canonical_reduction",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Product range Finset.range (ringChar F) inside weylTwistDelta definition",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches i = 0, ..., p - 1 in odd-p symmetric twist δ."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "trap": "nat_sub",
+      "operand_key": "- K' * H",
+      "guarded_obligation": "Matrix commutator subtraction H * K' - K' * H over field K (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix (Fin m) (Fin m) K over Field K, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_series_coeff",
+      "trap": "real_div",
+      "operand_key": "unitaryCount",
+      "guarded_obligation": "Denominator |U_r(q)| ≥ 1 under Fintype.card K = q^2 (unitaryCount_pos in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The identity matrix lies in U_r(q), so unitaryCount K q r ≥ 1; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.herm_series_coeff",
+      "trap": "real_div",
+      "operand_key": "ringChar",
+      "guarded_obligation": "Natural quotient n / ringChar K inside Fin index under if ringChar K ∣ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical real_div hit on exact natural division n / ringChar K inside the if ringChar K ∣ n branch."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transpose_series_coeff",
+      "trap": "real_div",
+      "operand_key": "orthogonalCount",
+      "guarded_obligation": "Denominator |O_r(F)| ≥ 1 (orthogonalCount_pos' in Basic.lean)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The identity matrix satisfies g g^T = 1, so orthogonalCount F r ≥ 1; division by zero never occurs."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.transpose_series_coeff",
+      "trap": "real_div",
+      "operand_key": "ringChar",
+      "guarded_obligation": "Natural quotient n / ringChar F inside Fin index under if ringChar F ∣ n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Lexical real_div hit on exact natural division n / ringChar F inside the if ringChar F ∣ n branch."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "trap": "nat_sub",
+      "operand_key": "- Q * P",
+      "guarded_obligation": "Matrix commutator subtraction P * Q - Q * P over field F (not Nat.sub)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtraction occurs in Matrix over Field F, never Nat.sub."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.finite_linearMap",
+      "trap": "local_instance_or_notation",
+      "operand_key": "finite_linearMap",
+      "guarded_obligation": "Private Finite instance for linear maps between finite modules in NilpotentPairs.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Private internal proof helper instance; absent from all exported Challenge.lean theorem signatures."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.instFintypeMonicEq",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintypeMonicEq",
+      "guarded_obligation": "Internal Fintype instance on degree-d monic polynomials over finite field F in PrimaryDecomp.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Canonical Fintype via coefficient bijection with Fin d → F; internal to Feit-Fine proof and absent from Challenge.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.instFintypeMonicPolyLe",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintypeMonicPolyLe",
+      "guarded_obligation": "Internal Fintype instance on monic polynomials of degree ≤ n over F in PrimaryDecomp.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Canonical Fintype via sigma over degree ≤ n; internal to Feit-Fine proof and absent from Challenge.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.instFintypeIrrLe",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintypeIrrLe",
+      "guarded_obligation": "Internal Fintype instance on monic irreducible polynomials of degree ≤ n in PrimaryDecomp.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Subtype of MonicPolyLe F n; internal to Feit-Fine proof and absent from Challenge.lean."
+    },
+    {
+      "decl": "WeylTransferFiniteFields.Proofs.FeitFine.instFintypeExpEq",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintypeExpEq",
+      "guarded_obligation": "Internal Fintype instance on primary exponent maps ∑ deg(P) e(P) = n in PrimaryDecomp.lean",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Transported via unique factorization monicPolyEquivExp; internal to Feit-Fine proof and absent from Challenge.lean."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "thm_transpose_vanish",
+      "tex_label": "thm:transpose-vanish",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 1: T_n(q) = 0 whenever p does not divide n",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definition transposeWeylCount only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_transpose_transfer",
+      "tex_label": "thm:transpose-transfer",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 2: T_{pm}(q) |O_m(q)| = |O_{pm}(q)| nu_m(q) for all char and m >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.transposeWeylCount_transfer",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions transposeWeylCount, orthogonalCount, transposeNormalCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_herm_vanish",
+      "tex_label": "thm:herm-vanish",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 3: H_n(q) = 0 whenever p does not divide n",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions frobStar and hermWeylCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_herm_transfer",
+      "tex_label": "thm:herm-transfer",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 4: H_{pm}(q) |U_m(q)| = |U_{pm}(q)| nu^U_m(q) for m >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.hermWeylCount_transfer",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions frobStar, hermWeylCount, unitaryCount, hermNormalCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_weyl_vanish",
+      "tex_label": "thm:weyl-vanish",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 5: W_n(q) = 0 whenever p does not divide n",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definition weylCount only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_weyl_transfer",
+      "tex_label": "thm:weyl-transfer",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 6: W_{pm}(q) |GL_m(q)| = |GL_{pm}(q)| C_m(q) for m >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weylCount_transfer",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions weylCount and commutingCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_weyl_char",
+      "tex_label": "cor:weyl-char",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 7: W_p(q)(q - 1) = q^2 |GL_p(q)|",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weylCount_char",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definition weylCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_weyl_two",
+      "tex_label": "cor:weyl-two",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 8: W_2(q) = q^3(q^2 - 1) for char 2",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definition weylCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_transpose_char_odd",
+      "tex_label": "cor:transpose-char-odd",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 9: 2 T_p(q) = q |O_p(q)| for odd p",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions transposeWeylCount and orthogonalCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_transpose_two",
+      "tex_label": "cor:transpose-two",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 10: T_2(q) = q^2 for char 2",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definition transposeWeylCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_herm_char",
+      "tex_label": "cor:herm-char",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 11: (q + 1) H_p(q) = q^2 |U_p(q)|",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.hermWeylCount_char",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions frobStar, hermWeylCount, unitaryCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_herm_two",
+      "tex_label": "cor:herm-two",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 12: H_2(q) = q^3(q^2 - 1) for char 2",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + the pinned Lean definitions frobStar and hermWeylCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_weyl_series",
+      "tex_label": "cor:weyl-series",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 13: Normalized W_n(q) series equals substituted Feit-Fine product at x = u^p (unconditional)",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + self-contained Feit-Fine product feitFineHyp_all_finite_fields (QSeries, NilpotentPairs, HenselTransfer, PrimaryDecomp, FeitFine) + exact x = u^p biconditional weylSeries_isProdExpansion_iff; standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_herm_series",
+      "tex_label": "cor:herm-series",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 14: Normalized H_n(q) series equals Fulman-Guralnick product at x = u^p",
+      "tier": "written",
+      "lean_decl": "",
+      "partial_lean_decl": "WeylTransferFiniteFields.hermSeries_isProdExpansion_iff",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Formalizing Fulman-Guralnick (2018, Theorem 3.7) from scratch requires the Wall-Springer classification of conjugacy classes and centralizer orders in the finite unitary Lie algebra u_m(q) across self-conjugate and conjugate-pair irreducibles with Hermitian invariants, absent from Mathlib.",
+      "assumptions": "Exact x = u^p biconditional proved unconditionally in Lean 4 (hermSeries_isProdExpansion_iff, using Proposition 26) plus Fulman-Guralnick (2018, Theorem 3.7), external hypothesis FulmanGuralnickHyp in BARRIERS.md.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_transpose_odd_poly",
+      "tex_label": "cor:transpose-odd-poly",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Cor. 15: |O_p(q)| and T_p(q) = q^{l^2+1} prod_{i=1}^l (q^{2i} - 1) for odd p = 2l + 1",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel + orthogonalCount_odd (self-contained reflection fibration in OddOrthogonal.lean) + pinned definitions transposeWeylCount, orthogonalCount.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_reduction",
+      "tex_label": "prop:reduction",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 21: Canonical p-cycle reduction and form-class transfer",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorem weyl_canonical_reduction on finite-field coordinate spaces F^(pm) and F^m (canonical = GL-equivariant L; plus IsKerFrame, IsAdjointForm, and weylTwistDelta in Basic.lean via Reduction.lean), covering every characteristic and involutive form sigma, verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_series_coeff",
+      "tex_label": "prop:series-coeff",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Prop. 23: Series coefficient transfer in R/Q (weyl_, transpose_, herm_series_coeff) and W,T,H formal series (weylSeries_, transposeSeries_, hermSeries_eq_expand)",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.weyl_series_coeff",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorems weyl_series_coeff, transpose_series_coeff, and herm_series_coeff (stated over R, equivalent to Q in Prop. 23) plus PowerSeries R identities weylSeries_eq_expand, transposeSeries_eq_expand, and hermSeries_eq_expand in Basic.lean, verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_herm_decomp",
+      "tex_label": "lem:herm-decomp",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 25: Hermitian decomposition and skew-Hermitian bijection",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorem herm_decomp_and_skew_bijection over finite fields K with |K| = q^2 for all m >= 0 and arbitrary nonzero theta^q = -theta (theta = 1 in char 2) in Basic.lean via HermDecomp.lean, verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_unormal_count",
+      "tex_label": "prop:unormal-count",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Prop. 26: nu^U_m(q) = #{commuting pairs in u_m(q)} for every m >= 0, every characteristic",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorem hermNormalCount_eq_skewCommutingCount (Challenge.lean and Basic.lean via HermDecomp.lean), verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_orth_odd",
+      "tex_label": "lem:orth-odd",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Lem. 27: |O_{2l+1}(q)| = 2 q^{l^2} prod_{i=1}^l (q^{2i} - 1) for odd characteristic",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.orthogonalCount_odd",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorem orthogonalCount_odd (Challenge.lean and Basic.lean via OddOrthogonal.lean), verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_feit_fine",
+      "tex_label": "lem:feit-fine",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 28: Feit-Fine commuting-pair generating-series product over every finite field F_q",
+      "tier": "lean_kernel",
+      "lean_decl": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel theorem feitFineHyp_all_finite_fields (Challenge.lean and Basic.lean via QSeries, NilpotentPairs, HenselTransfer, PrimaryDecomp, FeitFine), verified in Verify.lean with standard axioms only.",
+      "artifact_ids": []
+    }
+  ]
+}
