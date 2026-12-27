@@ -41,6 +41,7 @@ lake build
 - **Larry C. Grove**, *"Classical Groups and Geometric Algebra"* (`doi:10.1090/gsm/039`) — Classical odd orthogonal group order |O_{2l+1}(q)| (book text not directly accessed; previously cited for Corollary 15 and now proved from scratch inside the Lean 4 kernel in WeylTransferFiniteFields/OddOrthogonal.lean as orthogonalCount_odd, yielding Corollary 15 unconditionally as transposeWeylCount_char_closed and transposeWeylCount_three).
 - **Philippe Revoy**, *"Algèbres de Weyl en caractéristique p"* (Zbl 0265.16007) — Centre F[x^p, y^p] of the Weyl algebra in characteristic p as credited by Roman and Chen (original full text not directly accessed; Gallica blocked automated access).
 - **OEIS Foundation Inc.**, *"Number of normal matrices of order n over GF(2) (OEIS A308088)"* (`https://oeis.org/A308088`) — Read in full: lists nu_m(2) = 2, 8, 80, 1472, ... and records V. Jovovic's Oct 19, 2026 two-product formula (stated there without proof), agreeing across all 14 listed terms with exact computation in the companion paper's archived verification script (`https://mathdiscoveries.org/results/weyl-transfer-finite-fields`).
+- Vivek Sadhu, "The Brauer group of a valuation ring" ([arXiv:2104.02286](https://arxiv.org/abs/2104.02286)).
 
 ## Provenance and Review Status
 

@@ -175,6 +175,15 @@ sources:
     location: "https://oeis.org/A308088"
     relationship: background
     note: "Read in full: lists nu_m(2) = 2, 8, 80, 1472, ... and records V. Jovovic's Oct 19, 2026 two-product formula (stated there without proof), agreeing across all 14 listed terms with exact computation in the companion paper's archived verification script (https://mathdiscoveries.org/results/weyl-transfer-finite-fields)."
+  - title: "The Brauer group of a valuation ring"
+    authors:
+      - "Vivek Sadhu"
+    id: "arXiv:2104.02286"
+    type: paper
+    location: "https://arxiv.org/abs/2104.02286"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
