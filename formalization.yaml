@@ -98,7 +98,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/2508.20199"
     relationship: background
-    note: "Relevant sections read: Theorem 1 (for p | n over an algebraically closed field of characteristic p, the nilpotent variety X with [A, B] = lambda I, lambda = 0 included, is irreducible of dimension n^2) and Proposition 4 (conjugacy equivalence on the open subvariety Y with lambda != 0)."
+    note: "Relevant sections read: Theorem 1 (for p | n over an algebraically closed field of characteristic p, the nilpotent variety X with [A, B] = lambda I, lambda = 0 included, is irreducible of dimension n^2) and Proposition 4 (for two pairs with the same fixed lambda != 0, conjugacy is equivalent to conjugacy of the pairs of p-th powers)."
   - title: "Pairs of commuting matrices over a finite field"
     authors:
       - "Walter Feit"
@@ -174,7 +174,7 @@ sources:
     type: other
     location: "https://oeis.org/A308088"
     relationship: background
-    note: "Read in full: lists nu_m(2) = 2, 8, 80, 1472, ... and records V. Jovovic's Oct 19, 2026 two-product formula (stated there without proof), agreeing across all 14 listed terms with exact computation in the companion paper's archived verification script (https://mathdiscoveries.org/results/weyl-transfer-finite-fields)."
+    note: "Read in full: lists nu_m(2) = 2, 8, 80, 1472, ... and records V. Jovovic's Oct 19, 2026 two-product formula (stated there without proof), agreeing across all 14 listed terms with the exact computation reported in Section 6 of the companion paper."
   - title: "The Brauer group of a valuation ring"
     authors:
       - "Vivek Sadhu"
@@ -198,14 +198,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM and local workstation"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "All 28 compared theorems are stated and proved unconditionally in pure-kernel Lean 4 with zero sorry and standard axioms only, covering 14 of the companion paper's 15 main results and 16 of its 17 abstract claims. For Proposition 21, the compared theorem weyl_canonical_reduction existentially quantifies the GL-equivariant operator L with L^p = L and the stated kernel-reduction, automorphism-group, and form-class transfer properties rather than exposing an explicit operator formula in Challenge.lean (the library proof in Reduction.lean constructs L via LP p M from Algebra.lean). Corollary 13 and the classical Feit-Fine (1960) commuting-pair Euler product are now proved unconditionally in pure-kernel Lean 4 (feitFineHyp_all_finite_fields, weylSeries_isProdExpansion_unconditional), while retaining weylSeries_isProdExpansion_iff for backward compatibility. For Corollary 14, hermSeries_isProdExpansion_iff proves the exact x = u^p biconditional equivalence with the cited external Fulman-Guralnick (2018, Theorem 3.7) Euler product (E2), which is not in Mathlib and remains outside Lean (documented in WeylTransferFiniteFields/BARRIERS.md)."
 
