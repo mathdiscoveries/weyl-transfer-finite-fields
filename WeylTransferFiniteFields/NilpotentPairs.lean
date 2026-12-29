@@ -18,7 +18,7 @@ public import Mathlib.Data.Fintype.Sigma
 @[expose] public section
 
 /-!
-# Nilpotent commuting matrix pairs over a finite field
+# Commuting pairs whose first matrix is nilpotent
 
 Proves the nilpotent Feit–Fine generating-series identity for every finite field
 `F` (`q = Fintype.card F`):
@@ -31,14 +31,18 @@ Proves the nilpotent Feit–Fine generating-series identity for every finite fie
 via the elementary image-filtration recurrence on `W = LinearMap.range f`
 (zero rational canonical form, zero PID structure theorem):
 
-* `card_subspace_finrank`: `#{W ≤ F^n : finrank W = k} * (q^(r*k) * |GL_k| * |GL_r|) = |GL_n|`;
+* For `k ≤ n` and `r = n - k`, `card_subspaces_finrank` gives
+  `#{W ≤ F^n : finrank W = k} * (q^(r*k) * |GL_k| * |GL_r|) = |GL_n|`.
 * `card_surjective_linearMap`: `#{h : U →ₗ Q : Surjective h} = ∏ i < t, (q^r - q^i)` (`t ≤ r`);
-* `card_lift_nilp_f`: lifting `f_W` (with `dim ker f_W = t`) to `f` with `range f = W` has
-  `q^(r*(k-t)) * Surj(r, t)` choices, every lift automatically nilpotent;
-* `card_lift_comm_g`: lifting `g_W` (commuting with `f_W`) to `g` commuting with `f` has
-  exactly `q^(r^2)` choices;
-* multiplying and dividing by `|GL_n(F)|` yields
-  `a(n, r) = ∑_{t ≤ r} qPochInv (q⁻¹) (r - t) * a(n - r, t)`.
+* In `card_lifts_over_image`, take `0 < r ≤ n`, a subspace `W` of dimension
+  `k = n - r` and a nilpotent `f_W` on `W` of nullity `t`. The local count
+  `hValidH` gives `q^(r*(k-t)) * Surj(r, t)` lifts of `f_W` with image `W`.
+  Here `Surj(r, t)` counts linear surjections from dimension `r` to dimension `t`
+  over `F` and is zero for `t > r`. Each lift is nilpotent.
+* In the same proof `hfibG` gives `q^(r^2)` lifts of `g_W` commuting with each
+  fixed lift `f`, assuming `g_W` commutes with `f_W`.
+* For `0 < r ≤ n`, normalization gives `a = nilpNorm F` satisfying
+  `a n r = ∑_{t ≤ r} qPochInv (q⁻¹) (r - t) * a (n - r) t`.
 
 Generated and checked by AI systems.
 -/
@@ -352,7 +356,7 @@ abbrev NilpCommEnd (F : Type*) [Field F] (V : Type*) [AddCommGroup V] [Module F 
   {fg : Module.End F V × Module.End F V //
     IsNilpotent fg.1 ∧ Module.finrank F (LinearMap.ker fg.1) = r ∧ fg.1 * fg.2 = fg.2 * fg.1}
 
-/-- Count of nilpotent commuting pairs on `Fin n → F` with nullity `r`. -/
+/-- Count of commuting pairs on `Fin n → F` whose first matrix is nilpotent with nullity `r`. -/
 noncomputable def nilpCommCount (F : Type*) [Field F] [Fintype F] [DecidableEq F]
     (n r : ℕ) : ℕ :=
   Nat.card (NilpCommEnd F (Fin n → F) r)
@@ -553,7 +557,7 @@ theorem nilpNorm_zero_of_pos {n : ℕ} (hn : 0 < n) : nilpNorm F n 0 = 0 := by
   simp
 
 /-- Main subspace-filtration step: for `0 < r ≤ n`, `k = n - r`, fixed `W` of dim `k`,
-and fixed nilpotent commuting pair `(fW, gW)` on `W` with `dim ker fW = t`,
+and a fixed commuting pair `(fW, gW)` on `W` with `fW` nilpotent and `dim ker fW = t`,
 the number of lifts `(f, g)` on `V = Fin n → F` with `range f = W`, `f|_W = fW`,
 `g|_W = gW`, and `f * g = g * f` is `q^(r^2 + r*(k-t)) * Surj(r, t)`. -/
 theorem card_lifts_over_image {n r : ℕ} (_hr0 : 0 < r) (hrn : r ≤ n)

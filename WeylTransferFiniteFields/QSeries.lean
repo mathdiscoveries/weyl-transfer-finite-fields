@@ -24,12 +24,13 @@ Feit–Fine (1960) generating-series product unconditionally:
 * `geomFactor a d = (1 - C a * X ^ d)⁻¹` and its explicit coefficient formula;
 * coefficient nonnegativity, monotonicity, degree-truncation congruence, and
   dropping high-degree factors for finite products of power series;
-* Euler's `q`-exponential identity via `PowerSeries.rescale`:
-  `coeff m (∏ j < N, (1 - u ^ j * X)⁻¹) = ∏ r < m, (1 - u ^ (N + r)) / (1 - u ^ (r + 1))`,
-  converging as `N → ∞` to `qPochInv u m = ∏ r < m, (1 - u ^ (r + 1))⁻¹`;
-* the shifted bivariate recurrence linking
-  `a n r = ∑ t ≤ r, qPochInv u (r - t) * a (n - r) t` directly to
-  `coeff n (∏ k < n, expand (k + 1) (qExpSeries u))`.
+* For `0 ≤ u < 1`, Euler's `q`-exponential identity via `PowerSeries.rescale` gives
+  `coeff m (∏ j < N, (1 - u ^ j * X)⁻¹) = ∏ r < m, ((1 - u ^ (N + r)) / (1 - u ^ (r + 1)))`,
+  converging as `N → ∞` to `qPochInv u m = ∏ r < m, (1 - u ^ (r + 1))⁻¹`.
+* Let `u : ℝ` and `a : ℕ → ℕ → ℝ` satisfy `a 0 0 = 1`, `a n 0 = 0` for `n > 0`
+  and `a n r = 0` for `n < r`. If for `0 < r ≤ n` we have
+  `a n r = ∑ t ≤ r, qPochInv u (r - t) * a (n - r) t`, then
+  `coeff n (∏ k < n, expand (k + 1) (qExpSeries u)) = ∑ r ≤ n, a n r`.
 
 Generated and checked by AI systems.
 -/
@@ -623,8 +624,9 @@ theorem coeff_prod_expand_qExpSeries_eq_sum (u : ℝ) (a : ℕ → ℕ → ℝ)
   refine Finset.sum_congr rfl fun r _ => ?_
   exact bivarQ_eq_of_recurrence u a ha0 han0 hagt harec n n r le_rfl
 
-/-- Passing from `expand (k + 1) (qExpSeries u)` to the double finite product
-`∏ k < M, ∏ j < J, (1 - u ^ j * X ^ (d * (k + 1)))⁻¹` as `J → ∞`. -/
+/-- For `0 ≤ u < 1` and `d > 0`, as `J → ∞` the coefficients of
+`∏ k < M, ∏ j < J, (1 - u ^ j * X ^ (d * (k + 1)))⁻¹` tend to those of
+`∏ k < M, expand (d * (k + 1)) (qExpSeries u)`. -/
 theorem tendsto_coeff_nilp_double_prod (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u < 1)
     {d : ℕ} (hd : 0 < d) (M n : ℕ) :
     Tendsto

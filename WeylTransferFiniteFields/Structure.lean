@@ -93,7 +93,8 @@ theorem eq_zero_of_isUnit_mulVec {A : Matrix α α F} (hA : IsUnit A) {y : α �
 
 end Eval
 
-/-- The Lagrange idempotent of the `c`-eigenspace of `L`. -/
+/-- Evaluate `1 - (X - c) ^ (p - 1)` at `L`. In prime characteristic `p`, when
+`L ^ p = L` and `c` lies in the prime field, this projects onto the `c`-eigenspace. -/
 noncomputable def eidem (p : ℕ) (L : Matrix α α F) (c : F) : Matrix α α F :=
   aeval L (1 - (Polynomial.X - C c) ^ (p - 1))
 

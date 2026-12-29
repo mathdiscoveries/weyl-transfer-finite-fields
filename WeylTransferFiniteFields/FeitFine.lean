@@ -13,7 +13,7 @@ public import WeylTransferFiniteFields.PrimaryDecomp
 
 Combines the four elementary modules:
 1. `QSeries`: Euler `q`-exponential product and nilpotent bivariate recurrence;
-2. `NilpotentPairs`: image-filtration recurrence for nilpotent commuting pairs;
+2. `NilpotentPairs`: image-filtration recurrence for commuting pairs whose first matrix is nilpotent;
 3. `HenselTransfer`: Hensel lift `K[T]/(T^e) ≃ₐ[F] F[X]/(P^e)` and `GL_e(K)`-torsor;
 4. `PrimaryDecomp`: Cayley–Hamilton + CRT primary decomposition and finite-field zeta identity.
 
@@ -25,7 +25,8 @@ Proves unconditionally for every finite field `F`:
         PowerSeries.coeff n (∏ ij ∈ s,
           (1 - C ((Fintype.card F : ℝ) ^ ((1 : ℤ) - ij.2)) * X ^ (ij.1 + 1))⁻¹))
       atTop
-      (nhds ((commutingCard F n : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ)))
+      (nhds ((Fintype.card {CD : Matrix (Fin n) (Fin n) F × Matrix (Fin n) (Fin n) F //
+        CD.1 * CD.2 = CD.2 * CD.1} : ℝ) / (Fintype.card (GL (Fin n) F) : ℝ)))
 ```
 
 which directly discharges `FeitFineHyp F` and makes Corollary 13
@@ -270,8 +271,8 @@ theorem feitFineRect_coeff_tendsto (n : ℕ) :
   exact hprod_lim.congr fun J => (coeff_feitFineRect_eq (F := F) n J).symm
 
 /-- **Unconditional Feit–Fine (1960) Theorem**: for every finite field `F` and every `n : ℕ`,
-the finite partial products of `feitFineFactor F` converge coefficientwise along
-`Finset (ℕ × ℕ)` (`Filter.atTop`) to `C_n(F) / |GL_n(F)|`. -/
+the `n`-th coefficient of the finite partial products of `feitFineFactor F` tends to
+`C_n(F) / |GL_n(F)|` along `Filter.atTop` on `Finset (ℕ × ℕ)`. -/
 theorem feitFine_isProdExpansion (F : Type) [Field F] [Fintype F] [DecidableEq F] (n : ℕ) :
     Tendsto
       (fun s : Finset (ℕ × ℕ) =>

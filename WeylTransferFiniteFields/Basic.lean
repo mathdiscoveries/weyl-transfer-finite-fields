@@ -22,8 +22,8 @@ public import WeylTransferFiniteFields.FeitFine
 # Weyl transfer over finite fields: the counts and the compared theorems
 
 The counts, generating series and 28 compared theorems of `Challenge.lean`
-(Theorems 1–6, Corollaries 7–15 including the unconditional Feit–Fine product
-and Corollary 13, the odd orthogonal group order, Proposition 21
+(Theorems 1–6, Corollaries 7–13 and 15, the reduction of Corollary 14 to the
+Fulman–Guralnick product, the Feit–Fine product, the odd orthogonal group order, Proposition 21
 `GL`-equivariant `p`-cycle kernel reduction and form transfer, Proposition 23 coefficient
 transfer for the three normalized series, and Lemma 25 / Proposition 26
 Hermitian decomposition and skew-Hermitian bijection), with the same statements,
@@ -38,10 +38,13 @@ proved from the library modules:
 * `Star`, `SigmaTransfer`, `Forms`, `FormClasses`: the same count twisted by
   an involution `σ`, with the form classification over finite fields, gives
   Theorems 2 and 4.
-* `Small`, `TwoByTwo`, `Hermitian`: the `1 × 1` counts (Corollaries 7, 9, and
-  11) and the `2 × 2` counts in characteristic `2` (Corollaries 8, 10, and 12).
+* `Small` supplies the `1 × 1` commuting, normal and group counts used at `m = 1`
+  to obtain Corollaries 7, 9 and 11 at `n = p` (with `p` odd for Corollary 9).
+  `TwoByTwo` and `Hermitian` give the `2 × 2` counts in characteristic `2`
+  (Corollaries 8, 10 and 12).
 * `OddOrthogonal`: `|O_{2l+1}(q)| = 2 q ^ (l ^ 2) ∏ (q ^ (2 i) - 1)` in odd
-  characteristic, giving the closed form of `T_p(q)` and `T_3(q)` (Corollary 15).
+  characteristic, giving the closed form of `T_p(q)` and its specialization at `p = 3`
+  (Corollary 15).
 * `SeriesTransfer`, `HermDecomp`: the substitution `x = u ^ p` and the
   explicit Hermitian decomposition and general-`θ` skew-Hermitian bijection
   (Lemma 25 and Proposition 26), which reduce the generating-series identities
@@ -653,8 +656,9 @@ theorem weylSeries_isProdExpansion_unconditional (F : Type) [Field F]
     IsProdExpansion (weylFactor F) (weylSeries F) :=
   (weylSeries_isProdExpansion_iff F).2 (feitFineHyp_all_finite_fields F)
 
-/-- Corollary 13, given `FeitFineHyp F` (retained for backward compatibility;
-discharged unconditionally by `weylSeries_isProdExpansion_unconditional`). -/
+/-- Corollary 13 given `FeitFineHyp F`, retained for backward compatibility.
+`feitFineHyp_of_finite` supplies the hypothesis and `weylSeries_isProdExpansion_unconditional`
+gives the conclusion directly. -/
 theorem weylSeries_isProdExpansion (F : Type) [Field F] [Fintype F]
     [DecidableEq F] (h : FeitFineHyp F) :
     IsProdExpansion (weylFactor F) (weylSeries F) :=

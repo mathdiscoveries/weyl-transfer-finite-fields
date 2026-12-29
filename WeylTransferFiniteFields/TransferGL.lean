@@ -17,7 +17,9 @@ public import Mathlib.Algebra.CharP.Lemmas
 /-!
 # The Weyl-pair count over `GL`
 
-Let `ι = Fin p × Fin m` with `m ≥ 1`. The map
+Let `F` be a finite field of characteristic `p` and `ι = Fin p × Fin m` with `m ≥ 1`.
+Choose `M ≥ 1` with `x ^ p ^ (2*M) = x ^ p ^ M` for all square matrices over `F`
+of sizes `m` and `p*m`. The map
 `Ψ (g, C, D) = (g Pt(C, D) g⁻¹, g Qt(C, D) g⁻¹)` from `GL ι × Comm m` to
 the Weyl pairs on `ι` is onto (`weyl_structure`), and each fibre is a
 `GL m`-torsor: `h ↦ (g₀ lift h, h⁻¹ C₀ h, h⁻¹ D₀ h)` (`model_fiber`,

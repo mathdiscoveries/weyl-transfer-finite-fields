@@ -28,11 +28,13 @@ public import Mathlib.Tactic.NoncommRing
   characteristic `p`: `∏ (X - j) = X ^ p - X`, `∏ (X + j) = X ^ p - X`,
   `∏_{j = 1}^{p - 1} (X - j) = X ^ (p - 1) - 1` and the Lagrange identity
   `∑ (1 - (X - i) ^ (p - 1)) = 1`.
-* The central data of a pair: `aP c = c ^ p ^ (2 M - 1)` (a `p`-th root of the
-  semisimple part `c ^ p ^ M`), `uP c = c - c ^ p ^ M` (the nilpotent part),
-  the Artin-Schreier solution `tP c d` of `t ^ p - t = uP c * uP d`, and
-  `GP c d = (t ^ (p - 1) - 1)⁻¹ * uP d`.
-* For a Weyl pair `X Y - Y X = 1` with `t ^ p - t = X ^ p Y ^ p` central:
+* For commuting square matrices `c,d` over a field of prime characteristic `p`, take
+  `M ≥ 1` such that `x ^ p ^ (2*M) = x ^ p ^ M` throughout their matrix ring.
+  Then `aP p M c` is a `p`-th root of `c ^ p ^ M` and `uP p M c` is nilpotent.
+  With `t = tP p M c d` we have `t ^ p - t = uP p M c * uP p M d` and
+  `(t ^ (p - 1) - 1) * GP p M c d = uP p M d`.
+* For matrices over a field of prime characteristic `p` with `X Y - Y X = 1`,
+  suppose `t` commutes with both `X` and `Y` and satisfies `t ^ p - t = X ^ p Y ^ p`. Then
   `X ^ k Y ^ k = ∏_{j < k} (X Y + j)`, `(X Y) ^ p - X Y = X ^ p Y ^ p` and
   `L = X Y - t` satisfies `L ^ p = L`, `L X = X (L - 1)`, `L Y = Y (L + 1)`.
 
@@ -266,17 +268,21 @@ section Central
 
 variable {R : Type*} [Ring R] (p M : ℕ)
 
-/-- `c ^ p ^ (2 M - 1)`, a `p`-th root of the semisimple part `c ^ p ^ M`. -/
+/-- `c ^ p ^ (2 * M - 1)`. If `M ≥ 1` and `x ^ p ^ (2*M) = x ^ p ^ M` for all `x`
+(the hypothesis `hM`), this is a `p`-th root of `c ^ p ^ M`. -/
 def aP (c : R) : R := c ^ p ^ (2 * M - 1)
 
-/-- `c - c ^ p ^ M`, the nilpotent part of `c`. -/
+/-- `c - c ^ p ^ M`. In prime characteristic `p` this is nilpotent if
+`x ^ p ^ (2*M) = x ^ p ^ M` for all `x`. -/
 def uP (c : R) : R := c - c ^ p ^ M
 
-/-- The Artin-Schreier solution `t = -∑_{j < M} z ^ p ^ j` of
-`t ^ p - t = z`, `z = uP c * uP d`. -/
+/-- The sum `t = -∑_{j < M} z ^ p ^ j` with `z = uP p M c * uP p M d` solves
+`t ^ p - t = z` for commuting `c,d` in prime characteristic `p` when
+`x ^ p ^ (2*M) = x ^ p ^ M` for all `x`. -/
 def tP (c d : R) : R := -∑ j ∈ range M, (uP p M c * uP p M d) ^ p ^ j
 
-/-- `(t ^ (p - 1) - 1)⁻¹ * uP d`, written as a terminating geometric series. -/
+/-- The negative of the geometric sum in `(tP p M c d) ^ (p - 1)` with
+`p ^ M` terms, multiplied on the right by `uP p M d`. -/
 def GP (c d : R) : R :=
   -(∑ r ∈ range (p ^ M), (tP p M c d ^ (p - 1)) ^ r) * uP p M d
 

@@ -15,11 +15,12 @@ public import Mathlib.Tactic.NormNum
 /-!
 # The substitution `x = u ^ p` on power series
 
-Generic facts behind the series transfers (Theorems C' and B'):
+Generic facts behind the series transfers (Corollaries 13 and 14, Proposition 23):
 
-* `coeff_transfer`: if `a n = 0` off multiples of `p` and
-  `a (p m) g' m = g (p m) b m`, then `a n / g n = [p ∣ n] b (n / p) / g' (n / p)`
-  in `ℝ` (with the degree-`0` coefficients matched by hand);
+* `coeff_transfer` takes `p > 0` and `a,b,g,g' : ℕ → ℕ` with `g,g'` everywhere positive.
+  Suppose `a` vanishes off multiples of `p`, `a 0 / g 0 = b 0 / g' 0` in `ℝ` and
+  `a (p * m) * g' m = g (p * m) * b m` for `m ≥ 1`. Then in `ℝ` the ratio
+  `a n / g n` equals `b (n / p) / g' (n / p)` if `p ∣ n` and zero otherwise.
 * `expand_inv`, `expand_factor`: `expand p` (the substitution `x ↦ x ^ p`)
   commutes with inverses of series with nonzero constant term and sends the
   factor `(1 - a x ^ (k + 1))⁻¹` to `(1 - a x ^ (p (k + 1)))⁻¹`;

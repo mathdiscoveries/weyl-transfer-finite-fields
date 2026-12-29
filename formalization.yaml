@@ -37,15 +37,15 @@ sources:
       - "Folklore"
     type: folklore
     relationship: independently-proves
-    note: "Theorems 1, 3, and 5 (transposeWeylCount_eq_zero_of_not_dvd, hermWeylCount_eq_zero_of_not_dvd, weylCount_eq_zero_of_not_dvd) independently prove the elementary linear-algebra trace obstruction (tr(PQ - QP) = 0 != n when char(F) does not divide n). As noted in Section 6 (and Figure 1 for Theorems 5-6) of the companion paper, Theorem 6 (weylCount_transfer) and Corollaries 7-8 (weylCount_char, weylCount_two_of_ringChar_eq_two) are folklore-level via the Azumaya property of the first Weyl algebra or the Jordan-block criterion for [A, B] = I. Heatherly (1987), the published source of the existence criterion, is credited separately as independently-proves (zbMATH review consulted; original full text not directly accessed). Feinberg (1979, original full text not directly accessed) is background: the Jordan-block necessity is used only on the alternative route noted in Section 6 and is not the content of any compared theorem."
+    note: "Theorems 1, 3, and 5 (transposeWeylCount_eq_zero_of_not_dvd, hermWeylCount_eq_zero_of_not_dvd, weylCount_eq_zero_of_not_dvd) independently prove the elementary linear-algebra trace obstruction (tr(PQ - QP) = 0 != n when char(F) does not divide n). As noted in the companion paper’s “Prior Work and Open Questions”, Theorem 6 (weylCount_transfer) and Corollaries 7-8 (weylCount_char, weylCount_two_of_ringChar_eq_two) are folklore-level via the Azumaya property of the first Weyl algebra or the Jordan-block criterion for [A, B] = I. Heatherly (1987), the published source of the existence criterion, is credited separately as independently-proves (zbMATH review consulted; original full text not directly accessed). The Jordan-block argument uses the necessity result of Feinberg (1979), as quoted in Roman, Lemma 2.3. The original was not read. Lean proves weylCount_transfer by counting conjugates of model pairs and the fibres of the conjugation map."
   - title: "Symmetric and alternate matrices in an arbitrary field, I"
     authors:
       - "A. Adrian Albert"
     id: "doi:10.1090/S0002-9947-1938-1501952-6"
     type: paper
     location: "https://doi.org/10.1090/S0002-9947-1938-1501952-6"
-    relationship: background
-    note: "Pages 386-396 read: Theorems 3-6 (characteristic-2 symmetric forms) and Theorems 9-10 (characteristic-2 Hermitian forms). Self-contained finite-field form classifications are proved as uncompared internal lemmas in WeylTransferFiniteFields/Forms.lean and WeylTransferFiniteFields/FormClasses.lean."
+    relationship: independently-proves
+    note: "Pages 386-396 read. Forms.lean independently proves the finite-field congruence results for nonsingular nonalternating symmetric forms in characteristic two (exists_congr_one_of_ringChar_eq_two, cf. Albert, Theorems 3–6) and nonsingular Hermitian forms over fields of order q² with involution x ↦ x^q (exists_herm_congr_one, cf. Theorems 9–10 in characteristic two). The Hermitian assertion also appears in the compared theorem weyl_canonical_reduction."
   - title: "The Brauer group of a commutative ring"
     authors:
       - "Maurice Auslander"
@@ -80,16 +80,16 @@ sources:
     id: "doi:10.1007/s00026-018-0390-4"
     type: paper
     location: "https://doi.org/10.1007/s00026-018-0390-4"
-    relationship: background
-    note: "Sections 1-3 read in arXiv:1611.05499v1: Theorem 1.1 (Feit-Fine restated), Theorem 3.7 (unitary Lie algebra commuting-pair generating series to which hermSeries_isProdExpansion_iff reduces Corollary 14 via x = u^p; the external product itself is not formalized), Lemma 3.1 (Hermitian form equivalence), and centralizer Lemmas 2.3, 2.4, 3.5, 3.6."
+    relationship: adapts
+    note: "Sections 1-3 read in arXiv:1611.05499v1. Theorem 1.1 restates the Feit–Fine product proved in Lean as feitFineHyp_all_finite_fields and used in weylSeries_isProdExpansion_unconditional for Corollary 13. Theorem 3.7 gives the external unitary product to which hermSeries_isProdExpansion_iff reduces Corollary 14 over fields of order q². Other relevant results include Lemma 3.1 on Hermitian form equivalence and centralizer Lemmas 2.3, 2.4, 3.5 and 3.6."
   - title: "The commuting variety of pgl_n"
     authors:
       - "Vlad Roman"
     id: "doi:10.1016/j.jalgebra.2024.10.034"
     type: paper
     location: "https://doi.org/10.1016/j.jalgebra.2024.10.034"
-    relationship: background
-    note: "Relevant sections read (arXiv:2402.11106): Theorem A (for p | n over an algebraically closed field of characteristic p, {[A, B] = I} is irreducible of dimension n^2 + n/p) and Lemma 2.3 (Jordan-block necessity)."
+    relationship: adapts
+    note: "Relevant sections read in arXiv:2402.11106. Lemma 2.3 records the Jordan-block necessity used in the alternative argument for Theorem 6 (weylCount_transfer) and Corollaries 7–8 in “Prior Work and Open Questions”. Lean counts the fibres of the map sending a change of basis and a commuting pair to the corresponding conjugate of the model pair. Theorem A concerns the related variety over an algebraically closed field of characteristic p for p | n."
   - title: "The variety of nilpotent pairs (A, B) with [A, B] = lambda I"
     authors:
       - "Vlad Roman"
@@ -106,8 +106,8 @@ sources:
     id: "doi:10.1215/S0012-7094-60-02709-5"
     type: paper
     location: "https://doi.org/10.1215/S0012-7094-60-02709-5"
-    relationship: independently-proves
-    note: "Classical commuting-pair generating function over finite fields (restated verbatim in Fulman-Guralnick Theorem 1.1; original 1960 full text not directly accessed). Previously cited as external hypothesis FeitFineHyp and now proved unconditionally from scratch inside the Lean 4 kernel across QSeries.lean, NilpotentPairs.lean, HenselTransfer.lean, PrimaryDecomp.lean, and FeitFine.lean (exposed as feitFineHyp_all_finite_fields, discharging FeitFineHyp and yielding Corollary 13 unconditionally as weylSeries_isProdExpansion_unconditional)."
+    relationship: adapts
+    note: "Lean proves the finite-field commuting-pair product, as quoted in Fulman and Guralnick, Theorem 1.1, from scratch as feitFineHyp_all_finite_fields. The original 1960 paper was not read. The proof spans QSeries.lean, NilpotentPairs.lean, HenselTransfer.lean, PrimaryDecomp.lean and FeitFine.lean. In Basic.lean, feitFineHyp_of_finite supplies FeitFineHyp and weylSeries_isProdExpansion_unconditional derives Corollary 13."
   - title: "On types and classes of commuting matrices over finite fields"
     authors:
       - "John R. Britnell"
@@ -149,16 +149,16 @@ sources:
     id: "doi:10.1080/03081087908817267"
     type: paper
     location: "https://doi.org/10.1080/03081087908817267"
-    relationship: background
-    note: "Necessity of the Jordan-block condition for [A, B] = I as recorded in Roman Lemma 2.3 (used only on the alternative route noted in Section 6; original full text not directly accessed)."
+    relationship: adapts
+    note: "The Jordan-block necessity for [A, B] = I, as quoted in Roman, Lemma 2.3, enters the alternative argument for Theorem 6 (weylCount_transfer) and Corollaries 7–8 in “Prior Work and Open Questions”. Lean proves the transfer by counting the fibres of the map from changes of basis and commuting pairs to Weyl pairs. The original was not read."
   - title: "Classical Groups and Geometric Algebra"
     authors:
       - "Larry C. Grove"
     id: "doi:10.1090/gsm/039"
     type: book
     location: "https://doi.org/10.1090/gsm/039"
-    relationship: background
-    note: "Classical odd orthogonal group order |O_{2l+1}(q)| (book text not directly accessed; previously cited for Corollary 15 and now proved from scratch inside the Lean 4 kernel in WeylTransferFiniteFields/OddOrthogonal.lean as orthogonalCount_odd, yielding Corollary 15 unconditionally as transposeWeylCount_char_closed and transposeWeylCount_three)."
+    relationship: independently-proves
+    note: "The companion paper proves the odd-dimensional orthogonal group order over finite fields of odd characteristic in its lemma “Odd orthogonal group order” and uses that lemma in Corollary 15. It cites Grove for comparison. The book was not read directly. Lean proves the order from scratch as orthogonalCount_odd and derives transposeWeylCount_char_closed and, in characteristic three, transposeWeylCount_three."
   - title: "Algèbres de Weyl en caractéristique p"
     authors:
       - "Philippe Revoy"

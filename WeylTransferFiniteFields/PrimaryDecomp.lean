@@ -195,7 +195,8 @@ theorem isCoprime_irrLe_pow {n : ℕ} {P Q : IrrLe F n} (hPQ : P ≠ Q) (a b : �
     IsCoprime (P.1 ^ a) (Q.1 ^ b) :=
   (isCoprime_monic_irr P.2.1 P.2.2.1 Q.2.1 Q.2.2.1 (fun h => hPQ (Subtype.ext h))).pow
 
-/-- Unique factorization of monic polynomials of degree `r ≤ n` over `IrrLe F n`. -/
+/-- Existence of a factorization over `IrrLe F n` for monic polynomials of
+degree `r ≤ n`. Uniqueness follows separately from `exp_inj_of_prod_pow_irr`. -/
 theorem exists_exp_of_monic_natDegree_le {n : ℕ} :
     ∀ (r : ℕ), r ≤ n → ∀ f : Polynomial F, f.Monic → f.natDegree = r →
       ∃ e : IrrLe F n → ℕ, f = ∏ P : IrrLe F n, P.1 ^ e P := by

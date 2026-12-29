@@ -13,8 +13,9 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 # The σ-adjoint and the intertwiner `J`
 
 For a ring endomorphism `σ` of `F` put `st σ A = (A.map σ)ᵀ`; it reverses
-products. For the model pair of a commuting pair `(C, D)` with
-`t = tP C D`, the block-diagonal matrix
+products. For a commuting pair `(C,D)` on nonempty finite `β` over a field of prime
+characteristic `p`, take `M` satisfying `x ^ p ^ (2*M) = x ^ p ^ M` for all square matrices on `β`.
+For the resulting model pair with `t = tP p M C D`, the block-diagonal matrix
 `J = bdiag (k ↦ ∏_{j=1}^{k} (t* - j))` satisfies
 * `J * Pt(D*, C*) = (Qt C D)* * J` and
 * `J * Qt(D*, C*) = (Pt C D)* * J` (`J_Pt`, `J_Qt`).

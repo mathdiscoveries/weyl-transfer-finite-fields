@@ -4,14 +4,24 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
 /-!
 # Frozen statement-first specification: `WeylTransferFiniteFields`
 
-Statements of Theorems 1–6, Corollaries 7–15, the odd orthogonal group order,
+Statements of Theorems 1–6, Corollaries 7–13 and 15, the reduction of Corollary 14
+to the Fulman–Guralnick product, the odd orthogonal group order,
 the canonical `p`-cycle reduction and form-class transfer (Proposition 21),
 the coefficient transfer for the three normalized series (Proposition 23),
 and the Hermitian decomposition and skew-Hermitian bijection (Lemma 25 and

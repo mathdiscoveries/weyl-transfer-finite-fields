@@ -37,9 +37,9 @@ basis vector `i` by `c⁻¹` where `σ c * c = d i`.
 * (FH) Every nonzero `y` with `y ^ q = y` is a norm `μ ^ q * μ` (the units
   form a cyclic group of order `q ^ 2 - 1`). Anisotropic vectors exist since
   `t + t ^ q` is not identically zero.
-* (F2) Every element is a square. If `W ∩ x^⊥` is alternating, `x` is
-  replaced by `x + h` for an `h` in it: then `x + μ f` is anisotropic in the
-  new complement, where `B(f, h) ≠ 0`.
+* (F2) Every element is a square. If `W ∩ x^⊥` is nonzero and alternating,
+  take `h,f` in it with `B(f,h) ≠ 0` and replace `x` by `x + h`. Then
+  `x + μ f` is anisotropic in the new complement for `μ = B(x,x) / B(f,h)`.
 * (FO) Each step but the last picks `x` with `B(x, x) = 1`, using
   `a s ^ 2 + b t ^ 2 = 1` on two orthogonal anisotropic vectors. So at most one
   diagonal value differs from `1`, and it equals `det G * det S ^ 2`, a square.
@@ -299,8 +299,8 @@ theorem exists_diag [DecidableEq n] (hσ : ∀ x, σ (σ x) = x) (hG : (G.map σ
     · exact hv.orth _ _ (e.injective.ne h)
   · rw [← form_swap hσ hG]
 
-/-- Rescaling the columns: if `S^* G S = diagonal d` and each `d i` is a norm
-`σ c * c`, then `G` is congruent to `1`. -/
+/-- If `S^* G S = diagonal d` and each `d i` is a nonzero norm `σ c * c`,
+rescaling the columns gives a congruence of `G` to `1`. -/
 theorem exists_congr_one_of_diag [DecidableEq n] {S : Matrix n n K} {d : n → K}
     (hS : (S.map σ)ᵀ * G * S = diagonal d) (hd : ∀ i, d i ≠ 0)
     (hc : ∀ i, ∃ c, σ c * c = d i) :

@@ -649,7 +649,7 @@ theorem primCommCount_mul_card_GL {P : Polynomial F} (hP_monic : P.Monic)
       rw [hAmodel_eq N hN, ← hevF_mk N hN tPoly, htPoly]
       change embed (evK N hN (φ.symm (φ (AdjoinRoot.root (X ^ e : Polynomial K))))) = _
       rw [AlgEquiv.symm_apply_apply, adjoinRootLiftNC_root]
-    -- Define the torsor map `Ψ : GL (Fin (d * e)) F × NilpCommSet K e → PrimCommSet F P e`
+    -- The torsor map Ψ has domain `GL (Fin (d * e)) F × NilpSet` and codomain `PrimCommSet F P e`.
     let NilpSet := {NB : Matrix (Fin e) (Fin e) K × Matrix (Fin e) (Fin e) K //
       IsNilpotent NB.1 ∧ NB.1 * NB.2 = NB.2 * NB.1}
     let Ψ : GL (Fin (d * e)) F × NilpSet → PrimCommSet F P e := fun ⟨g, ⟨⟨N, B'⟩, hnil, hcomm⟩⟩ =>
@@ -833,8 +833,8 @@ theorem primCommCount_mul_card_GL {P : Polynomial F} (hP_monic : P.Monic)
       exact Prod.ext hA_conj hB_conj
     -- Group embedding `embedGL : GL (Fin e) K →* GL (Fin (d * e)) F`
     let embedGL : GL (Fin e) K →* GL (Fin (d * e)) F := Units.map embed.toMonoidHom
-    -- Key intertwiner lemma: any `H : GL (Fin (d * e)) F` with `Amodel N₁ * H = H * Amodel N₂`
-    -- lies in the image of `embedGL`!
+    -- For `N₁ ^ e = N₂ ^ e = 0`, any `H : GL (Fin (d * e)) F` with
+    -- `Amodel N₁ * H = H * Amodel N₂` lies in the image of `embedGL`.
     have hintw_in_K : ∀ (N₁ N₂ : Matrix (Fin e) (Fin e) K) (hN₁ : N₁ ^ e = 0) (hN₂ : N₂ ^ e = 0)
         (H : GL (Fin (d * e)) F),
         Amodel N₁ * H.val = H.val * Amodel N₂ →

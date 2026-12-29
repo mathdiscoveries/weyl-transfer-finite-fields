@@ -1,345 +1,23 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": "Challenge.lean",
-      "source_sha256": "51f842336e561785a2f491103df8f4b6b1477cdf15fb0217e856d082afb6ea2b",
-      "source_lines": 629,
-      "reader_sha256": "51f842336e561785a2f491103df8f4b6b1477cdf15fb0217e856d082afb6ea2b",
-      "reader_lines": 629,
-      "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "b7e327382647201802d3a34712b1e2cb9ee5125a3459afad89b2a4a9013d1e0c",
-      "dossier_code_sha256": "5591c380df07cca6c2e45f77eeb2b462ea447654ef21110f902f1c050b3d239e",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "mod_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "mod_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "mod_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "mod_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "mod_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "mod_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "mod_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          344,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "mod_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
       "path": "README.md",
-      "source_sha256": "7500d2f134b49571b5fa269a6003f738990ce02bc77d330755910f270bdf4e5d",
+      "source_sha256": "814f4e521b1b0064f45f0d5a38c81b7778206ff35876f3d81077012e98fe6b01",
       "source_lines": 48,
-      "reader_sha256": "d3d4463d4a543796c7a212c6dd43d08ce1c4b8ca744685f93b42901827d6186c",
+      "reader_sha256": "28fa959ffdfd85a8d74e62c4830907d6cd179a986511cc4929c966b288c33eec",
       "reader_lines": 50,
       "summary": "reader checksum note added"
     },
     {
       "path": "WeylTransferFiniteFields.lean",
-      "source_sha256": "9d61ae20fb8611b8e587f6ac53577f6047bc247942a8678a3572a9fae6ab09d6",
+      "source_sha256": "8dc2234df2b334203eadec9dd40214c0de6012088fe794c884023d46e48e671a",
       "source_lines": 19,
-      "reader_sha256": "9d61ae20fb8611b8e587f6ac53577f6047bc247942a8678a3572a9fae6ab09d6",
+      "reader_sha256": "8dc2234df2b334203eadec9dd40214c0de6012088fe794c884023d46e48e671a",
       "reader_lines": 19,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "8af2635474f7d6e1ea219239221dfa552da94762144031c915817b47ccb27892",
+      "dossier_sha256": "9d61ae20fb8611b8e587f6ac53577f6047bc247942a8678a3572a9fae6ab09d6",
       "dossier_code_sha256": "273cddc64b94f899f3a47992e3816fd2a33a7828a9028a8abda5b21ce2437b3b",
       "dossier_doc_slots": [
         [
@@ -349,18 +27,136 @@
         ]
       ],
       "dossier_sha256s": [
+        "9d61ae20fb8611b8e587f6ac53577f6047bc247942a8678a3572a9fae6ab09d6",
         "8af2635474f7d6e1ea219239221dfa552da94762144031c915817b47ccb27892",
         "f2087a6957ace8817002a29847ecfb5fda4e0899597acca114cf6651bbf5bc3e"
       ]
     },
     {
-      "path": "WeylTransferFiniteFields/Basic.lean",
-      "source_sha256": "c3cf39c16dd32880eeecb10ecc52f6e7f8717c435c17ca30c97fc4d7c2818002",
-      "source_lines": 869,
-      "reader_sha256": "c3cf39c16dd32880eeecb10ecc52f6e7f8717c435c17ca30c97fc4d7c2818002",
-      "reader_lines": 869,
+      "path": "WeylTransferFiniteFields/Algebra.lean",
+      "source_sha256": "73cc20d9645b0db1cb91b8a7aa3bc6a1bd1cdf0cd985996d381deef2dda05e89",
+      "source_lines": 456,
+      "reader_sha256": "73cc20d9645b0db1cb91b8a7aa3bc6a1bd1cdf0cd985996d381deef2dda05e89",
+      "reader_lines": 456,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "d54f6ebe87a776ad45c2ba1f825325193fd9f0f872aeb5fa807c595cc7b613eb",
+      "dossier_sha256": "b6d8ad149391201f5e63f8dd17b2f5d7db0b7360bd9c1f76edf96abb49fb84c8",
+      "dossier_code_sha256": "0a2baff6d68aba106d787d15e69cb246e1a14e0cd46879cb9ede9092ecf527b8",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/Basic.lean",
+      "source_sha256": "df7e525e73826c10743ea0968a8a5eba41e7f3fd9834f57d5fade1d967afbf14",
+      "source_lines": 873,
+      "reader_sha256": "df7e525e73826c10743ea0968a8a5eba41e7f3fd9834f57d5fade1d967afbf14",
+      "reader_lines": 873,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c3cf39c16dd32880eeecb10ecc52f6e7f8717c435c17ca30c97fc4d7c2818002",
       "dossier_code_sha256": "9adf0e63e0d78812ba771a09e08ff3499b2e949dc8733a730199f04f4b4ce443",
       "dossier_doc_slots": [
         [
@@ -728,16 +524,246 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "c3cf39c16dd32880eeecb10ecc52f6e7f8717c435c17ca30c97fc4d7c2818002",
+        "d54f6ebe87a776ad45c2ba1f825325193fd9f0f872aeb5fa807c595cc7b613eb"
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/FeitFine.lean",
+      "source_sha256": "b35016128621590a48428fb4a929eb7dd70c32c12521ec52da5709c2f3f0f6ad",
+      "source_lines": 338,
+      "reader_sha256": "b35016128621590a48428fb4a929eb7dd70c32c12521ec52da5709c2f3f0f6ad",
+      "reader_lines": 338,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5e637b936d6d7f0d16ec372011aeaf1ac5b5e130f64465dd404ce53c529024ba",
+      "dossier_code_sha256": "a0e010708865e9d88a403e9b44263e59da647f1ca7f34264a21fc31105e9474a",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/FormClasses.lean",
+      "source_sha256": "2d77d6b233db6cfe10a15395437d6f149d2530f76c3600203f0a677e46725585",
+      "source_lines": 400,
+      "reader_sha256": "2d77d6b233db6cfe10a15395437d6f149d2530f76c3600203f0a677e46725585",
+      "reader_lines": 400,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5b911f68013dac66b0c1cd54087c2c3705385e7a5464a7004b62cfddd16d6390",
+      "dossier_code_sha256": "489273d448ada2e2187243c89d4e6cece75245c752eecdc69d286bc4033991bd",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/Forms.lean",
+      "source_sha256": "308c785bdbd7b5eee2ec84d1970dc86fe0d82693d43425514bee530751a6a6bc",
+      "source_lines": 616,
+      "reader_sha256": "308c785bdbd7b5eee2ec84d1970dc86fe0d82693d43425514bee530751a6a6bc",
+      "reader_lines": 616,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "411ceb147b345178cdabd797ce9e3a533ec7a1a60e9605acb575dc02f4be9e90",
+      "dossier_code_sha256": "ee4e72128155210b88d9500a61ddaf74fe6f294c050a6cb6cc056a9ec486a0a8",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
       "path": "WeylTransferFiniteFields/HenselTransfer.lean",
-      "source_sha256": "20b8cc60c46ce6363453c312c26eb6923200dadd1d54326ac9c055d6f243515b",
+      "source_sha256": "ca97de569c6c6526b85bd42f9eb1a6fb536345fef75c98334e2be704f910184d",
       "source_lines": 1002,
-      "reader_sha256": "20b8cc60c46ce6363453c312c26eb6923200dadd1d54326ac9c055d6f243515b",
+      "reader_sha256": "ca97de569c6c6526b85bd42f9eb1a6fb536345fef75c98334e2be704f910184d",
       "reader_lines": 1002,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "5f38319a12f2e4163c0fa3528d0349e7f6322e1b43e8e78be7ec14a310e55bad",
+      "dossier_sha256": "20b8cc60c46ce6363453c312c26eb6923200dadd1d54326ac9c055d6f243515b",
       "dossier_code_sha256": "a0fe1f5b5d0d14065cb415ad93ac4f3d8bf6defc9d37ec3db9382ed7a72892a9",
       "dossier_doc_slots": [
         [
@@ -830,6 +856,353 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "20b8cc60c46ce6363453c312c26eb6923200dadd1d54326ac9c055d6f243515b",
+        "5f38319a12f2e4163c0fa3528d0349e7f6322e1b43e8e78be7ec14a310e55bad"
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/Model.lean",
+      "source_sha256": "9998058f60453ba5cd1608df2387b1d0d4358b9bd7b8b9f0c031d7df82c4bb4d",
+      "source_lines": 443,
+      "reader_sha256": "9998058f60453ba5cd1608df2387b1d0d4358b9bd7b8b9f0c031d7df82c4bb4d",
+      "reader_lines": 443,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c819284cf831bc1a368cd29d857d91e9c31702ff6ec552576a8c3757f06e8f9c",
+      "dossier_code_sha256": "d9e9e1011917719a356c7596e5308dcaa9358ef2a844750cddd385beb808fdb6",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/NilpotentPairs.lean",
+      "source_sha256": "f3226c74bac8b113310de7ff05ee4bc428d2d8e66c29167a142bc460ff180370",
+      "source_lines": 1091,
+      "reader_sha256": "f3226c74bac8b113310de7ff05ee4bc428d2d8e66c29167a142bc460ff180370",
+      "reader_lines": 1091,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5a7aa633bfff03c0d894e198982b9c12fbf7b7fab1b7376c87fd4248a54fc69e",
+      "dossier_code_sha256": "f82e23fce48e4236058a7e047c6629d1104674b24e4a0b2995e5dae4ee9df140",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          706,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/PrimaryDecomp.lean",
+      "source_sha256": "e469618e21827fe0e39f077811eb9d5692a0dd1f566f2955762aa2d9ac328512",
+      "source_lines": 1552,
+      "reader_sha256": "e469618e21827fe0e39f077811eb9d5692a0dd1f566f2955762aa2d9ac328512",
+      "reader_lines": 1552,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7dc99857f22dbe91d29a5286a76cd4cc49e156e5a16a376fb304dda1322b8924",
+      "dossier_code_sha256": "34ad252b772923b0b9968552e7f4e2d9a5531fa86c8db44627e6c81b06fb48ce",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          462,
+          false,
+          "decl_doc"
+        ],
+        [
+          579,
+          false,
+          "decl_doc"
+        ],
+        [
+          657,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          788,
+          false,
+          "decl_doc"
+        ],
+        [
+          1372,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/QSeries.lean",
+      "source_sha256": "229f206a0cf15a61fb7c98f4af9e8cbd024d8ff32cbf3820688a6b569eb94ade",
+      "source_lines": 659,
+      "reader_sha256": "229f206a0cf15a61fb7c98f4af9e8cbd024d8ff32cbf3820688a6b569eb94ade",
+      "reader_lines": 659,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "82316e77f5e41be16792d634f151a8815d477112dfed9252accecef32b1f0127",
+      "dossier_code_sha256": "91fda9235750fc141a7cc08c706e06201c1f0f51d1a2dae76cde85787a48c247",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          179,
+          false,
+          "mod_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "mod_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          535,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -905,26 +1278,626 @@
       ]
     },
     {
+      "path": "WeylTransferFiniteFields/Sanity.lean",
+      "source_sha256": "4f7ccea743d86b02f35a2a759a127d569dc21b11cbc7aac841039379a35589f7",
+      "source_lines": 655,
+      "reader_sha256": "4f7ccea743d86b02f35a2a759a127d569dc21b11cbc7aac841039379a35589f7",
+      "reader_lines": 655,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a203cc035f6b60bc604ffef8559f96db44bf0179f458813c0237b1e8f627848b",
+      "dossier_code_sha256": "96c33b3325da627a7cd79db8032824db5ae1940fc25d5689bbd23f4f1c0f0d04",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "mod_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "mod_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "mod_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "mod_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "mod_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "mod_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "mod_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "mod_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "mod_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "mod_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "mod_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "mod_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "mod_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/SeriesTransfer.lean",
+      "source_sha256": "27ecfdafee411f1a4869e3890029535387a9f650cf198ab5e080562d1974dade",
+      "source_lines": 109,
+      "reader_sha256": "27ecfdafee411f1a4869e3890029535387a9f650cf198ab5e080562d1974dade",
+      "reader_lines": 109,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "074d1e2b71a85a5162d43d327d5aa597663f32463e11c2cde5d8570fbbe09709",
+      "dossier_code_sha256": "0b30d9f7a18131cc8fd5d34fa5eb63c027d764da8d6ea6dc965ac6edd996bc4d",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/Star.lean",
+      "source_sha256": "45e0a0e4ffbe3278dd73c805e03bddf24493b754d3f684f55c1ea28ffe673592",
+      "source_lines": 391,
+      "reader_sha256": "45e0a0e4ffbe3278dd73c805e03bddf24493b754d3f684f55c1ea28ffe673592",
+      "reader_lines": 391,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b4b5d80f112ec88b42dbfe3ccbb0cb99377f29806da6ad817b06cc4a864711f3",
+      "dossier_code_sha256": "2a3eced87fa53a10f1eebfd706c35524b3a45ca1ac84a7c1c5715d3a17e1ce18",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "mod_doc"
+        ],
+        [
+          215,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/Structure.lean",
+      "source_sha256": "0c3f70ddcc8df7181e30b12e4d8f2b006f31630541977d93a78cd39fd5157290",
+      "source_lines": 632,
+      "reader_sha256": "0c3f70ddcc8df7181e30b12e4d8f2b006f31630541977d93a78cd39fd5157290",
+      "reader_lines": 632,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3a624576e9235a4f2c7c74e4e0008a3042535bc7e450a58776093f6662093bab",
+      "dossier_code_sha256": "a15500100a1c7699d86ae14bb65ef6aa8c0080db77974aaa5a2560ed73fcd986",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "mod_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "WeylTransferFiniteFields/TransferGL.lean",
+      "source_sha256": "0ea76d4c7bd84fe025fdb66f159b8b91a16de7754d7da75ef79fd64c7de381c7",
+      "source_lines": 255,
+      "reader_sha256": "0ea76d4c7bd84fe025fdb66f159b8b91a16de7754d7da75ef79fd64c7de381c7",
+      "reader_lines": 255,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4caca8cf074133afa4bc6c88fe0fe57c51d584f1ac0c7c8263e0f61f888144a6",
+      "dossier_code_sha256": "1fb199d0b1dd91bbeffd1320d09c8af57379bafa7d71521ae7cf510724f859aa",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "WeylTransferFiniteFields/fidelity.json",
-      "source_sha256": "0c2ba6d65d914c678b992d37868cbb563581a03c9c78ad6a2b3297b44211ff16",
-      "source_lines": 583,
-      "reader_sha256": "6dee338e04c7e733c596902011e5fc1ead844100f81c6e779ef0eb64cadacdbe",
-      "reader_lines": 527,
+      "source_sha256": "ac0c73b775bae2b9650fc641325998b9f9f3ca9adcd1412419422148b6c84be3",
+      "source_lines": 548,
+      "reader_sha256": "c7c5da4f833e8e1e0be458a3af3f15c9d917830859b6fc23497a3056bd26ea02",
+      "reader_lines": 501,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "WeylTransferFiniteFields/receipt.json",
-      "source_sha256": "be922f43f0b8c16a7d01d2ac2edbdbf1dbee18788ca678c5f97240636a39c13a",
-      "source_lines": 5748,
-      "reader_sha256": "4505365728f62955c45cd08a10d857b6e952567f473fd008a0c60904a05e1e5b",
-      "reader_lines": 5274,
+      "source_sha256": "38a5cfd7bd9c4024f6f7592de8a0dbf034943c55d334ced83f42ccb2c05a0adc",
+      "source_lines": 5797,
+      "reader_sha256": "2ce40239ef2e04c76f55c6f99388883f8ae859b06d3ff555a6a543eb19b8c000",
+      "reader_lines": 5277,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6fb6404cf9384a2264c019266c2d38daf1aa3d23bed9af04554f07b3d7ca66d6",
-      "source_lines": 278,
-      "reader_sha256": "d9487d26a52ba41a2056b33f6da12dbadadd2579e5b68d71e1032e4470580307",
+      "source_sha256": "f85a65b78b57628ac57689a178a2d817869e214eeee731f4957a91d7cf4331cd",
+      "source_lines": 279,
+      "reader_sha256": "187863487023919d96c422dd8c2be55a5f5147f14d50c9885318c3891d4c8afd",
       "reader_lines": 276,
       "summary": "standalone reader metadata export"
     },

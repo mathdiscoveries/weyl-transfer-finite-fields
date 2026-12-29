@@ -341,8 +341,8 @@ theorem unitaryCount_zmod2_ne_all :
 
 /-! ## `skewCommutingCount` -/
 
-/-- Ground truth: `(0, 0)` is a commuting pair in `u_2` over `F_2`
-(`q = 2`). -/
+/-- The pair `(0, 0)` satisfies the commuting and skew conditions over `F_2`
+with exponent `2`, where `frobStar` is transpose. -/
 theorem skewCommutingCount_zmod2_pos : 0 < skewCommutingCount (ZMod 2) 2 2 :=
   Fintype.card_pos_iff.mpr ⟨⟨(0, 0), by decide⟩⟩
 

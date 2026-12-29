@@ -17,7 +17,9 @@ For `u, t, G : Matrix β β F` let `Xt u` and `Yt t G` act on `p` blocks by
 * `Yt (ins k w) = ins (k - 1) ((t - k) w)` for `k ≥ 1` and
   `Yt (ins 0 w) = ins (p - 1) (G w)`.
 
-For a commuting pair `(C, D)` the model pair is
+For a commuting pair `(C, D)` on nonempty finite `β` over a field of prime
+characteristic `p`, take `M ≥ 1` satisfying `x ^ p ^ (2*M) = x ^ p ^ M` for all square matrices
+on `β`. The model pair is
 `Pt C D = Xt u + lift a`, `Qt C D = Yt t G + lift b` with the central data
 `u = uP C`, `a = aP C`, `b = aP D`, `t = tP C D`, `G = GP C D`. We show that
 it is a Weyl pair, that `Pt ^ p = lift C`, `Qt ^ p = lift D`, that its

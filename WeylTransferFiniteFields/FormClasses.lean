@@ -12,19 +12,23 @@ public import WeylTransferFiniteFields.Forms
 /-!
 # Which matrices are `g^* g`, and the class hypothesis
 
-* Hermitian (`x ↦ x ^ q`): `H` is good iff `H^* = H` and `det H ≠ 0`.
+* Hermitian (`|F| = q²`, `x ↦ x ^ q`): `H` is good iff `H^* = H` and `det H ≠ 0`.
 * Symmetric, odd characteristic: iff `Hᵀ = H`, `det H ≠ 0` and `det H` is a
   square.
-* Symmetric, characteristic `2`: iff `Hᵀ = H`, `det H ≠ 0` and
+* Symmetric, characteristic `2`, positive dimension: iff `Hᵀ = H`, `det H ≠ 0` and
   `x ⬝ᵥ H x ≠ 0` for some `x`.
 
-For `k` with `D^* k = k C`, `C^* k = k D` the matrix `J lift k` is
-block-diagonal with blocks `gP s j * k = k * gP t j` (`s = t^*`). So it is
-Hermitian iff `k` is, `det (J lift k) = δ ^ m * det k ^ p`, and in
-characteristic `2` it is alternating iff `k` is (`z = uC uD` gives
-`k z ^ n = (uD ^ n)ᵀ k uD ^ n`). This proves the class hypothesis of
-`sigma_transfer` with `δ = 1` (Hermitian, or `p = 2`) and
-`δ = ∏_{j < p} ∏_{i < j} (-(i + 1))` (symmetric, `p` odd).
+Let `F` be a finite field of characteristic `p`, with involution `σ` and adjoint `*`.
+Take commuting `m × m` matrices `C,D` with `m > 0` and choose `M` satisfying
+`x ^ p ^ (2*M) = x ^ p ^ M` for all matrices of this size. Put `t = tP p M C D`
+and `s = t^*`. If `D^* k = k C` and `C^* k = k D`, then `J lift k` is block
+diagonal with blocks `gP s j * k = k * gP t j`. It is self-adjoint iff `k` is.
+Its determinant is `(deltaT F p) ^ m * det k ^ p`, where
+`deltaT F p = ∏_{j < p} ∏_{i < j} (-(i + 1))`. When `σ = id` and `p = 2`,
+it is alternating iff `k` is. The scalar comparing form classes in
+`sigma_transfer` is `1` for the Hermitian case (`|F| = q²`, `σ x = x ^ q`)
+and for symmetric forms in characteristic two. For symmetric forms in odd
+characteristic it is `deltaT F p`.
 
 Generated and checked by AI systems.
 -/
