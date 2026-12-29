@@ -2246,7 +2246,7 @@
       "decl": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality and natural number n not divisible by char(F).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_eq_zero_of_not_dvd_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2256,7 +2256,7 @@
       "decl": "WeylTransferFiniteFields.transposeWeylCount_transfer",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality and positive integer m >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_transfer_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2266,7 +2266,7 @@
       "decl": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2 and natural number n not divisible by char(K).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.hermWeylCount_eq_zero_of_not_dvd_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2276,7 +2276,7 @@
       "decl": "WeylTransferFiniteFields.hermWeylCount_transfer",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2 and positive integer m >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.hermWeylCount_transfer_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2286,7 +2286,7 @@
       "decl": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality and natural number n not divisible by char(F).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weylCount_eq_zero_of_not_dvd_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2296,7 +2296,7 @@
       "decl": "WeylTransferFiniteFields.weylCount_transfer",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality and positive integer m >= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weylCount_transfer_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2306,7 +2306,7 @@
       "decl": "WeylTransferFiniteFields.weylCount_char",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality; cleared-denominator identity cast to Z.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weylCount_char_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2316,7 +2316,7 @@
       "decl": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with char(F) = 2; closed polynomial cast to Z.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weylCount_two_of_ringChar_eq_two_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2326,7 +2326,7 @@
       "decl": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with char(F) != 2 (odd characteristic).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_char_of_ringChar_ne_two_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2336,7 +2336,7 @@
       "decl": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with char(F) = 2.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_two_of_ringChar_eq_two_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2346,7 +2346,7 @@
       "decl": "WeylTransferFiniteFields.hermWeylCount_char",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.hermWeylCount_char_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2356,7 +2356,7 @@
       "decl": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2 and char(K) = 2; closed polynomial cast to Z.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.hermWeylCount_two_of_ringChar_eq_two_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2366,7 +2366,7 @@
       "decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with char(F) = 2l + 1 (odd prime characteristic); cast to Z.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.transposeWeylCount_char_closed_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2376,7 +2376,7 @@
       "decl": "WeylTransferFiniteFields.orthogonalCount_odd",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with char(F) != 2 and integer l >= 0; cast to Z.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.orthogonalCount_odd_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2386,7 +2386,7 @@
       "decl": "WeylTransferFiniteFields.weyl_series_coeff",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality and dimension n >= 0 (paired with transpose_series_coeff and herm_series_coeff in Basic.lean).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weyl_series_coeff_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2396,7 +2396,7 @@
       "decl": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2 and dimension m >= 0.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.hermNormalCount_eq_skewCommutingCount_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2406,7 +2406,7 @@
       "decl": "WeylTransferFiniteFields.weyl_canonical_reduction",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F of characteristic p and dimension m >= 0; coordinate matrix form.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weyl_canonical_reduction_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2416,7 +2416,7 @@
       "decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field K with |K| = q^2 and dimension m >= 0; arbitrary nonzero theta^q = -theta (theta = 1 when p = 2).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.herm_decomp_and_skew_bijection_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2426,7 +2426,7 @@
       "decl": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality; unconditional coefficientwise convergence of the substituted Feit-Fine Euler product in PowerSeries R.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.weylSeries_isProdExpansion_unconditional_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2436,7 +2436,7 @@
       "decl": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields",
       "applicability": "instantiable",
       "assumptions_plain": "Finite field F with decidable equality; unconditional coefficientwise convergence of the Feit-Fine commuting-pair Euler product in PowerSeries R.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "WeylTransferFiniteFields.feitFineHyp_all_finite_fields_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""

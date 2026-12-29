@@ -1897,9 +1897,9 @@
       "path": "formalization.yaml",
       "source_sha256": "f85a65b78b57628ac57689a178a2d817869e214eeee731f4957a91d7cf4331cd",
       "source_lines": 279,
-      "reader_sha256": "187863487023919d96c422dd8c2be55a5f5147f14d50c9885318c3891d4c8afd",
+      "reader_sha256": "ad74df038a531753a5bf0eecd53ec137f66400697bb66f8710be2842f69c6c10",
       "reader_lines": 276,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
     {
       "path": "lake-manifest.json",
